@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:13:50.859Z",
+  "generatedAt": "2026-12-03T02:31:33.900Z",
   "digestDate": "2026-12-03",
   "kind": "daily-new",
   "timezone": "Asia/Shanghai",
@@ -142,8 +142,8 @@
     "backfillCandidates": 0,
     "rawCandidates": 155,
     "newlyAdded": 8,
-    "pendingDigest": 10,
-    "pendingEmail": 30,
+    "pendingDigest": 2,
+    "pendingEmail": 38,
     "pushed": 0,
     "failedDigest": 0,
     "failedEmail": 0,
@@ -972,67 +972,73 @@
       "conferenceVenues": [],
       "conferenceYears": [],
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now c...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "Freehand把任务策略、命令等待时间和上下文整理交还给模型，以通用shell、可编辑会话记录和资源反馈构成Agent运行时。作者在跨领域基准上报告更高得分与更低成本，但弱模型上的优势反转；这项工作主要涉及Agent执行与内存管理，并非芯片架构。",
+        "motivationZh": "预设工作流、固定工具接口和阈值压缩可能限制强模型根据任务证据调整执行方式。仅删除工具封装仍不能让模型控制命令超时或整理历史，需要同时提供相应控制接口。直接关联Agent执行调度、上下文管理和成本反馈，可为软硬协同的工作负载研究提供线索。",
+        "methodZh": "以单一bash接口、可编辑原生消息格式会话文件及逐轮资源计量，支持模型自行选择策略和管理上下文。同时移交策略、执行等待和记忆整理的控制权，并提供控制手段，区别于仅提供bash但固定超时的基线。",
+        "experimentsZh": "在Terminal-Bench 4、Science、Agents’ Last Exam、OSWorld 2.1及AutomationBench上比较多个前沿模型家族。比较Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness，并在Terminal-Bench比较mini-swe-agent。摘要及正文实验报告相对第一方运行时平均高5.1个百分点、成本低49%；弱模型对照中第一方运行时重新占优。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.AI",
-          "cs.CL",
-          "cs.SE"
+          "Agent运行时",
+          "上下文管理",
+          "推理成本",
+          "执行调度"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 4,
+        "researchFitZh": "直接关联Agent执行调度、上下文管理和成本反馈，可为软硬协同的工作负载研究提供线索。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 3,
+        "systemRelevance": 4,
+        "readPriority": "deep-read",
+        "whyReadZh": "值得关注上下文自管理与轮询开销的消融，提取Agent系统优化问题和可测量负载。",
+        "limitationsZh": "结果依赖特定模型、基准和运行时版本；平均速度优势不等于每项任务均更快，亦不构成硬件加速证据。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "预设工作流、固定工具接口和阈值压缩可能限制强模型根据任务证据调整执行方式。",
+          "gapZh": "仅删除工具封装仍不能让模型控制命令超时或整理历史，需要同时提供相应控制接口。",
+          "whyImportantZh": "长任务的重复轮询、冗余静态前缀和无用历史都会增加Agent推理调用与等待成本。",
+          "userRelevanceZh": "直接关联Agent执行调度、上下文管理和成本反馈，可为软硬协同的工作负载研究提供线索。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02442v1（引言、Freehand设计、实验设置及结果）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "以单一bash接口、可编辑原生消息格式会话文件及逐轮资源计量，支持模型自行选择策略和管理上下文。",
           "componentsZh": [
-            "未分析"
+            "允许模型设置命令超时的bash执行接口",
+            "可直接检查、裁剪和改写的transcript.json会话记录",
+            "逐轮报告上下文大小、token、费用和耗时的状态反馈"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "这是Agent运行时设计；未提出新处理器、存储器或芯片实现，执行时间还受主机和API服务影响。",
+          "noveltyZh": "同时移交策略、执行等待和记忆整理的控制权，并提供控制手段，区别于仅提供bash但固定超时的基线。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02442v1（引言、Freehand设计、实验设置及结果）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "在Terminal-Bench 4、Science、Agents’ Last Exam、OSWorld 2.1及AutomationBench上比较多个前沿模型家族。",
+          "baselinesZh": "比较Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness，并在Terminal-Bench比较mini-swe-agent。",
           "metricsZh": [
-            "未分析"
+            "官方任务得分",
+            "统一价格下的每任务费用",
+            "归一化净执行时间"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要及正文实验报告相对第一方运行时平均高5.1个百分点、成本低49%；弱模型对照中第一方运行时重新占优。",
+          "limitationsZh": "结果依赖特定模型、基准和运行时版本；平均速度优势不等于每项任务均更快，亦不构成硬件加速证据。",
+          "evidence": "队列完整arXiv摘要；公开HTML第3节、第4节及表2，读取了模型、基准、比较对象、得分与成本说明。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.02442v1（引言、Freehand设计、实验设置及结果）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；不按姓名、邮箱或项目归属推断单位。",
+          "experimentEvidence": "队列完整arXiv摘要；公开HTML第3节、第4节及表2，读取了模型、基准、比较对象、得分与成本说明。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "芯片设计与能效实测",
+            "独立复现"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.93,
+          "experiments": 0.82,
           "affiliations": 0
         }
       },
@@ -1042,12 +1048,14 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       }
     },
     {
@@ -1088,74 +1096,83 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Diffusion models for probabilistic photovoltaic power forecasting typically retain the unbounded formulation inherited from image generation, in which both the ...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "本文用零值概率分类器与正值条件扩散模型构造光伏功率预测分布，避免普通无界扩散生成负功率。作者在光伏站数据上报告概率评分改善，但跨数据集的整体排名并不稳定；研究属于有界时间序列建模，与LLM硬件主线关系较弱。",
+        "motivationZh": "光伏输出受零与装机容量约束，普通无界扩散却会生成物理不可能的负功率。单纯放大注意力网络并不能消除越界样本，分布边界和大量精确零值需要显式建模。可作为物理约束生成模型的算法参考，未直接研究LLM量化、加速器或内存体系。",
+        "methodZh": "先预测零功率的离散概率，再对正功率的logit变换变量训练扩散模型，并使用掩码损失。将边界上的离散概率质量与正值连续密度分开，而非沿用覆盖整个实数域的扩散形式。",
+        "experimentsZh": "使用GEFCom2014三个电站两年小时数据及存档天气预报，并在PVOD中国十站数据上检查泛化。对比无界扩散、四种基准方法及更大的注意力网络；本轮未核验四种基准的完整定义。摘要报告相对无界模型CRPS改善11–14%，相对最佳基准改善13–20%；独立数据集重现边界行为，但方法总体排名未复现。",
+        "affiliationsZh": "华沙理工大学（Warsaw University of Technology），波兰华沙",
         "tags": [
-          "cs.CE"
+          "光伏预测",
+          "条件扩散",
+          "物理约束"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 1,
+        "researchFitZh": "可作为物理约束生成模型的算法参考，未直接研究LLM量化、加速器或内存体系。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
+        "algorithmRelevance": 2,
         "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "readPriority": "reject",
+        "whyReadZh": "与AI处理器和LLM训推主线距离较远，仅保留有界生成建模的趋势信息。",
+        "limitationsZh": "本轮主要依据摘要，未核验全部训练细节及置信区间；跨数据集结果限制普遍优越性的结论。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "光伏输出受零与装机容量约束，普通无界扩散却会生成物理不可能的负功率。",
+          "gapZh": "单纯放大注意力网络并不能消除越界样本，分布边界和大量精确零值需要显式建模。",
+          "whyImportantZh": "预测分布用于电力储备与调度时，越界概率会破坏风险评估和资源决策的可信度。",
+          "userRelevanceZh": "可作为物理约束生成模型的算法参考，未直接研究LLM量化、加速器或内存体系。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01749v1（作者信息及摘要）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "先预测零功率的离散概率，再对正功率的logit变换变量训练扩散模型，并使用掩码损失。",
           "componentsZh": [
-            "未分析"
+            "零功率分类器",
+            "正功率条件扩散模型",
+            "logit变量变换和掩码训练损失"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "已读摘要未给出设备型号、执行延迟、吞吐或能耗；不能把预测评分改进解释为硬件收益。",
+          "noveltyZh": "将边界上的离散概率质量与正值连续密度分开，而非沿用覆盖整个实数域的扩散形式。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01749v1（作者信息及摘要）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "使用GEFCom2014三个电站两年小时数据及存档天气预报，并在PVOD中国十站数据上检查泛化。",
+          "baselinesZh": "对比无界扩散、四种基准方法及更大的注意力网络；本轮未核验四种基准的完整定义。",
           "metricsZh": [
-            "未分析"
+            "连续秩概率评分CRPS",
+            "物理边界外样本比例"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告相对无界模型CRPS改善11–14%，相对最佳基准改善13–20%；独立数据集重现边界行为，但方法总体排名未复现。",
+          "limitationsZh": "本轮主要依据摘要，未核验全部训练细节及置信区间；跨数据集结果限制普遍优越性的结论。",
+          "evidence": "队列完整摘要及公开HTML摘要明确列出数据、CRPS对照、越界现象与跨数据集限制。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.01749v1（作者信息及摘要）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "公开HTML作者信息L47明确列出Krzysztof Siwek单位。",
+          "experimentEvidence": "队列完整摘要及公开HTML摘要明确列出数据、CRPS对照、越界现象与跨数据集限制。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "完整基线配置",
+            "训练硬件及系统成本",
+            "独立复现"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
+          "affiliations": 0.93
         }
       }
     },
@@ -1199,74 +1216,84 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Whole-image perturbations and adversarial patches can make detection transformers, such as DETR and its high-performance successor DINO, miss or fabricate objec...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "CMED针对整图扰动与局部补丁留下的不同特征，融合解码查询密度、门控集合分类、纹理异常和JPEG重编码一致性信号。KITTI与BDD100K评估支持未知攻击检测，但其贡献属于检测模型鲁棒性，不能据此宣称LLM部署效率或硬件防护能力。",
+        "motivationZh": "检测Transformer可能受整图扰动或局部补丁欺骗，而两类攻击在模型内部的痕迹并不相同。只在整图攻击上训练查询分类器难以识别未知补丁，单一特征空间的检测覆盖不足。对多模态系统鲁棒性有间接参考，未提出LLM执行优化、量化机制或处理器设计。",
+        "methodZh": "按威胁痕迹设置多个专家，结合查询密度与GASC、骨干纹理异常、JPEG重编码变化，再用共形校准融合。根据攻击在不同层次留下的信号分配专家，而不是将局部补丁视为整图扰动的同分布变化。",
+        "experimentsZh": "在KITTI和BDD100K上评估整图扰动、未见补丁家族及实例，并测试迁移到DINO检测器。对比PAD、NutNet、Jedi及扩散检测器EPS-AD，包含同预算随机噪声作为额外负类的检查。摘要报告未知补丁家族AUROC为0.818–0.966，未知实例为0.951–0.994；部分单灰度扰动设置下EPS-AD更高，但对随机噪声更敏感。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.CV",
-          "cs.AI"
+          "目标检测",
+          "对抗攻击",
+          "共形校准",
+          "多专家融合"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 2,
+        "researchFitZh": "对多模态系统鲁棒性有间接参考，未提出LLM执行优化、量化机制或处理器设计。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
+        "algorithmRelevance": 3,
         "systemRelevance": 1,
         "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "whyReadZh": "适合作为视觉鲁棒性方法备查，当前阅读优先级低于LLM体系结构与系统研究。",
+        "limitationsZh": "基准攻击覆盖并非任意攻击保证；本轮未核验完整威胁预算、校准样本量与实际部署开销。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "检测Transformer可能受整图扰动或局部补丁欺骗，而两类攻击在模型内部的痕迹并不相同。",
+          "gapZh": "只在整图攻击上训练查询分类器难以识别未知补丁，单一特征空间的检测覆盖不足。",
+          "whyImportantZh": "检测器漏报或虚构目标影响视觉系统可靠性，需要在控制干净样本误报的同时覆盖多种威胁。",
+          "userRelevanceZh": "对多模态系统鲁棒性有间接参考，未提出LLM执行优化、量化机制或处理器设计。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01937v1（摘要与作者区）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "按威胁痕迹设置多个专家，结合查询密度与GASC、骨干纹理异常、JPEG重编码变化，再用共形校准融合。",
           "componentsZh": [
-            "未分析"
+            "含无目标查询的类条件密度评分",
+            "门控注意力集合分类器GASC",
+            "干净数据拟合的纹理异常和重编码专家",
+            "设定干净误报率的共形多专家融合"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "这是目标检测的算法防御；已读证据未给出部署设备与端到端时延，专家增加的计算成本仍待核验。",
+          "noveltyZh": "根据攻击在不同层次留下的信号分配专家，而不是将局部补丁视为整图扰动的同分布变化。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01937v1（摘要与作者区）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "在KITTI和BDD100K上评估整图扰动、未见补丁家族及实例，并测试迁移到DINO检测器。",
+          "baselinesZh": "对比PAD、NutNet、Jedi及扩散检测器EPS-AD，包含同预算随机噪声作为额外负类的检查。",
           "metricsZh": [
-            "未分析"
+            "攻击检测AUROC",
+            "干净样本误报控制"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告未知补丁家族AUROC为0.818–0.966，未知实例为0.951–0.994；部分单灰度扰动设置下EPS-AD更高，但对随机噪声更敏感。",
+          "limitationsZh": "基准攻击覆盖并非任意攻击保证；本轮未核验完整威胁预算、校准样本量与实际部署开销。",
+          "evidence": "队列完整摘要及公开HTML摘要列出数据集、对照检测器、AUROC范围和EPS-AD例外。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.01937v1（摘要与作者区）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；不按姓名、邮箱或项目归属推断单位。",
+          "experimentEvidence": "队列完整摘要及公开HTML摘要列出数据集、对照检测器、AUROC范围和EPS-AD例外。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "完整威胁预算核验",
+            "部署硬件和时延",
+            "作者逐人单位映射"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
           "affiliations": 0
         }
       }
@@ -1312,74 +1339,83 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：We investigate the estimation of local-type primordial non-Gaussianity from simulated cosmic microwave background temperature maps pixelized using HEALPix using...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "本文比较球面CNN、DeepSphere和图Transformer估计宇宙微波背景非高斯性，并用KSW估计器作基线。神经网络的优势主要出现在远超当前观测约束的振幅区间，在近高斯极限仍落后；这是天体物理估计研究，不能将模型结构一词误读为芯片体系结构。",
+        "motivationZh": "需要从球面像素化的宇宙微波背景温度图估计局域型原初非高斯性，并辨别神经方法的适用区间。传统KSW依赖弱非高斯近似，但神经网络是否在接近实际观测的区间更好，不能由大振幅结果推断。只涉及球面学习模型的统计精度比较，与LLM加速、近存计算和芯片架构主线无直接关系。",
+        "methodZh": "在HEALPix模拟图上比较像素CNN、DeepSphere与HEALPix图Transformer，并与KSW估计及多次训练集成对照。在噪声和掩码等不同观测条件下明确比较弱非高斯极限与大振幅区间的精度变化。",
+        "experimentsZh": "模拟图分辨率Nside=64、谐波上限191，比较干净、含噪、掩码及噪声与掩码联合四种条件。KSW估计器以及HEALPix CNN、DeepSphere和图Transformer相互对照。摘要报告零非高斯振幅处KSW优于三种网络；更大振幅时最佳网络RMSE较低，五个独立模型平均改善全范围精度。",
+        "affiliationsZh": "梨花女子大学；亚太理论物理中心；韩国天文研究院；韩国科学技术联合大学院大学",
         "tags": [
-          "astro-ph.CO"
+          "球面神经网络",
+          "宇宙微波背景",
+          "统计估计"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 1,
+        "researchFitZh": "只涉及球面学习模型的统计精度比较，与LLM加速、近存计算和芯片架构主线无直接关系。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
+        "algorithmRelevance": 2,
         "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "readPriority": "reject",
+        "whyReadZh": "主题是宇宙学参数估计，建议从LLM硬件主线阅读清单中降级保存。",
+        "limitationsZh": "优势主要超出现有观测约束，不证明近高斯极限的灵敏度改善；本轮未核验完整训练与计算成本。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "需要从球面像素化的宇宙微波背景温度图估计局域型原初非高斯性，并辨别神经方法的适用区间。",
+          "gapZh": "传统KSW依赖弱非高斯近似，但神经网络是否在接近实际观测的区间更好，不能由大振幅结果推断。",
+          "whyImportantZh": "区分理论适用边界与观测敏感度，避免把远离实际约束的估计优势推广到真实宇宙学测量。",
+          "userRelevanceZh": "只涉及球面学习模型的统计精度比较，与LLM加速、近存计算和芯片架构主线无直接关系。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01157v1（作者信息及摘要）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "在HEALPix模拟图上比较像素CNN、DeepSphere与HEALPix图Transformer，并与KSW估计及多次训练集成对照。",
           "componentsZh": [
-            "未分析"
+            "HEALPix球面模拟温度图",
+            "三种球面神经网络",
+            "KSW双谱估计基线",
+            "独立训练模型预测平均"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "此处架构指神经网络结构；已读摘要未披露处理器设计、硬件加速或训练推理效率对照。",
+          "noveltyZh": "在噪声和掩码等不同观测条件下明确比较弱非高斯极限与大振幅区间的精度变化。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01157v1（作者信息及摘要）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "模拟图分辨率Nside=64、谐波上限191，比较干净、含噪、掩码及噪声与掩码联合四种条件。",
+          "baselinesZh": "KSW估计器以及HEALPix CNN、DeepSphere和图Transformer相互对照。",
           "metricsZh": [
-            "未分析"
+            "非高斯振幅估计RMSE",
+            "全振幅范围的估计准确度"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告零非高斯振幅处KSW优于三种网络；更大振幅时最佳网络RMSE较低，五个独立模型平均改善全范围精度。",
+          "limitationsZh": "优势主要超出现有观测约束，不证明近高斯极限的灵敏度改善；本轮未核验完整训练与计算成本。",
+          "evidence": "队列完整摘要及公开HTML摘要列出模拟分辨率、四种观测条件、KSW对照和振幅适用边界。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.01157v1（作者信息及摘要）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "公开HTML作者信息L58–59逐人列出以上单位；中文译名对应原文机构。",
+          "experimentEvidence": "队列完整摘要及公开HTML摘要列出模拟分辨率、四种观测条件、KSW对照和振幅适用边界。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "完整训练配置核验",
+            "计算成本和硬件评估"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
+          "affiliations": 0.93
         }
       }
     },
@@ -1428,74 +1464,85 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Systems hosting multiple planets of the same class provide valuable insights into planetary formation and evolution. TOI-125 is a bright ($V=11.0$~mag) K0 dwarf...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "研究联合TESS凌星时间与HARPS径向速度，通过动力学拟合刻画TOI-125行星系统，并报告第四颗亚海王星。文中使用GPU加速搜索作为天文分析工具，核心贡献并非GPU体系结构；第五个残差信号仍未确认行星性质。",
+        "motivationZh": "TOI-125已知行星接近轨道共振，需要结合凌星时间变化与径向速度改进质量和偏心率估计。仅靠单一观测不足以充分约束系统动力学，也可能遗漏更长周期的凌星事件或残差信号。GPU在此只是观测数据处理工具，与LLM训推、加速器设计和内存层次研究无直接联系。",
+        "methodZh": "用扩展TESS光变和存档HARPS径向速度联合N体动力学拟合，并以GPU加速算法搜索额外凌星。联合动力学约束改进已知行星参数，并识别第四颗凌星行星而非提出通用计算硬件。",
+        "experimentsZh": "分析TOI-125系统的扩展TESS光变与HARPS存档观测，联合约束已知和新增行星。本轮摘要未给出GPU算法性能基线；天文分析以原有三颗行星表征及观测残差作参照。摘要报告第四颗行星周期约49.059天、半径约3.03个地球半径，并改进已知行星质量；第五信号目前不能确认为行星。",
+        "affiliationsZh": "意大利INAF都灵天体物理台、帕多瓦天文台；帕多瓦大学；米兰大学；苏黎世联邦理工学院",
         "tags": [
-          "astro-ph.EP"
+          "系外行星",
+          "动力学拟合",
+          "天文观测"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 1,
+        "researchFitZh": "GPU在此只是观测数据处理工具，与LLM训推、加速器设计和内存层次研究无直接联系。",
         "hardwareRelevance": 1,
         "algorithmRelevance": 1,
         "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "readPriority": "reject",
+        "whyReadZh": "研究重点是行星系统表征，仅含GPU工具使用，不适合占据LLM体系结构主线阅读时间。",
+        "limitationsZh": "摘要为节略版，本轮未核验完整数据处理与不确定度表；未提供GPU性能对照。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "TOI-125已知行星接近轨道共振，需要结合凌星时间变化与径向速度改进质量和偏心率估计。",
+          "gapZh": "仅靠单一观测不足以充分约束系统动力学，也可能遗漏更长周期的凌星事件或残差信号。",
+          "whyImportantZh": "同类多行星系统的质量、半径和轨道约束有助研究形成演化及内部结构的差异。",
+          "userRelevanceZh": "GPU在此只是观测数据处理工具，与LLM训推、加速器设计和内存层次研究无直接联系。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02068v1（作者信息及目录）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "用扩展TESS光变和存档HARPS径向速度联合N体动力学拟合，并以GPU加速算法搜索额外凌星。",
           "componentsZh": [
-            "未分析"
+            "TESS凌星时间测量",
+            "HARPS径向速度观测",
+            "TTV与RV联合N体拟合",
+            "GPU加速凌星搜索"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "摘要仅说明GPU加速搜索，没有设备型号、kernel实现或加速比，不能据此评为处理器架构论文。",
+          "noveltyZh": "联合动力学约束改进已知行星参数，并识别第四颗凌星行星而非提出通用计算硬件。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02068v1（作者信息及目录）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "分析TOI-125系统的扩展TESS光变与HARPS存档观测，联合约束已知和新增行星。",
+          "baselinesZh": "本轮摘要未给出GPU算法性能基线；天文分析以原有三颗行星表征及观测残差作参照。",
           "metricsZh": [
-            "未分析"
+            "行星轨道周期",
+            "半径与质量估计",
+            "凌星时间变化"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告第四颗行星周期约49.059天、半径约3.03个地球半径，并改进已知行星质量；第五信号目前不能确认为行星。",
+          "limitationsZh": "摘要为节略版，本轮未核验完整数据处理与不确定度表；未提供GPU性能对照。",
+          "evidence": "队列完整节略摘要明确列出TESS、HARPS、第四行星参数及第五信号的未确认状态。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.02068v1（作者信息及目录）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "公开HTML作者区L36–38明确列出各作者单位。",
+          "experimentEvidence": "队列完整节略摘要明确列出TESS、HARPS、第四行星参数及第五信号的未确认状态。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "GPU性能基线",
+            "设备及实现细节",
+            "全文实验与不确定度核验"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
+          "affiliations": 0.93
         }
       }
     },
@@ -1538,74 +1585,84 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Is a capability lead at the AI frontier worth anything? We build daily capability ladders from Internet Archive captures of the Artificial Analysis leaderboards...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "本文将AI能力榜单历史与模型用量及企业采用数据连接，研究能力领先是否带来额外市场收益。作者发现需求随质量接近前沿而增长，却未检出稳健的第一名额外溢价；这是经济学实证，不能直接推出算力投入回报或模型部署策略。",
+        "motivationZh": "AI前沿的能力排名变化频繁，需要检验领先地位是否产生超越模型质量本身的需求收益。把榜单第一等同市场赢家，会混淆质量、排名标签和实验室发布行为，需要分别识别。可作AI产业背景资料，未研究LLM执行、芯片设计、量化或系统资源效率。",
+        "methodZh": "从Internet Archive榜单快照构建每日能力阶梯，关联用量与采用数据，并利用重评分导致的名次变化检查第一名溢价。把质量水平与第一名身份拆开，并观察不改变模型本身的重评分名次变化及后续发布行为。",
+        "experimentsZh": "使用2024–2026年Artificial Analysis存档榜单，连接OpenRouter份额、LMArena评分及Ramp企业采用数据。以能力接近前沿但非第一的情况及重评分前后作对照；本轮未核验全部回归与因果识别假设。摘要报告领先通常短暂，第一名未显示额外需求溢价，失去领先后四个月未观察到提前发布；较小溢价仍不能排除。",
+        "affiliationsZh": "Yukun Zhang：香港中文大学；Qiqi Xu：中国人民大学",
         "tags": [
-          "econ.GN"
+          "AI产业",
+          "能力评估",
+          "需求分析"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 1,
+        "researchFitZh": "可作AI产业背景资料，未研究LLM执行、芯片设计、量化或系统资源效率。",
         "hardwareRelevance": 1,
         "algorithmRelevance": 1,
         "systemRelevance": 1,
         "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "whyReadZh": "适合作为产业竞争背景备查，当前对LLM硬件与系统设计的直接指导有限。",
+        "limitationsZh": "结论依赖平台样本与能力指标，不代表所有市场或全部收益；未检出溢价不等于证明溢价为零。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "AI前沿的能力排名变化频繁，需要检验领先地位是否产生超越模型质量本身的需求收益。",
+          "gapZh": "把榜单第一等同市场赢家，会混淆质量、排名标签和实验室发布行为，需要分别识别。",
+          "whyImportantZh": "判断领先的经济价值有助理解模型竞争动力，但不能仅凭排名叙事推断实际采用和市场收益。",
+          "userRelevanceZh": "可作AI产业背景资料，未研究LLM执行、芯片设计、量化或系统资源效率。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.00902v1（作者信息及摘要）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "从Internet Archive榜单快照构建每日能力阶梯，关联用量与采用数据，并利用重评分导致的名次变化检查第一名溢价。",
           "componentsZh": [
-            "未分析"
+            "历史能力榜单阶梯",
+            "OpenRouter用量份额及LMArena、Ramp数据连接",
+            "榜单重评分对照",
+            "失去领先后的发布行为分析"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "分析对象是需求与发布行为，未披露加速器设计或推理硬件实验；不应将经济领先解释为硬件性能领先。",
+          "noveltyZh": "把质量水平与第一名身份拆开，并观察不改变模型本身的重评分名次变化及后续发布行为。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.00902v1（作者信息及摘要）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "使用2024–2026年Artificial Analysis存档榜单，连接OpenRouter份额、LMArena评分及Ramp企业采用数据。",
+          "baselinesZh": "以能力接近前沿但非第一的情况及重评分前后作对照；本轮未核验全部回归与因果识别假设。",
           "metricsZh": [
-            "未分析"
+            "模型用量份额",
+            "领先持续性与排名变化",
+            "失去领先后的发布时间"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告领先通常短暂，第一名未显示额外需求溢价，失去领先后四个月未观察到提前发布；较小溢价仍不能排除。",
+          "limitationsZh": "结论依赖平台样本与能力指标，不代表所有市场或全部收益；未检出溢价不等于证明溢价为零。",
+          "evidence": "队列完整摘要及HTML摘要说明历史榜单、需求数据、重评分设计和发布时序结论。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.00902v1（作者信息及摘要）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "公开HTML作者区L110–111以两列列出作者及对应单位。",
+          "experimentEvidence": "队列完整摘要及HTML摘要说明历史榜单、需求数据、重评分设计和发布时序结论。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "完整识别假设和稳健性核验",
+            "硬件或系统效率实验"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
+          "affiliations": 0.93
         }
       }
     },
@@ -4164,75 +4221,84 @@
       "relevanceReason": "命中 LLM/Agent/多模态/后训练等算法趋势主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：We study how well large language models (LLMs) make long-term, open-ended decisions, from career choices to business strategy. We call these \\textit{fuzzy decis...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "LLM-as-Environment用领域专家提示的模型预测状态转移，以职业、创业和球队管理场景评估开放式长期决策。它降低了搭建硬编码环境的门槛，但评价依赖模拟器真实性及参考策略；报告的效用差距不等同真实世界收益或通用规划能力上界。",
+        "motivationZh": "职业和商业等长期决策结果复杂，真实观察耗时，而硬编码转移规则难覆盖开放动作与丰富状态。已有环境常以固定规则模拟结果，限制现实性，需要能复用领域专家知识且可校准的转移机制。属于Agent长期决策和环境建模趋势，可启发工作负载设计，未直接优化推理硬件或KV缓存。",
+        "methodZh": "以专家提示的LLM裁判与代码共同更新结构化状态，保留开放动作，并通过开发集校准和留出验证构建决策环境。把专家知识一次写入转移提示，代替逐决策人工裁判或完全硬编码规则，并明确验证模拟器。",
+        "experimentsZh": "FuzzyDecisionBench包括职业规划、创业及NFL主教练；正文比较十个前沿模型，以多个种子运行评价案例。用简单脚本策略作低参考，以可读环境代码并搜索候选轨迹的特权搜索策略作近似上参考。摘要报告最强模型仅闭合近似上参考与低参考间37.1–69.1%的效用差距，且常收敛到相似常规策略。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.AI",
-          "cs.CL",
-          "cs.LG"
+          "长期决策",
+          "Agent评估",
+          "环境模拟",
+          "世界模型"
         ],
         "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "researchFitZh": "属于Agent长期决策和环境建模趋势，可启发工作负载设计，未直接优化推理硬件或KV缓存。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 4,
+        "systemRelevance": 2,
+        "readPriority": "skim",
+        "whyReadZh": "值得略读模拟器校准与参考策略定义，帮助区分Agent能力不足和评测环境本身的偏差。",
+        "limitationsZh": "近似特权搜索参考不是理论最优；模拟器偏差、专家提示及动力学模型影响结论，不能视为真实收益保证。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "职业和商业等长期决策结果复杂，真实观察耗时，而硬编码转移规则难覆盖开放动作与丰富状态。",
+          "gapZh": "已有环境常以固定规则模拟结果，限制现实性，需要能复用领域专家知识且可校准的转移机制。",
+          "whyImportantZh": "长期真实反馈延迟且缺少反事实，使决策模型的评测和训练难以获得可重复、低成本环境。",
+          "userRelevanceZh": "属于Agent长期决策和环境建模趋势，可启发工作负载设计，未直接优化推理硬件或KV缓存。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02437v1（摘要、实验设置及参考策略说明）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "以专家提示的LLM裁判与代码共同更新结构化状态，保留开放动作，并通过开发集校准和留出验证构建决策环境。",
           "componentsZh": [
-            "未分析"
+            "丰富的结构化状态与开放动作空间",
+            "专家提示的LLM状态转移",
+            "代码与模型混合动力学",
+            "开发集校准及人类和历史数据验证"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "这是评估环境与Agent算法框架，已读部分未提供芯片设计；模拟费用还包含动力学模型调用。",
+          "noveltyZh": "把专家知识一次写入转移提示，代替逐决策人工裁判或完全硬编码规则，并明确验证模拟器。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02437v1（摘要、实验设置及参考策略说明）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "FuzzyDecisionBench包括职业规划、创业及NFL主教练；正文比较十个前沿模型，以多个种子运行评价案例。",
+          "baselinesZh": "用简单脚本策略作低参考，以可读环境代码并搜索候选轨迹的特权搜索策略作近似上参考。",
           "metricsZh": [
-            "未分析"
+            "归一化效用差距闭合比例",
+            "模拟状态与历史或人工评估的一致性"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告最强模型仅闭合近似上参考与低参考间37.1–69.1%的效用差距，且常收敛到相似常规策略。",
+          "limitationsZh": "近似特权搜索参考不是理论最优；模拟器偏差、专家提示及动力学模型影响结论，不能视为真实收益保证。",
+          "evidence": "队列完整摘要；公开HTML第6.1–6.2节说明十模型、脚本与特权搜索参考及多种子协议。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.02437v1（摘要、实验设置及参考策略说明）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；不按姓名、邮箱或项目归属推断单位。",
+          "experimentEvidence": "队列完整摘要；公开HTML第6.1–6.2节说明十模型、脚本与特权搜索参考及多种子协议。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "作者单位可靠映射",
+            "硬件执行效率",
+            "完整环境校准与复现实验核验"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
           "affiliations": 0
         }
       }
@@ -4399,74 +4465,86 @@
       "relevanceReason": "命中 LLM/Agent/多模态/后训练等算法趋势主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-03T02:31:33.900Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Agentic search enables agents to discover relevant sources and acquire evidence to support reasoning, planning, and decision-making. End-to-end evaluations comb...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "InSite-Bench把网站内证据获取与发现网站分开，分析Agent为何到达正确资源后仍答错。它同时看答案准确率、成本、时间及轨迹覆盖，表明观察选择是实际瓶颈；发现局限于指定网站和已检查轨迹，不能外推为所有搜索场景的结论。",
+        "motivationZh": "端到端搜索得分混合来源发现与证据获取，难区分找到页面之后为何仍无法正确回答。到达正确资源并不保证查看必要视图、视频片段或交互状态，需要单独评估站内观察覆盖。关联Agent工具链、执行成本和观察调度，但没有提出LLM加速器或低位量化设计。",
+        "methodZh": "固定起始URL与允许来源范围，建立站内问答任务，以答案判定、工具配置对照和轨迹检查诊断多模态证据获取。把搜索中的来源发现因素收窄，聚焦正确资源内部的视图选择与观察覆盖，而非仅统计最终回答。",
+        "experimentsZh": "完整集为802任务、145网站；工具及运行时比较使用400任务子集，禁用网络搜索以约束站内获取。比较Claude Code、Codex及OpenCode、Pi等运行时和多种模型，默认结合Bash、Web Fetch与浏览能力。摘要与正文显示Agent会找到资源却遗漏必要观察；正文指出模型差距会随EM或LLM判定标准改变，不能只看单一得分。",
+        "affiliationsZh": "香港科技大学；香港中文大学；香港大学；蚂蚁集团",
         "tags": [
-          "cs.AI"
+          "搜索Agent",
+          "证据获取",
+          "多模态评估",
+          "工具成本"
         ],
         "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "researchFitZh": "关联Agent工具链、执行成本和观察调度，但没有提出LLM加速器或低位量化设计。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 3,
+        "systemRelevance": 3,
+        "readPriority": "skim",
+        "whyReadZh": "可用于设计Agent观察覆盖与成本评估，值得关注正确来源到有效证据之间的失败模式。",
+        "limitationsZh": "网站随时间变化，评分器和运行时配置影响结果；来源合规结论仅适用于已检查轨迹，不能推广为全体任务保证。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "端到端搜索得分混合来源发现与证据获取，难区分找到页面之后为何仍无法正确回答。",
+          "gapZh": "到达正确资源并不保证查看必要视图、视频片段或交互状态，需要单独评估站内观察覆盖。",
+          "whyImportantZh": "无效浏览和过早停止会消耗Agent调用预算，也使最终答案缺乏真正读取到的证据支持。",
+          "userRelevanceZh": "关联Agent工具链、执行成本和观察调度，但没有提出LLM加速器或低位量化设计。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02456v1（作者信息、第4.1–4.2节及任务定义）"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "固定起始URL与允许来源范围，建立站内问答任务，以答案判定、工具配置对照和轨迹检查诊断多模态证据获取。",
           "componentsZh": [
-            "未分析"
+            "指定起点与来源边界的InSite-Bench任务",
+            "精确匹配和LLM裁判双重评分",
+            "工具与运行时对照",
+            "获取失败的轨迹观察"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "实验在沙箱中执行浏览和抓取，记录模型费用、时间和工具调用；这些是Agent流程成本，不是芯片性能指标。",
+          "noveltyZh": "把搜索中的来源发现因素收窄，聚焦正确资源内部的视图选择与观察覆盖，而非仅统计最终回答。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02456v1（作者信息、第4.1–4.2节及任务定义）"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "完整集为802任务、145网站；工具及运行时比较使用400任务子集，禁用网络搜索以约束站内获取。",
+          "baselinesZh": "比较Claude Code、Codex及OpenCode、Pi等运行时和多种模型，默认结合Bash、Web Fetch与浏览能力。",
           "metricsZh": [
-            "未分析"
+            "精确匹配EM",
+            "LLM判定准确率",
+            "推理成本",
+            "执行时间及工具调用"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要与正文显示Agent会找到资源却遗漏必要观察；正文指出模型差距会随EM或LLM判定标准改变，不能只看单一得分。",
+          "limitationsZh": "网站随时间变化，评分器和运行时配置影响结果；来源合规结论仅适用于已检查轨迹，不能推广为全体任务保证。",
+          "evidence": "队列完整摘要；公开HTML第4.1节列出802全任务与400子集、运行时、工具和成本时间指标，第4.2节说明评分标准影响差距。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.02456v1（作者信息、第4.1–4.2节及任务定义）"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "公开HTML作者区L56逐人标注HKUST、CUHK、HKU及Ant Group。",
+          "experimentEvidence": "队列完整摘要；公开HTML第4.1节列出802全任务与400子集、运行时、工具和成本时间指标，第4.2节说明评分标准影响差距。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "独立复现",
+            "硬件能效和推理kernel评估"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.85,
+          "experiments": 0.82,
+          "affiliations": 0.93
         }
       }
     },
