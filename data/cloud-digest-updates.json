@@ -1,599 +1,619 @@
 {
   "harnessVersion": "paper-reader-v1",
-  "digestDate": "2026-12-03",
+  "digestDate": "2026-12-04",
   "papers": [
     {
-      "id": "arxiv:2612.02442",
+      "id": "arxiv:2612.04175",
       "digest": {
-        "summaryZh": "Freehand把任务策略、命令等待时间和上下文整理交还给模型，以通用shell、可编辑会话记录和资源反馈构成Agent运行时。作者在跨领域基准上报告更高得分与更低成本，但弱模型上的优势反转；这项工作主要涉及Agent执行与内存管理，并非芯片架构。",
-        "motivationZh": "预设工作流、固定工具接口和阈值压缩可能限制强模型根据任务证据调整执行方式。仅删除工具封装仍不能让模型控制命令超时或整理历史，需要同时提供相应控制接口。直接关联Agent执行调度、上下文管理和成本反馈，可为软硬协同的工作负载研究提供线索。",
-        "methodZh": "以单一bash接口、可编辑原生消息格式会话文件及逐轮资源计量，支持模型自行选择策略和管理上下文。同时移交策略、执行等待和记忆整理的控制权，并提供控制手段，区别于仅提供bash但固定超时的基线。",
-        "experimentsZh": "在Terminal-Bench 4、Science、Agents’ Last Exam、OSWorld 2.1及AutomationBench上比较多个前沿模型家族。比较Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness，并在Terminal-Bench比较mini-swe-agent。摘要及正文实验报告相对第一方运行时平均高5.1个百分点、成本低49%；弱模型对照中第一方运行时重新占优。",
+        "summaryZh": "SoftmaxPIM将近bank软最大值单元与HBM内GeMV连接，用可学习常量近似消除全局归约，减少主机与内存往返。论文的收益来自微内核仿真及面积综合估计，精度验证采用小型nanoGPT；不能直接当作大模型端到端或流片芯片实测。",
+        "motivationZh": "HBM内GeMV加速后，softmax仍需跨bank归约或送回GPU执行，中间数据移动削弱近存计算收益。减少矩阵结果在计算单元与存储之间往返，有助设计面向注意力的矩阵及非线性协同数据通路。现有PIM矩阵单元主要处理线性运算，非线性归约与数据返回形成未被一并消除的执行瓶颈。可借鉴近bank非线性单元、查表指数与矩阵结果驻留机制；PIM方案本身仍作为近存体系的次级参考。",
+        "methodZh": "把ConSmax的头相关常量用于替代最大值和指数和归约，在近bank单元中以定点分解、查表与缩放计算输出。相对于仅加速GeMV或在逻辑die做归约的方案，把近似softmax放在bank旁以保持GeMV到非线性的局部数据流。",
+        "experimentsZh": "DRAMSim3派生周期精确仿真评估GeMV-softmax微内核，矩阵维度2048至16384；另做nanoGPT的WikiText-103精度测试。比较Apple M4 CPU、RTX3090及AttAcc，并检查CPU/GPU使用ConSmax的对照；面积由RTL综合和工艺缩放估计。正文报告HBM3配置相对RTX3090加速2.35–2.64倍；softmax基线困惑度43.67，SoftmaxPIM为46.72，提示近似本身存在精度代价。",
         "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "Agent运行时",
-          "上下文管理",
-          "推理成本",
-          "执行调度"
+          "近存计算",
+          "非线性单元",
+          "HBM数据流",
+          "软硬协同"
         ],
         "importance": 4,
-        "researchFitZh": "直接关联Agent执行调度、上下文管理和成本反馈，可为软硬协同的工作负载研究提供线索。",
-        "hardwareRelevance": 1,
+        "researchFitZh": "可借鉴近bank非线性单元、查表指数与矩阵结果驻留机制；PIM方案本身仍作为近存体系的次级参考。",
+        "hardwareRelevance": 4,
         "algorithmRelevance": 3,
         "systemRelevance": 4,
         "readPriority": "deep-read",
-        "whyReadZh": "值得关注上下文自管理与轮询开销的消融，提取Agent系统优化问题和可测量负载。",
-        "limitationsZh": "结果依赖特定模型、基准和运行时版本；平均速度优势不等于每项任务均更快，亦不构成硬件加速证据。",
+        "whyReadZh": "优先读非线性单元和精度边界，思考矩阵与向量执行如何共享局部存储并避免中间结果搬运。",
+        "limitationsZh": "未提供大规模生产LLM端到端加速或流片实测；ConSmax参数需训练，面积含工艺缩放假设，不能视为无损直接替换。",
         "motivationDetail": {
-          "problemZh": "预设工作流、固定工具接口和阈值压缩可能限制强模型根据任务证据调整执行方式。",
-          "gapZh": "仅删除工具封装仍不能让模型控制命令超时或整理历史，需要同时提供相应控制接口。",
-          "whyImportantZh": "长任务的重复轮询、冗余静态前缀和无用历史都会增加Agent推理调用与等待成本。",
-          "userRelevanceZh": "直接关联Agent执行调度、上下文管理和成本反馈，可为软硬协同的工作负载研究提供线索。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02442v1（引言、Freehand设计、实验设置及结果）"
+          "problemZh": "HBM内GeMV加速后，softmax仍需跨bank归约或送回GPU执行，中间数据移动削弱近存计算收益。",
+          "gapZh": "现有PIM矩阵单元主要处理线性运算，非线性归约与数据返回形成未被一并消除的执行瓶颈。",
+          "whyImportantZh": "减少矩阵结果在计算单元与存储之间往返，有助设计面向注意力的矩阵及非线性协同数据通路。",
+          "userRelevanceZh": "可借鉴近bank非线性单元、查表指数与矩阵结果驻留机制；PIM方案本身仍作为近存体系的次级参考。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04175v1（第II–IV节）"
         },
         "methodDetail": {
-          "coreIdeaZh": "以单一bash接口、可编辑原生消息格式会话文件及逐轮资源计量，支持模型自行选择策略和管理上下文。",
+          "coreIdeaZh": "把ConSmax的头相关常量用于替代最大值和指数和归约，在近bank单元中以定点分解、查表与缩放计算输出。",
           "componentsZh": [
-            "允许模型设置命令超时的bash执行接口",
-            "可直接检查、裁剪和改写的transcript.json会话记录",
-            "逐轮报告上下文大小、token、费用和耗时的状态反馈"
+            "现有HBM-PIM SIMD与结果寄存器GRF",
+            "地址生成单元及存储在保留DRAM行的指数查表",
+            "新增AGEN、LDL、MERGE、SCALE指令连接GeMV与近似softmax"
           ],
-          "hardwareSystemDetailZh": "这是Agent运行时设计；未提出新处理器、存储器或芯片实现，执行时间还受主机和API服务影响。",
-          "noveltyZh": "同时移交策略、执行等待和记忆整理的控制权，并提供控制手段，区别于仅提供bash但固定超时的基线。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02442v1（引言、Freehand设计、实验设置及结果）"
+          "hardwareSystemDetailZh": "GeMV结果驻留GRF，指数计算分离整数移位与小数查表，再复用乘法器重构与归一化；不必将该中间结果返回主机。",
+          "noveltyZh": "相对于仅加速GeMV或在逻辑die做归约的方案，把近似softmax放在bank旁以保持GeMV到非线性的局部数据流。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04175v1（第II–IV节）"
         },
         "experimentDetail": {
-          "setupZh": "在Terminal-Bench 4、Science、Agents’ Last Exam、OSWorld 2.1及AutomationBench上比较多个前沿模型家族。",
-          "baselinesZh": "比较Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness，并在Terminal-Bench比较mini-swe-agent。",
+          "setupZh": "DRAMSim3派生周期精确仿真评估GeMV-softmax微内核，矩阵维度2048至16384；另做nanoGPT的WikiText-103精度测试。",
+          "baselinesZh": "比较Apple M4 CPU、RTX3090及AttAcc，并检查CPU/GPU使用ConSmax的对照；面积由RTL综合和工艺缩放估计。",
           "metricsZh": [
-            "官方任务得分",
-            "统一价格下的每任务费用",
-            "归一化净执行时间"
+            "微内核延迟与加速比",
+            "综合面积和功耗估计",
+            "WikiText-103困惑度"
           ],
-          "mainResultsZh": "摘要及正文实验报告相对第一方运行时平均高5.1个百分点、成本低49%；弱模型对照中第一方运行时重新占优。",
-          "limitationsZh": "结果依赖特定模型、基准和运行时版本；平均速度优势不等于每项任务均更快，亦不构成硬件加速证据。",
-          "evidence": "队列完整arXiv摘要；公开HTML第3节、第4节及表2，读取了模型、基准、比较对象、得分与成本说明。"
+          "mainResultsZh": "正文报告HBM3配置相对RTX3090加速2.35–2.64倍；softmax基线困惑度43.67，SoftmaxPIM为46.72，提示近似本身存在精度代价。",
+          "limitationsZh": "未提供大规模生产LLM端到端加速或流片实测；ConSmax参数需训练，面积含工艺缩放假设，不能视为无损直接替换。",
+          "evidence": "队列完整摘要；公开HTML第IV-A至IV-D节、图4及表II明确给出仿真方式、基线、矩阵规模及困惑度。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.02442v1（引言、Freehand设计、实验设置及结果）"
+            "https://arxiv.org/html/2612.04175v1（第II–IV节）"
           ],
-          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；不按姓名、邮箱或项目归属推断单位。",
-          "experimentEvidence": "队列完整arXiv摘要；公开HTML第3节、第4节及表2，读取了模型、基准、比较对象、得分与成本说明。",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要；公开HTML第IV-A至IV-D节、图4及表II明确给出仿真方式、基线、矩阵规模及困惑度。",
           "missingFields": [
-            "芯片设计与能效实测",
+            "DBLP/arXiv元数据中的作者单位",
+            "大规模LLM端到端部署",
+            "流片测量",
             "独立复现"
           ]
         },
         "confidence": {
           "summary": 0.9,
           "motivation": 0.88,
-          "method": 0.93,
-          "experiments": 0.82,
+          "method": 0.91,
+          "experiments": 0.91,
           "affiliations": 0
         }
       }
     },
     {
-      "id": "arxiv:2612.01749",
+      "id": "arxiv:2612.03685",
       "digest": {
-        "summaryZh": "本文用零值概率分类器与正值条件扩散模型构造光伏功率预测分布，避免普通无界扩散生成负功率。作者在光伏站数据上报告概率评分改善，但跨数据集的整体排名并不稳定；研究属于有界时间序列建模，与LLM硬件主线关系较弱。",
-        "motivationZh": "光伏输出受零与装机容量约束，普通无界扩散却会生成物理不可能的负功率。单纯放大注意力网络并不能消除越界样本，分布边界和大量精确零值需要显式建模。可作为物理约束生成模型的算法参考，未直接研究LLM量化、加速器或内存体系。",
-        "methodZh": "先预测零功率的离散概率，再对正功率的logit变换变量训练扩散模型，并使用掩码损失。将边界上的离散概率质量与正值连续密度分开，而非沿用覆盖整个实数域的扩散形式。",
-        "experimentsZh": "使用GEFCom2014三个电站两年小时数据及存档天气预报，并在PVOD中国十站数据上检查泛化。对比无界扩散、四种基准方法及更大的注意力网络；本轮未核验四种基准的完整定义。摘要报告相对无界模型CRPS改善11–14%，相对最佳基准改善13–20%；独立数据集重现边界行为，但方法总体排名未复现。",
-        "affiliationsZh": "华沙理工大学（Warsaw University of Technology），波兰华沙",
+        "summaryZh": "HBFCostSim把vLLM调度、HBF内部行为、设备寿命和剩余价值联动，研究容量优势何时能转化为每token资本成本下降。评估区分GPU实测校准和HBF模型间验证；低负载扩容与高前缀复用可能受益，但写磨损及服务配置可抵消收益。",
+        "motivationZh": "HBF每比特便宜且容量大，但额外容量能否在满足延迟目标后降低LLM服务成本，不能仅凭存储价格推断。LLM内存层次的设计应同时考虑吞吐、延迟目标和设备使用期限，避免容量增加却提高长期服务成本。粗粒度内存模型忽视闪存行为，固定执行轨迹又遗漏调度反馈，单一架构比较难解释寿命和剩余价值的影响。直接关联LLM服务、KV缓存放置、异构内存与软硬协同，适合当前推理芯片和内存体系研究主线。",
+        "methodZh": "保留原生vLLM调度，以依赖执行图闭环更新时间与内存状态，结合行为级HBF模型和资本成本模型进行多层探索。将调度执行反馈和闪存内部机制与设备寿命经济性统一，而非只以购买成本或单kernel性能评价容量扩展。",
+        "experimentsZh": "非HBF部分以A800上的Llama-3.1-8B及Qwen3.5-35B-A3B校准；HBF部分与内部事件驱动模型比较，并模拟不同服务架构。GPU实测用于非HBF吞吐验证，内部事件模型用于HBF行为验证；设计空间对照全HBF、混合及级联内存与其他扩容方式。平均吞吐误差相对GPU实测为2.01%，HBF行为相对事件模型误差为5.10%；正文发现HBF收益依赖负载和放置，固定GPU数扩容未必降成本。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "光伏预测",
-          "条件扩散",
-          "物理约束"
+          "异构内存",
+          "LLM服务",
+          "KV缓存",
+          "HBF",
+          "成本建模"
         ],
-        "importance": 1,
-        "researchFitZh": "可作为物理约束生成模型的算法参考，未直接研究LLM量化、加速器或内存体系。",
-        "hardwareRelevance": 1,
+        "importance": 5,
+        "researchFitZh": "直接关联LLM服务、KV缓存放置、异构内存与软硬协同，适合当前推理芯片和内存体系研究主线。",
+        "hardwareRelevance": 5,
         "algorithmRelevance": 2,
-        "systemRelevance": 1,
-        "readPriority": "reject",
-        "whyReadZh": "与AI处理器和LLM训推主线距离较远，仅保留有界生成建模的趋势信息。",
-        "limitationsZh": "本轮主要依据摘要，未核验全部训练细节及置信区间；跨数据集结果限制普遍优越性的结论。",
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "whyReadZh": "值得深读调度闭环、寿命假设和前缀复用条件，为内存容量与带宽的设计取舍建立可复现实验边界。",
+        "limitationsZh": "HBF尚无对应产品实测；忽略功耗运营成本，假设理想磨损均衡且公开价格有不确定性；不含推测解码及真实Agent轨迹验证。",
         "motivationDetail": {
-          "problemZh": "光伏输出受零与装机容量约束，普通无界扩散却会生成物理不可能的负功率。",
-          "gapZh": "单纯放大注意力网络并不能消除越界样本，分布边界和大量精确零值需要显式建模。",
-          "whyImportantZh": "预测分布用于电力储备与调度时，越界概率会破坏风险评估和资源决策的可信度。",
-          "userRelevanceZh": "可作为物理约束生成模型的算法参考，未直接研究LLM量化、加速器或内存体系。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01749v1（作者信息及摘要）"
+          "problemZh": "HBF每比特便宜且容量大，但额外容量能否在满足延迟目标后降低LLM服务成本，不能仅凭存储价格推断。",
+          "gapZh": "粗粒度内存模型忽视闪存行为，固定执行轨迹又遗漏调度反馈，单一架构比较难解释寿命和剩余价值的影响。",
+          "whyImportantZh": "LLM内存层次的设计应同时考虑吞吐、延迟目标和设备使用期限，避免容量增加却提高长期服务成本。",
+          "userRelevanceZh": "直接关联LLM服务、KV缓存放置、异构内存与软硬协同，适合当前推理芯片和内存体系研究主线。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.03685v1（第III–V节）"
         },
         "methodDetail": {
-          "coreIdeaZh": "先预测零功率的离散概率，再对正功率的logit变换变量训练扩散模型，并使用掩码损失。",
+          "coreIdeaZh": "保留原生vLLM调度，以依赖执行图闭环更新时间与内存状态，结合行为级HBF模型和资本成本模型进行多层探索。",
           "componentsZh": [
-            "零功率分类器",
-            "正功率条件扩散模型",
-            "logit变量变换和掩码训练损失"
+            "原生vLLM调度前端与计算通信内存依赖图",
+            "刻画闪存访问及维护行为的高效后端",
+            "考虑SLO吞吐、磨损寿命和剩余价值的每token资本成本模型"
           ],
-          "hardwareSystemDetailZh": "已读摘要未给出设备型号、执行延迟、吞吐或能耗；不能把预测评分改进解释为硬件收益。",
-          "noveltyZh": "将边界上的离散概率质量与正值连续密度分开，而非沿用覆盖整个实数域的扩散形式。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01749v1（作者信息及摘要）"
+          "hardwareSystemDetailZh": "支持HBF与HBM不同连接及权重、KV放置方式；执行结果反馈给批处理调度，避免单纯固定轨迹回放。",
+          "noveltyZh": "将调度执行反馈和闪存内部机制与设备寿命经济性统一，而非只以购买成本或单kernel性能评价容量扩展。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.03685v1（第III–V节）"
         },
         "experimentDetail": {
-          "setupZh": "使用GEFCom2014三个电站两年小时数据及存档天气预报，并在PVOD中国十站数据上检查泛化。",
-          "baselinesZh": "对比无界扩散、四种基准方法及更大的注意力网络；本轮未核验四种基准的完整定义。",
+          "setupZh": "非HBF部分以A800上的Llama-3.1-8B及Qwen3.5-35B-A3B校准；HBF部分与内部事件驱动模型比较，并模拟不同服务架构。",
+          "baselinesZh": "GPU实测用于非HBF吞吐验证，内部事件模型用于HBF行为验证；设计空间对照全HBF、混合及级联内存与其他扩容方式。",
           "metricsZh": [
-            "连续秩概率评分CRPS",
-            "物理边界外样本比例"
+            "满足SLO的输出token吞吐",
+            "P95 TTFT与TPOT",
+            "每token资本成本",
+            "预测误差与设备寿命"
           ],
-          "mainResultsZh": "摘要报告相对无界模型CRPS改善11–14%，相对最佳基准改善13–20%；独立数据集重现边界行为，但方法总体排名未复现。",
-          "limitationsZh": "本轮主要依据摘要，未核验全部训练细节及置信区间；跨数据集结果限制普遍优越性的结论。",
-          "evidence": "队列完整摘要及公开HTML摘要明确列出数据、CRPS对照、越界现象与跨数据集限制。"
+          "mainResultsZh": "平均吞吐误差相对GPU实测为2.01%，HBF行为相对事件模型误差为5.10%；正文发现HBF收益依赖负载和放置，固定GPU数扩容未必降成本。",
+          "limitationsZh": "HBF尚无对应产品实测；忽略功耗运营成本，假设理想磨损均衡且公开价格有不确定性；不含推测解码及真实Agent轨迹验证。",
+          "evidence": "队列完整摘要；公开HTML第IV节区分GPU实测校准与HBF事件模型验证，第V节说明工作负载、设计空间与局限。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.01749v1（作者信息及摘要）"
+            "https://arxiv.org/html/2612.03685v1（第III–V节）"
           ],
-          "affiliationEvidence": "公开HTML作者信息L47明确列出Krzysztof Siwek单位。",
-          "experimentEvidence": "队列完整摘要及公开HTML摘要明确列出数据、CRPS对照、越界现象与跨数据集限制。",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要；公开HTML第IV节区分GPU实测校准与HBF事件模型验证，第V节说明工作负载、设计空间与局限。",
           "missingFields": [
-            "完整基线配置",
-            "训练硬件及系统成本",
+            "DBLP/arXiv元数据中的作者单位",
+            "真实HBF产品测量",
+            "功耗和运营成本",
+            "真实Agent请求轨迹",
             "独立复现"
           ]
         },
         "confidence": {
           "summary": 0.9,
           "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
-          "affiliations": 0.93
+          "method": 0.92,
+          "experiments": 0.92,
+          "affiliations": 0
         }
       }
     },
     {
-      "id": "arxiv:2612.01937",
+      "id": "arxiv:2612.04170",
       "digest": {
-        "summaryZh": "CMED针对整图扰动与局部补丁留下的不同特征，融合解码查询密度、门控集合分类、纹理异常和JPEG重编码一致性信号。KITTI与BDD100K评估支持未知攻击检测，但其贡献属于检测模型鲁棒性，不能据此宣称LLM部署效率或硬件防护能力。",
-        "motivationZh": "检测Transformer可能受整图扰动或局部补丁欺骗，而两类攻击在模型内部的痕迹并不相同。只在整图攻击上训练查询分类器难以识别未知补丁，单一特征空间的检测覆盖不足。对多模态系统鲁棒性有间接参考，未提出LLM执行优化、量化机制或处理器设计。",
-        "methodZh": "按威胁痕迹设置多个专家，结合查询密度与GASC、骨干纹理异常、JPEG重编码变化，再用共形校准融合。根据攻击在不同层次留下的信号分配专家，而不是将局部补丁视为整图扰动的同分布变化。",
-        "experimentsZh": "在KITTI和BDD100K上评估整图扰动、未见补丁家族及实例，并测试迁移到DINO检测器。对比PAD、NutNet、Jedi及扩散检测器EPS-AD，包含同预算随机噪声作为额外负类的检查。摘要报告未知补丁家族AUROC为0.818–0.966，未知实例为0.951–0.994；部分单灰度扰动设置下EPS-AD更高，但对随机噪声更敏感。",
+        "summaryZh": "SparsePIM+用行索引相似性分组、行缓冲对齐格式和bank组到逻辑die的分级累加减少SpMV部分和流量。其对HBM内部带宽和TSV窗口的利用值得参考，但验证基于通用稀疏矩阵与仿真，不能直接外推为LLM稀疏注意力加速。",
+        "motivationZh": "稀疏矩阵向量乘法访存不规则，分散bank产生的部分结果还需跨层累加，削弱HBM内部并行优势。在带宽受限的稀疏执行中，累加位置和数据格式决定有效流量及计算等待时间，而非仅由乘法器数量决定。只把乘法移入内存不足以解决索引访问、负载失衡和部分和返回主机的归约瓶颈。可为稀疏执行、内存侧累加和层次数据通路设计提供参考；需进一步验证其与LLM稀疏分布的匹配程度。",
+        "methodZh": "按行索引相似性聚类矩阵列并平衡非零分布，使用DRAF对齐DRAM行，再由局部BGA与逻辑die GA分级归并部分和。联合数据布局和分级归约位置，减少稀疏索引间接访问及跨bank组部分和流量，而非仅提高PIM算术并行度。",
+        "experimentsZh": "采用DRAMSim3派生周期模拟器与通用稀疏矩阵，RTL用SAED14nm库综合；GPU对照为RTX3080上的cuSPARSE。与既有HBM-PIM SpMV设计及RTX3080比较，GPU计时覆盖传输至结果取回，PIM计时包括编程、初始化、计算与取回。摘要报告相对既有PIM设计平均加速1.38倍、相对GPU平均6.16倍；正文格式表显示DRAF在部分矩阵上比CSR/CSC占更多字节。",
         "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "目标检测",
-          "对抗攻击",
-          "共形校准",
-          "多专家融合"
+          "稀疏计算",
+          "层次累加",
+          "HBM",
+          "数据布局"
         ],
-        "importance": 2,
-        "researchFitZh": "对多模态系统鲁棒性有间接参考，未提出LLM执行优化、量化机制或处理器设计。",
-        "hardwareRelevance": 1,
+        "importance": 4,
+        "researchFitZh": "可为稀疏执行、内存侧累加和层次数据通路设计提供参考；需进一步验证其与LLM稀疏分布的匹配程度。",
+        "hardwareRelevance": 4,
         "algorithmRelevance": 3,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "适合作为视觉鲁棒性方法备查，当前阅读优先级低于LLM体系结构与系统研究。",
-        "limitationsZh": "基准攻击覆盖并非任意攻击保证；本轮未核验完整威胁预算、校准样本量与实际部署开销。",
+        "systemRelevance": 3,
+        "readPriority": "deep-read",
+        "whyReadZh": "重点阅读局部与全局累加的数据通路，以及数据格式额外字节开销，提取可迁移到内存侧稀疏执行的机制。",
+        "limitationsZh": "主要验证低非零比例的通用稀疏矩阵，不含LLM端到端服务；预处理代价与格式填充需另计，综合不是芯片实测。",
         "motivationDetail": {
-          "problemZh": "检测Transformer可能受整图扰动或局部补丁欺骗，而两类攻击在模型内部的痕迹并不相同。",
-          "gapZh": "只在整图攻击上训练查询分类器难以识别未知补丁，单一特征空间的检测覆盖不足。",
-          "whyImportantZh": "检测器漏报或虚构目标影响视觉系统可靠性，需要在控制干净样本误报的同时覆盖多种威胁。",
-          "userRelevanceZh": "对多模态系统鲁棒性有间接参考，未提出LLM执行优化、量化机制或处理器设计。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01937v1（摘要与作者区）"
+          "problemZh": "稀疏矩阵向量乘法访存不规则，分散bank产生的部分结果还需跨层累加，削弱HBM内部并行优势。",
+          "gapZh": "只把乘法移入内存不足以解决索引访问、负载失衡和部分和返回主机的归约瓶颈。",
+          "whyImportantZh": "在带宽受限的稀疏执行中，累加位置和数据格式决定有效流量及计算等待时间，而非仅由乘法器数量决定。",
+          "userRelevanceZh": "可为稀疏执行、内存侧累加和层次数据通路设计提供参考；需进一步验证其与LLM稀疏分布的匹配程度。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04170v1（第V-C、VI节及表IV）"
         },
         "methodDetail": {
-          "coreIdeaZh": "按威胁痕迹设置多个专家，结合查询密度与GASC、骨干纹理异常、JPEG重编码变化，再用共形校准融合。",
+          "coreIdeaZh": "按行索引相似性聚类矩阵列并平衡非零分布，使用DRAF对齐DRAM行，再由局部BGA与逻辑die GA分级归并部分和。",
           "componentsZh": [
-            "含无目标查询的类条件密度评分",
-            "门控注意力集合分类器GASC",
-            "干净数据拟合的纹理异常和重编码专家",
-            "设定干净误报率的共形多专家融合"
+            "列聚类及bank组负载平衡",
+            "DRAM行对齐的稀疏格式DRAF",
+            "bank组局部累加器BGA",
+            "利用可用TSV传输窗口的全局GA与仲裁器"
           ],
-          "hardwareSystemDetailZh": "这是目标检测的算法防御；已读证据未给出部署设备与端到端时延，专家增加的计算成本仍待核验。",
-          "noveltyZh": "根据攻击在不同层次留下的信号分配专家，而不是将局部补丁视为整图扰动的同分布变化。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01937v1（摘要与作者区）"
+          "hardwareSystemDetailZh": "bank旁SIMD计算外积部分和，BGA按行索引本地归并，GA在逻辑die继续归并并将结果置于主机可访问缓冲，重叠计算与结果取回。",
+          "noveltyZh": "联合数据布局和分级归约位置，减少稀疏索引间接访问及跨bank组部分和流量，而非仅提高PIM算术并行度。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04170v1（第V-C、VI节及表IV）"
         },
         "experimentDetail": {
-          "setupZh": "在KITTI和BDD100K上评估整图扰动、未见补丁家族及实例，并测试迁移到DINO检测器。",
-          "baselinesZh": "对比PAD、NutNet、Jedi及扩散检测器EPS-AD，包含同预算随机噪声作为额外负类的检查。",
+          "setupZh": "采用DRAMSim3派生周期模拟器与通用稀疏矩阵，RTL用SAED14nm库综合；GPU对照为RTX3080上的cuSPARSE。",
+          "baselinesZh": "与既有HBM-PIM SpMV设计及RTX3080比较，GPU计时覆盖传输至结果取回，PIM计时包括编程、初始化、计算与取回。",
           "metricsZh": [
-            "攻击检测AUROC",
-            "干净样本误报控制"
+            "SpMV端到端执行时间",
+            "加速比",
+            "每非零元素存储字节",
+            "RTL面积和功耗估计"
           ],
-          "mainResultsZh": "摘要报告未知补丁家族AUROC为0.818–0.966，未知实例为0.951–0.994；部分单灰度扰动设置下EPS-AD更高，但对随机噪声更敏感。",
-          "limitationsZh": "基准攻击覆盖并非任意攻击保证；本轮未核验完整威胁预算、校准样本量与实际部署开销。",
-          "evidence": "队列完整摘要及公开HTML摘要列出数据集、对照检测器、AUROC范围和EPS-AD例外。"
+          "mainResultsZh": "摘要报告相对既有PIM设计平均加速1.38倍、相对GPU平均6.16倍；正文格式表显示DRAF在部分矩阵上比CSR/CSC占更多字节。",
+          "limitationsZh": "主要验证低非零比例的通用稀疏矩阵，不含LLM端到端服务；预处理代价与格式填充需另计，综合不是芯片实测。",
+          "evidence": "队列完整摘要；公开HTML第VI节明确模拟器、GPU计时和综合流程，表III列工作负载，表IV列格式字节开销。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.01937v1（摘要与作者区）"
+            "https://arxiv.org/html/2612.04170v1（第V-C、VI节及表IV）"
           ],
-          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；不按姓名、邮箱或项目归属推断单位。",
-          "experimentEvidence": "队列完整摘要及公开HTML摘要列出数据集、对照检测器、AUROC范围和EPS-AD例外。",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要；公开HTML第VI节明确模拟器、GPU计时和综合流程，表III列工作负载，表IV列格式字节开销。",
           "missingFields": [
-            "完整威胁预算核验",
-            "部署硬件和时延",
-            "作者逐人单位映射"
+            "DBLP/arXiv元数据中的作者单位",
+            "LLM工作负载验证",
+            "完整预处理摊销核验",
+            "流片测量",
+            "独立复现"
           ]
         },
         "confidence": {
           "summary": 0.9,
           "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
+          "method": 0.91,
+          "experiments": 0.91,
           "affiliations": 0
         }
       }
     },
     {
-      "id": "arxiv:2612.01157",
+      "id": "arxiv:2612.03752",
       "digest": {
-        "summaryZh": "本文比较球面CNN、DeepSphere和图Transformer估计宇宙微波背景非高斯性，并用KSW估计器作基线。神经网络的优势主要出现在远超当前观测约束的振幅区间，在近高斯极限仍落后；这是天体物理估计研究，不能将模型结构一词误读为芯片体系结构。",
-        "motivationZh": "需要从球面像素化的宇宙微波背景温度图估计局域型原初非高斯性，并辨别神经方法的适用区间。传统KSW依赖弱非高斯近似，但神经网络是否在接近实际观测的区间更好，不能由大振幅结果推断。只涉及球面学习模型的统计精度比较，与LLM加速、近存计算和芯片架构主线无直接关系。",
-        "methodZh": "在HEALPix模拟图上比较像素CNN、DeepSphere与HEALPix图Transformer，并与KSW估计及多次训练集成对照。在噪声和掩码等不同观测条件下明确比较弱非高斯极限与大振幅区间的精度变化。",
-        "experimentsZh": "模拟图分辨率Nside=64、谐波上限191，比较干净、含噪、掩码及噪声与掩码联合四种条件。KSW估计器以及HEALPix CNN、DeepSphere和图Transformer相互对照。摘要报告零非高斯振幅处KSW优于三种网络；更大振幅时最佳网络RMSE较低，五个独立模型平均改善全范围精度。",
-        "affiliationsZh": "梨花女子大学；亚太理论物理中心；韩国天文研究院；韩国科学技术联合大学院大学",
-        "tags": [
-          "球面神经网络",
-          "宇宙微波背景",
-          "统计估计"
-        ],
-        "importance": 1,
-        "researchFitZh": "只涉及球面学习模型的统计精度比较，与LLM加速、近存计算和芯片架构主线无直接关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 2,
-        "systemRelevance": 1,
-        "readPriority": "reject",
-        "whyReadZh": "主题是宇宙学参数估计，建议从LLM硬件主线阅读清单中降级保存。",
-        "limitationsZh": "优势主要超出现有观测约束，不证明近高斯极限的灵敏度改善；本轮未核验完整训练与计算成本。",
-        "motivationDetail": {
-          "problemZh": "需要从球面像素化的宇宙微波背景温度图估计局域型原初非高斯性，并辨别神经方法的适用区间。",
-          "gapZh": "传统KSW依赖弱非高斯近似，但神经网络是否在接近实际观测的区间更好，不能由大振幅结果推断。",
-          "whyImportantZh": "区分理论适用边界与观测敏感度，避免把远离实际约束的估计优势推广到真实宇宙学测量。",
-          "userRelevanceZh": "只涉及球面学习模型的统计精度比较，与LLM加速、近存计算和芯片架构主线无直接关系。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01157v1（作者信息及摘要）"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "在HEALPix模拟图上比较像素CNN、DeepSphere与HEALPix图Transformer，并与KSW估计及多次训练集成对照。",
-          "componentsZh": [
-            "HEALPix球面模拟温度图",
-            "三种球面神经网络",
-            "KSW双谱估计基线",
-            "独立训练模型预测平均"
-          ],
-          "hardwareSystemDetailZh": "此处架构指神经网络结构；已读摘要未披露处理器设计、硬件加速或训练推理效率对照。",
-          "noveltyZh": "在噪声和掩码等不同观测条件下明确比较弱非高斯极限与大振幅区间的精度变化。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.01157v1（作者信息及摘要）"
-        },
-        "experimentDetail": {
-          "setupZh": "模拟图分辨率Nside=64、谐波上限191，比较干净、含噪、掩码及噪声与掩码联合四种条件。",
-          "baselinesZh": "KSW估计器以及HEALPix CNN、DeepSphere和图Transformer相互对照。",
-          "metricsZh": [
-            "非高斯振幅估计RMSE",
-            "全振幅范围的估计准确度"
-          ],
-          "mainResultsZh": "摘要报告零非高斯振幅处KSW优于三种网络；更大振幅时最佳网络RMSE较低，五个独立模型平均改善全范围精度。",
-          "limitationsZh": "优势主要超出现有观测约束，不证明近高斯极限的灵敏度改善；本轮未核验完整训练与计算成本。",
-          "evidence": "队列完整摘要及公开HTML摘要列出模拟分辨率、四种观测条件、KSW对照和振幅适用边界。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract",
-            "https://arxiv.org/html/2612.01157v1（作者信息及摘要）"
-          ],
-          "affiliationEvidence": "公开HTML作者信息L58–59逐人列出以上单位；中文译名对应原文机构。",
-          "experimentEvidence": "队列完整摘要及公开HTML摘要列出模拟分辨率、四种观测条件、KSW对照和振幅适用边界。",
-          "missingFields": [
-            "完整训练配置核验",
-            "计算成本和硬件评估"
-          ]
-        },
-        "confidence": {
-          "summary": 0.9,
-          "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
-          "affiliations": 0.93
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.02068",
-      "digest": {
-        "summaryZh": "研究联合TESS凌星时间与HARPS径向速度，通过动力学拟合刻画TOI-125行星系统，并报告第四颗亚海王星。文中使用GPU加速搜索作为天文分析工具，核心贡献并非GPU体系结构；第五个残差信号仍未确认行星性质。",
-        "motivationZh": "TOI-125已知行星接近轨道共振，需要结合凌星时间变化与径向速度改进质量和偏心率估计。仅靠单一观测不足以充分约束系统动力学，也可能遗漏更长周期的凌星事件或残差信号。GPU在此只是观测数据处理工具，与LLM训推、加速器设计和内存层次研究无直接联系。",
-        "methodZh": "用扩展TESS光变和存档HARPS径向速度联合N体动力学拟合，并以GPU加速算法搜索额外凌星。联合动力学约束改进已知行星参数，并识别第四颗凌星行星而非提出通用计算硬件。",
-        "experimentsZh": "分析TOI-125系统的扩展TESS光变与HARPS存档观测，联合约束已知和新增行星。本轮摘要未给出GPU算法性能基线；天文分析以原有三颗行星表征及观测残差作参照。摘要报告第四颗行星周期约49.059天、半径约3.03个地球半径，并改进已知行星质量；第五信号目前不能确认为行星。",
-        "affiliationsZh": "意大利INAF都灵天体物理台、帕多瓦天文台；帕多瓦大学；米兰大学；苏黎世联邦理工学院",
-        "tags": [
-          "系外行星",
-          "动力学拟合",
-          "天文观测"
-        ],
-        "importance": 1,
-        "researchFitZh": "GPU在此只是观测数据处理工具，与LLM训推、加速器设计和内存层次研究无直接联系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "reject",
-        "whyReadZh": "研究重点是行星系统表征，仅含GPU工具使用，不适合占据LLM体系结构主线阅读时间。",
-        "limitationsZh": "摘要为节略版，本轮未核验完整数据处理与不确定度表；未提供GPU性能对照。",
-        "motivationDetail": {
-          "problemZh": "TOI-125已知行星接近轨道共振，需要结合凌星时间变化与径向速度改进质量和偏心率估计。",
-          "gapZh": "仅靠单一观测不足以充分约束系统动力学，也可能遗漏更长周期的凌星事件或残差信号。",
-          "whyImportantZh": "同类多行星系统的质量、半径和轨道约束有助研究形成演化及内部结构的差异。",
-          "userRelevanceZh": "GPU在此只是观测数据处理工具，与LLM训推、加速器设计和内存层次研究无直接联系。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02068v1（作者信息及目录）"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "用扩展TESS光变和存档HARPS径向速度联合N体动力学拟合，并以GPU加速算法搜索额外凌星。",
-          "componentsZh": [
-            "TESS凌星时间测量",
-            "HARPS径向速度观测",
-            "TTV与RV联合N体拟合",
-            "GPU加速凌星搜索"
-          ],
-          "hardwareSystemDetailZh": "摘要仅说明GPU加速搜索，没有设备型号、kernel实现或加速比，不能据此评为处理器架构论文。",
-          "noveltyZh": "联合动力学约束改进已知行星参数，并识别第四颗凌星行星而非提出通用计算硬件。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02068v1（作者信息及目录）"
-        },
-        "experimentDetail": {
-          "setupZh": "分析TOI-125系统的扩展TESS光变与HARPS存档观测，联合约束已知和新增行星。",
-          "baselinesZh": "本轮摘要未给出GPU算法性能基线；天文分析以原有三颗行星表征及观测残差作参照。",
-          "metricsZh": [
-            "行星轨道周期",
-            "半径与质量估计",
-            "凌星时间变化"
-          ],
-          "mainResultsZh": "摘要报告第四颗行星周期约49.059天、半径约3.03个地球半径，并改进已知行星质量；第五信号目前不能确认为行星。",
-          "limitationsZh": "摘要为节略版，本轮未核验完整数据处理与不确定度表；未提供GPU性能对照。",
-          "evidence": "队列完整节略摘要明确列出TESS、HARPS、第四行星参数及第五信号的未确认状态。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract",
-            "https://arxiv.org/html/2612.02068v1（作者信息及目录）"
-          ],
-          "affiliationEvidence": "公开HTML作者区L36–38明确列出各作者单位。",
-          "experimentEvidence": "队列完整节略摘要明确列出TESS、HARPS、第四行星参数及第五信号的未确认状态。",
-          "missingFields": [
-            "GPU性能基线",
-            "设备及实现细节",
-            "全文实验与不确定度核验"
-          ]
-        },
-        "confidence": {
-          "summary": 0.9,
-          "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
-          "affiliations": 0.93
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.00902",
-      "digest": {
-        "summaryZh": "本文将AI能力榜单历史与模型用量及企业采用数据连接，研究能力领先是否带来额外市场收益。作者发现需求随质量接近前沿而增长，却未检出稳健的第一名额外溢价；这是经济学实证，不能直接推出算力投入回报或模型部署策略。",
-        "motivationZh": "AI前沿的能力排名变化频繁，需要检验领先地位是否产生超越模型质量本身的需求收益。把榜单第一等同市场赢家，会混淆质量、排名标签和实验室发布行为，需要分别识别。可作AI产业背景资料，未研究LLM执行、芯片设计、量化或系统资源效率。",
-        "methodZh": "从Internet Archive榜单快照构建每日能力阶梯，关联用量与采用数据，并利用重评分导致的名次变化检查第一名溢价。把质量水平与第一名身份拆开，并观察不改变模型本身的重评分名次变化及后续发布行为。",
-        "experimentsZh": "使用2024–2026年Artificial Analysis存档榜单，连接OpenRouter份额、LMArena评分及Ramp企业采用数据。以能力接近前沿但非第一的情况及重评分前后作对照；本轮未核验全部回归与因果识别假设。摘要报告领先通常短暂，第一名未显示额外需求溢价，失去领先后四个月未观察到提前发布；较小溢价仍不能排除。",
-        "affiliationsZh": "Yukun Zhang：香港中文大学；Qiqi Xu：中国人民大学",
-        "tags": [
-          "AI产业",
-          "能力评估",
-          "需求分析"
-        ],
-        "importance": 1,
-        "researchFitZh": "可作AI产业背景资料，未研究LLM执行、芯片设计、量化或系统资源效率。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "适合作为产业竞争背景备查，当前对LLM硬件与系统设计的直接指导有限。",
-        "limitationsZh": "结论依赖平台样本与能力指标，不代表所有市场或全部收益；未检出溢价不等于证明溢价为零。",
-        "motivationDetail": {
-          "problemZh": "AI前沿的能力排名变化频繁，需要检验领先地位是否产生超越模型质量本身的需求收益。",
-          "gapZh": "把榜单第一等同市场赢家，会混淆质量、排名标签和实验室发布行为，需要分别识别。",
-          "whyImportantZh": "判断领先的经济价值有助理解模型竞争动力，但不能仅凭排名叙事推断实际采用和市场收益。",
-          "userRelevanceZh": "可作AI产业背景资料，未研究LLM执行、芯片设计、量化或系统资源效率。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.00902v1（作者信息及摘要）"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "从Internet Archive榜单快照构建每日能力阶梯，关联用量与采用数据，并利用重评分导致的名次变化检查第一名溢价。",
-          "componentsZh": [
-            "历史能力榜单阶梯",
-            "OpenRouter用量份额及LMArena、Ramp数据连接",
-            "榜单重评分对照",
-            "失去领先后的发布行为分析"
-          ],
-          "hardwareSystemDetailZh": "分析对象是需求与发布行为，未披露加速器设计或推理硬件实验；不应将经济领先解释为硬件性能领先。",
-          "noveltyZh": "把质量水平与第一名身份拆开，并观察不改变模型本身的重评分名次变化及后续发布行为。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.00902v1（作者信息及摘要）"
-        },
-        "experimentDetail": {
-          "setupZh": "使用2024–2026年Artificial Analysis存档榜单，连接OpenRouter份额、LMArena评分及Ramp企业采用数据。",
-          "baselinesZh": "以能力接近前沿但非第一的情况及重评分前后作对照；本轮未核验全部回归与因果识别假设。",
-          "metricsZh": [
-            "模型用量份额",
-            "领先持续性与排名变化",
-            "失去领先后的发布时间"
-          ],
-          "mainResultsZh": "摘要报告领先通常短暂，第一名未显示额外需求溢价，失去领先后四个月未观察到提前发布；较小溢价仍不能排除。",
-          "limitationsZh": "结论依赖平台样本与能力指标，不代表所有市场或全部收益；未检出溢价不等于证明溢价为零。",
-          "evidence": "队列完整摘要及HTML摘要说明历史榜单、需求数据、重评分设计和发布时序结论。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract",
-            "https://arxiv.org/html/2612.00902v1（作者信息及摘要）"
-          ],
-          "affiliationEvidence": "公开HTML作者区L110–111以两列列出作者及对应单位。",
-          "experimentEvidence": "队列完整摘要及HTML摘要说明历史榜单、需求数据、重评分设计和发布时序结论。",
-          "missingFields": [
-            "完整识别假设和稳健性核验",
-            "硬件或系统效率实验"
-          ]
-        },
-        "confidence": {
-          "summary": 0.9,
-          "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
-          "affiliations": 0.93
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.02437",
-      "digest": {
-        "summaryZh": "LLM-as-Environment用领域专家提示的模型预测状态转移，以职业、创业和球队管理场景评估开放式长期决策。它降低了搭建硬编码环境的门槛，但评价依赖模拟器真实性及参考策略；报告的效用差距不等同真实世界收益或通用规划能力上界。",
-        "motivationZh": "职业和商业等长期决策结果复杂，真实观察耗时，而硬编码转移规则难覆盖开放动作与丰富状态。已有环境常以固定规则模拟结果，限制现实性，需要能复用领域专家知识且可校准的转移机制。属于Agent长期决策和环境建模趋势，可启发工作负载设计，未直接优化推理硬件或KV缓存。",
-        "methodZh": "以专家提示的LLM裁判与代码共同更新结构化状态，保留开放动作，并通过开发集校准和留出验证构建决策环境。把专家知识一次写入转移提示，代替逐决策人工裁判或完全硬编码规则，并明确验证模拟器。",
-        "experimentsZh": "FuzzyDecisionBench包括职业规划、创业及NFL主教练；正文比较十个前沿模型，以多个种子运行评价案例。用简单脚本策略作低参考，以可读环境代码并搜索候选轨迹的特权搜索策略作近似上参考。摘要报告最强模型仅闭合近似上参考与低参考间37.1–69.1%的效用差距，且常收敛到相似常规策略。",
+        "summaryZh": "Functional leasing在共享IP端点逐请求验证有期限的ECC凭证，只有合法调用才释放功能锁，减少对上游访问控制的单点依赖。AES原型由Linux SoC与RTL仿真及综合评估；约3.1%的开销是相对软件往返时间的预期值，不能混同硬件交易的比例。",
+        "motivationZh": "多租户与chiplet系统共享IP，若上游IOMMU或互连防火墙误配，被绕过的请求仍可使用完全解锁的目标功能。共享加速器需要在目标端保持可验证的使用边界，避免单个上游检查失误就暴露完整硬件功能。传统逻辑锁通常一次性激活，缺少绑定调用者、目标和有效期的逐请求运行时授权。与多租户加速器和chiplet安全边界相关，但非LLM算子性能优化，适合作为架构安全补充方向。",
+        "methodZh": "可信根将功能解锁信息与调用授权编码进ECC凭证，端点wrapper结合硬件附带的上下文身份与epoch逐请求验证。把制造期的一次性逻辑激活改为逐请求功能租赁，将授权验证放进共享IP本身。",
+        "experimentsZh": "在Verilator模拟Linux VexRiscv-SMP SoC上的AES外设，并用VCS隔离wrapper周期；ASAP7库用于RTL综合估计。对照无保护AES外设的软件往返与独立RTL交易，区分Linux系统调用及MMIO开销和授权电路周期。RTL租约检查为101周期，在100MHz下为1.01微秒；相对约32微秒无保护Linux往返预期增加约3.1%，完整wrapper综合面积0.0133平方毫米。",
         "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "长期决策",
-          "Agent评估",
-          "环境模拟",
-          "世界模型"
+          "共享加速器",
+          "硬件授权",
+          "Chiplet安全",
+          "ECC"
         ],
         "importance": 3,
-        "researchFitZh": "属于Agent长期决策和环境建模趋势，可启发工作负载设计，未直接优化推理硬件或KV缓存。",
+        "researchFitZh": "与多租户加速器和chiplet安全边界相关，但非LLM算子性能优化，适合作为架构安全补充方向。",
+        "hardwareRelevance": 4,
+        "algorithmRelevance": 2,
+        "systemRelevance": 3,
+        "readPriority": "skim",
+        "whyReadZh": "适合了解多租户IP的端点授权及可信边界，尤其要分开审视硬件周期和软件往返开销。",
+        "limitationsZh": "这是系统与RTL仿真及综合结果，非流片实测；依赖可信根、身份标记、传输认证和状态清理，不覆盖可信端点内物理与侧信道攻击。",
+        "motivationDetail": {
+          "problemZh": "多租户与chiplet系统共享IP，若上游IOMMU或互连防火墙误配，被绕过的请求仍可使用完全解锁的目标功能。",
+          "gapZh": "传统逻辑锁通常一次性激活，缺少绑定调用者、目标和有效期的逐请求运行时授权。",
+          "whyImportantZh": "共享加速器需要在目标端保持可验证的使用边界，避免单个上游检查失误就暴露完整硬件功能。",
+          "userRelevanceZh": "与多租户加速器和chiplet安全边界相关，但非LLM算子性能优化，适合作为架构安全补充方向。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.03752v1（第3、4、6节及表4）"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "可信根将功能解锁信息与调用授权编码进ECC凭证，端点wrapper结合硬件附带的上下文身份与epoch逐请求验证。",
+          "componentsZh": [
+            "可信根签发有期限的ECC租约凭证",
+            "可信调用者身份及epoch标记",
+            "端点译码、校验与功能锁门控",
+            "双bank epoch切换及在途请求排空"
+          ],
+          "hardwareSystemDetailZh": "端点不保存每租约表项，使用本地绑定密钥重构校验模式；授权通过才释放功能密钥，epoch更新和状态清理依赖可信硬件协议。",
+          "noveltyZh": "把制造期的一次性逻辑激活改为逐请求功能租赁，将授权验证放进共享IP本身。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.03752v1（第3、4、6节及表4）"
+        },
+        "experimentDetail": {
+          "setupZh": "在Verilator模拟Linux VexRiscv-SMP SoC上的AES外设，并用VCS隔离wrapper周期；ASAP7库用于RTL综合估计。",
+          "baselinesZh": "对照无保护AES外设的软件往返与独立RTL交易，区分Linux系统调用及MMIO开销和授权电路周期。",
+          "metricsZh": [
+            "租约验证周期与延迟",
+            "应用往返时间的预期增量",
+            "RTL面积及功耗估计"
+          ],
+          "mainResultsZh": "RTL租约检查为101周期，在100MHz下为1.01微秒；相对约32微秒无保护Linux往返预期增加约3.1%，完整wrapper综合面积0.0133平方毫米。",
+          "limitationsZh": "这是系统与RTL仿真及综合结果，非流片实测；依赖可信根、身份标记、传输认证和状态清理，不覆盖可信端点内物理与侧信道攻击。",
+          "evidence": "队列完整摘要；公开HTML第6.2节和表4区分Verilator Linux基线、VCS独立周期与ASAP7综合，可信边界见第3节。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.03752v1（第3、4、6节及表4）"
+          ],
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要；公开HTML第6.2节和表4区分Verilator Linux基线、VCS独立周期与ASAP7综合，可信边界见第3节。",
+          "missingFields": [
+            "DBLP/arXiv元数据中的作者单位",
+            "流片测量",
+            "真实多跳NoC部署",
+            "LLM加速器验证",
+            "独立复现"
+          ]
+        },
+        "confidence": {
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.9,
+          "experiments": 0.9,
+          "affiliations": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.03203",
+      "digest": {
+        "summaryZh": "本文通过删除工具说明中的关键信息，在可控数据检索任务中分析LLM工具选择的歧义上限。模型接近部分理论预期，但复杂接口和参数约束仍会导致错误，恢复缺失说明也依赖较高推理投入；结果不等于真实复杂Agent已能可靠自修复工具。",
+        "motivationZh": "工具使用基准趋于饱和，但实际接口说明稀疏或隐含知识未记录时，模型仍会选择错误工具或参数。识别失败来源可避免盲目增加推理预算，也有助决定应该改进说明、探索过程还是模型能力。现有得分难区分信息缺失造成的不可辨识，与模型忽略已给约束或接口复杂度造成的执行错误。对Agent工具协议和推理预算分配有间接启发，没有直接研究LLM硬件、量化或缓存体系。",
+        "methodZh": "在简单数据检索任务中控制工具说明缺失程度，构造可预期的性能上限，再检查自动探索是否找回缺失信息。把信息缺失导致的可达上限与已文档化接口上的执行错误分开，避免将所有失败归咎于模型推理。",
+        "experimentsZh": "使用简单数据检索环境，比较不同说明歧义、函数复杂度和推理投入下的工具选择与文档恢复表现。完整或不同程度缺失的工具说明，以及不同推理投入形成对照；本轮未核验所有模型配置。摘要报告前沿模型在不同歧义下接近预期上限，但复杂函数即使有说明仍损害表现，模型也会忽略参数约束；恢复说明需要较高推理投入。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
+        "tags": [
+          "工具调用",
+          "接口歧义",
+          "Agent评估"
+        ],
+        "importance": 2,
+        "researchFitZh": "对Agent工具协议和推理预算分配有间接启发，没有直接研究LLM硬件、量化或缓存体系。",
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 3,
+        "systemRelevance": 2,
+        "readPriority": "skim",
+        "whyReadZh": "可略读歧义上限的定义，帮助解释工具调用失败并设计更有区分度的Agent评测。",
+        "limitationsZh": "主要依据已读完整摘要；简单检索设置不能替代真实API和长时Agent评估，本轮未核验完整成本与显著性。",
+        "motivationDetail": {
+          "problemZh": "工具使用基准趋于饱和，但实际接口说明稀疏或隐含知识未记录时，模型仍会选择错误工具或参数。",
+          "gapZh": "现有得分难区分信息缺失造成的不可辨识，与模型忽略已给约束或接口复杂度造成的执行错误。",
+          "whyImportantZh": "识别失败来源可避免盲目增加推理预算，也有助决定应该改进说明、探索过程还是模型能力。",
+          "userRelevanceZh": "对Agent工具协议和推理预算分配有间接启发，没有直接研究LLM硬件、量化或缓存体系。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.03203v1（摘要）"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "在简单数据检索任务中控制工具说明缺失程度，构造可预期的性能上限，再检查自动探索是否找回缺失信息。",
+          "componentsZh": [
+            "可控缺失信息的工具调用任务",
+            "歧义程度对应的预期性能上限",
+            "接口复杂度与参数约束对照",
+            "自动文档探索与恢复评估"
+          ],
+          "hardwareSystemDetailZh": "属于工具调用及说明质量的算法评测，已读摘要未给出芯片设计、kernel或系统吞吐优化。",
+          "noveltyZh": "把信息缺失导致的可达上限与已文档化接口上的执行错误分开，避免将所有失败归咎于模型推理。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.03203v1（摘要）"
+        },
+        "experimentDetail": {
+          "setupZh": "使用简单数据检索环境，比较不同说明歧义、函数复杂度和推理投入下的工具选择与文档恢复表现。",
+          "baselinesZh": "完整或不同程度缺失的工具说明，以及不同推理投入形成对照；本轮未核验所有模型配置。",
+          "metricsZh": [
+            "工具选择及调用正确性",
+            "相对预期上限的差距",
+            "缺失说明恢复能力"
+          ],
+          "mainResultsZh": "摘要报告前沿模型在不同歧义下接近预期上限，但复杂函数即使有说明仍损害表现，模型也会忽略参数约束；恢复说明需要较高推理投入。",
+          "limitationsZh": "主要依据已读完整摘要；简单检索设置不能替代真实API和长时Agent评估，本轮未核验完整成本与显著性。",
+          "evidence": "队列完整摘要与公开HTML摘要明确说明数据检索设置、说明缺失对照、函数复杂度及推理投入的结论。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.03203v1（摘要）"
+          ],
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要与公开HTML摘要明确说明数据检索设置、说明缺失对照、函数复杂度及推理投入的结论。",
+          "missingFields": [
+            "DBLP/arXiv元数据中的作者单位",
+            "完整模型与任务配置核验",
+            "端到端费用和时延",
+            "真实复杂工具泛化"
+          ]
+        },
+        "confidence": {
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.76,
+          "experiments": 0.76,
+          "affiliations": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.03650",
+      "digest": {
+        "summaryZh": "论文利用Gaia DR4双星轨道、历元天体测量和通量比推导恒星动力学质量，构建邻近恒星的质量–光度关系。它属于天体物理观测分析，与LLM架构主线无直接联系；公开页面本轮未能读取，分析限于队列保留的完整摘要。",
+        "motivationZh": "需要评估Gaia DR4不同观测产品能否共同约束恒星质量和光度，而非仅依赖单类轨道解。可靠动力学质量有助检验恒星演化模型并识别接触双星、白矮星及多星系统的不同性质。双星和多星系统的质量推断依赖光谱、掩食和天体测量信息组合，不同系统不能直接套用同一经验关系。这是恒星观测与参数推断研究，不涉及AI处理器、LLM训练推理或内存层次设计。",
+        "methodZh": "组合双线光谱轨道与掩食或天体测量轨道，并对分辨双星拟合历元观测，再将质量与G波段绝对星等关系作热改正。展示多种Gaia DR4产品联合确定多星动力学质量及局部质量–光度关系的能力。",
+        "experimentsZh": "利用AstroSpectroSB2系统和分辨双星等Gaia DR4观测，摘要称最终以637颗恒星约束质量–光度关系。将导出的关系与理论演化轨迹及经验关系比较，包括近红外经验关系；具体拟合配置未在摘要中完整披露。摘要报告获得数百颗恒星的动力学质量与光度约束，并辨认接触双星的不同关系；没有LLM或硬件效率实验。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
+        "tags": [
+          "Gaia观测",
+          "恒星质量",
+          "天体物理"
+        ],
+        "importance": 1,
+        "researchFitZh": "这是恒星观测与参数推断研究，不涉及AI处理器、LLM训练推理或内存层次设计。",
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 1,
+        "systemRelevance": 1,
+        "readPriority": "reject",
+        "whyReadZh": "与用户当前LLM硬件体系结构研究方向无直接关系，应避免作为硬件主线论文优先阅读。",
+        "limitationsZh": "本轮公开HTML和摘要页均无法读取，仅使用队列完整摘要；未核验观测筛选、误差传播和完整结果表。",
+        "motivationDetail": {
+          "problemZh": "需要评估Gaia DR4不同观测产品能否共同约束恒星质量和光度，而非仅依赖单类轨道解。",
+          "gapZh": "双星和多星系统的质量推断依赖光谱、掩食和天体测量信息组合，不同系统不能直接套用同一经验关系。",
+          "whyImportantZh": "可靠动力学质量有助检验恒星演化模型并识别接触双星、白矮星及多星系统的不同性质。",
+          "userRelevanceZh": "这是恒星观测与参数推断研究，不涉及AI处理器、LLM训练推理或内存层次设计。",
+          "evidence": "队列完整arXiv摘要；"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "组合双线光谱轨道与掩食或天体测量轨道，并对分辨双星拟合历元观测，再将质量与G波段绝对星等关系作热改正。",
+          "componentsZh": [
+            "Gaia DR4非单星数据产品组合",
+            "分辨双星轨道拟合",
+            "动力学质量与分量星等推断",
+            "热改正及理论经验关系对照"
+          ],
+          "hardwareSystemDetailZh": "摘要没有提出计算硬件或LLM系统；不得由数据发布和轨道分析推断任何加速器实现。",
+          "noveltyZh": "展示多种Gaia DR4产品联合确定多星动力学质量及局部质量–光度关系的能力。",
+          "evidence": "队列完整arXiv摘要；"
+        },
+        "experimentDetail": {
+          "setupZh": "利用AstroSpectroSB2系统和分辨双星等Gaia DR4观测，摘要称最终以637颗恒星约束质量–光度关系。",
+          "baselinesZh": "将导出的关系与理论演化轨迹及经验关系比较，包括近红外经验关系；具体拟合配置未在摘要中完整披露。",
+          "metricsZh": [
+            "动力学质量",
+            "G波段绝对星等",
+            "质量–光度关系"
+          ],
+          "mainResultsZh": "摘要报告获得数百颗恒星的动力学质量与光度约束，并辨认接触双星的不同关系；没有LLM或硬件效率实验。",
+          "limitationsZh": "本轮公开HTML和摘要页均无法读取，仅使用队列完整摘要；未核验观测筛选、误差传播和完整结果表。",
+          "evidence": "仅使用daily.json保存的完整arXiv摘要，内含观测产品、样本及理论经验对照；公开HTML和abs获取失败，未声称读取全文。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract"
+          ],
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "仅使用daily.json保存的完整arXiv摘要，内含观测产品、样本及理论经验对照；公开HTML和abs获取失败，未声称读取全文。",
+          "missingFields": [
+            "DBLP/arXiv元数据中的作者单位",
+            "公开正文",
+            "作者单位",
+            "完整筛选与误差分析",
+            "硬件实验"
+          ]
+        },
+        "confidence": {
+          "summary": 0.9,
+          "motivation": 0.88,
+          "method": 0.66,
+          "experiments": 0.66,
+          "affiliations": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.04357",
+      "digest": {
+        "summaryZh": "GPL通过保持任务和历史动作不变、改变截图或屏幕描述的反事实状态对，训练计算机操作Agent真正依据当前画面行动。论文在桌面基准上报告成功率与屏幕敏感性改善；它是后训练与评测方法，尚不能据此推断实时执行成本或硬件收益。",
+        "motivationZh": "计算机操作Agent可能仅按指令与历史动作预测下一步，忽略当前界面是否真的出现预期变化。长时GUI任务中忽略失败动作后的实际界面会连续积累错误，屏幕依据是可靠执行的关键。人类示范中动作通常成功，模仿学习容易学到历史捷径，缺少迫使策略依赖实际截图的训练信号。与Agent多模态后训练趋势相关，可作为真实观察依赖的负载背景，未直接优化推理芯片与内存管理。",
+        "methodZh": "构造仅当前观察变化的反事实状态对，以强化学习奖励符合当前屏幕的动作，并用CUASense衡量动作对截图变化的敏感性。避免仅奖励任务上看似合理的动作，利用反事实观察消除不读屏幕也能获得奖励的捷径。",
+        "experimentsZh": "摘要使用1K AgentNet示范，对Qwen3.5-9B和UI-Venus-2-9B进行训练，在OSWorld-Verified和CUASense评估。比较两种基础策略与GPL训练后的版本；本轮未核验全部训练消融和资源配置。摘要报告Qwen3.5-9B成功率由37.6%至48.0%，UI-Venus-2-9B由63.6%至68.3%；前者屏幕敏感性由54.7至63.0。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
+        "tags": [
+          "GUI Agent",
+          "强化学习",
+          "反事实训练",
+          "视觉依据"
+        ],
+        "importance": 3,
+        "researchFitZh": "与Agent多模态后训练趋势相关，可作为真实观察依赖的负载背景，未直接优化推理芯片与内存管理。",
         "hardwareRelevance": 1,
         "algorithmRelevance": 4,
         "systemRelevance": 2,
         "readPriority": "skim",
-        "whyReadZh": "值得略读模拟器校准与参考策略定义，帮助区分Agent能力不足和评测环境本身的偏差。",
-        "limitationsZh": "近似特权搜索参考不是理论最优；模拟器偏差、专家提示及动力学模型影响结论，不能视为真实收益保证。",
+        "whyReadZh": "适合跟踪后训练如何加强观察依赖，为Agent可靠性研究提供比增加提示规则更具体的训练机制。",
+        "limitationsZh": "基准成功率和敏感性并不保证任意界面可靠执行；本轮未核验训练成本、所有消融或真实部署时延。",
         "motivationDetail": {
-          "problemZh": "职业和商业等长期决策结果复杂，真实观察耗时，而硬编码转移规则难覆盖开放动作与丰富状态。",
-          "gapZh": "已有环境常以固定规则模拟结果，限制现实性，需要能复用领域专家知识且可校准的转移机制。",
-          "whyImportantZh": "长期真实反馈延迟且缺少反事实，使决策模型的评测和训练难以获得可重复、低成本环境。",
-          "userRelevanceZh": "属于Agent长期决策和环境建模趋势，可启发工作负载设计，未直接优化推理硬件或KV缓存。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02437v1（摘要、实验设置及参考策略说明）"
+          "problemZh": "计算机操作Agent可能仅按指令与历史动作预测下一步，忽略当前界面是否真的出现预期变化。",
+          "gapZh": "人类示范中动作通常成功，模仿学习容易学到历史捷径，缺少迫使策略依赖实际截图的训练信号。",
+          "whyImportantZh": "长时GUI任务中忽略失败动作后的实际界面会连续积累错误，屏幕依据是可靠执行的关键。",
+          "userRelevanceZh": "与Agent多模态后训练趋势相关，可作为真实观察依赖的负载背景，未直接优化推理芯片与内存管理。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04357v1（摘要及引言）"
         },
         "methodDetail": {
-          "coreIdeaZh": "以专家提示的LLM裁判与代码共同更新结构化状态，保留开放动作，并通过开发集校准和留出验证构建决策环境。",
+          "coreIdeaZh": "构造仅当前观察变化的反事实状态对，以强化学习奖励符合当前屏幕的动作，并用CUASense衡量动作对截图变化的敏感性。",
           "componentsZh": [
-            "丰富的结构化状态与开放动作空间",
-            "专家提示的LLM状态转移",
-            "代码与模型混合动力学",
-            "开发集校准及人类和历史数据验证"
+            "固定指令和历史的反事实状态对",
+            "描述句替换与截图界面元素替换",
+            "基于画面依据的强化学习奖励",
+            "CUASense屏幕敏感性指标"
           ],
-          "hardwareSystemDetailZh": "这是评估环境与Agent算法框架，已读部分未提供芯片设计；模拟费用还包含动力学模型调用。",
-          "noveltyZh": "把专家知识一次写入转移提示，代替逐决策人工裁判或完全硬编码规则，并明确验证模拟器。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02437v1（摘要、实验设置及参考策略说明）"
+          "hardwareSystemDetailZh": "贡献在训练目标和反事实数据构造；已读证据没有kernel、设备吞吐或端到端能效比较。",
+          "noveltyZh": "避免仅奖励任务上看似合理的动作，利用反事实观察消除不读屏幕也能获得奖励的捷径。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04357v1（摘要及引言）"
         },
         "experimentDetail": {
-          "setupZh": "FuzzyDecisionBench包括职业规划、创业及NFL主教练；正文比较十个前沿模型，以多个种子运行评价案例。",
-          "baselinesZh": "用简单脚本策略作低参考，以可读环境代码并搜索候选轨迹的特权搜索策略作近似上参考。",
+          "setupZh": "摘要使用1K AgentNet示范，对Qwen3.5-9B和UI-Venus-2-9B进行训练，在OSWorld-Verified和CUASense评估。",
+          "baselinesZh": "比较两种基础策略与GPL训练后的版本；本轮未核验全部训练消融和资源配置。",
           "metricsZh": [
-            "归一化效用差距闭合比例",
-            "模拟状态与历史或人工评估的一致性"
+            "OSWorld-Verified任务成功率",
+            "CUASense屏幕敏感性指数"
           ],
-          "mainResultsZh": "摘要报告最强模型仅闭合近似上参考与低参考间37.1–69.1%的效用差距，且常收敛到相似常规策略。",
-          "limitationsZh": "近似特权搜索参考不是理论最优；模拟器偏差、专家提示及动力学模型影响结论，不能视为真实收益保证。",
-          "evidence": "队列完整摘要；公开HTML第6.1–6.2节说明十模型、脚本与特权搜索参考及多种子协议。"
+          "mainResultsZh": "摘要报告Qwen3.5-9B成功率由37.6%至48.0%，UI-Venus-2-9B由63.6%至68.3%；前者屏幕敏感性由54.7至63.0。",
+          "limitationsZh": "基准成功率和敏感性并不保证任意界面可靠执行；本轮未核验训练成本、所有消融或真实部署时延。",
+          "evidence": "队列完整摘要和公开HTML摘要明确列出1K示范、两种基础模型、成功率和敏感性变化。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.02437v1（摘要、实验设置及参考策略说明）"
+            "https://arxiv.org/html/2612.04357v1（摘要及引言）"
           ],
-          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；不按姓名、邮箱或项目归属推断单位。",
-          "experimentEvidence": "队列完整摘要；公开HTML第6.1–6.2节说明十模型、脚本与特权搜索参考及多种子协议。",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要和公开HTML摘要明确列出1K示范、两种基础模型、成功率和敏感性变化。",
           "missingFields": [
-            "作者单位可靠映射",
-            "硬件执行效率",
-            "完整环境校准与复现实验核验"
+            "DBLP/arXiv元数据中的作者单位",
+            "完整训练资源与配置核验",
+            "真实部署时延和能效",
+            "独立复现"
           ]
         },
         "confidence": {
           "summary": 0.9,
           "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
+          "method": 0.83,
+          "experiments": 0.83,
           "affiliations": 0
         }
       }
     },
     {
-      "id": "arxiv:2612.02456",
+      "id": "arxiv:2612.04309",
       "digest": {
-        "summaryZh": "InSite-Bench把网站内证据获取与发现网站分开，分析Agent为何到达正确资源后仍答错。它同时看答案准确率、成本、时间及轨迹覆盖，表明观察选择是实际瓶颈；发现局限于指定网站和已检查轨迹，不能外推为所有搜索场景的结论。",
-        "motivationZh": "端到端搜索得分混合来源发现与证据获取，难区分找到页面之后为何仍无法正确回答。到达正确资源并不保证查看必要视图、视频片段或交互状态，需要单独评估站内观察覆盖。关联Agent工具链、执行成本和观察调度，但没有提出LLM加速器或低位量化设计。",
-        "methodZh": "固定起始URL与允许来源范围，建立站内问答任务，以答案判定、工具配置对照和轨迹检查诊断多模态证据获取。把搜索中的来源发现因素收窄，聚焦正确资源内部的视图选择与观察覆盖，而非仅统计最终回答。",
-        "experimentsZh": "完整集为802任务、145网站；工具及运行时比较使用400任务子集，禁用网络搜索以约束站内获取。比较Claude Code、Codex及OpenCode、Pi等运行时和多种模型，默认结合Bash、Web Fetch与浏览能力。摘要与正文显示Agent会找到资源却遗漏必要观察；正文指出模型差距会随EM或LLM判定标准改变，不能只看单一得分。",
-        "affiliationsZh": "香港科技大学；香港中文大学；香港大学；蚂蚁集团",
+        "summaryZh": "MSA研究同一恶意内容经不同Agent输入通道传播时的安全差异，并比较多通道同时作用。结果表明安全性受通道与上下文组合影响，更多通道也可能相互抵消；它属于安全评测，所报最大攻击收益不能被当作所有模型与真实应用的普遍失效率。",
+        "motivationZh": "Agent同时读取用户、工具、记忆和环境等多个通道，单一入口的安全测试可能遗漏较弱通道。多通道证据影响Agent决策，识别通道间相互作用有助明确部署中的可信边界和评测覆盖。将固定攻击绑定某个入口会混淆攻击内容与通道效应，难以判断不同入口及组合的实际影响。与Agent安全评估及输入边界相关，未提供LLM算子执行、硬件隔离或芯片架构的新机制。",
+        "methodZh": "固定攻击内容并改变投递通道，比较单通道与多通道组合及合成Agent上下文，建立多表面攻击评测。把攻击通道作为独立变量，并检查通道组合的正负相互作用，而非仅将固定入口测试扩大数量。",
+        "experimentsZh": "摘要说明覆盖九种Agent通道、五个语言模型与四个既有基准，并比较聊天模型的合成上下文设置。以同一恶意内容的基准入口为参照，比较其他单入口和多入口组合；本轮未核验每种模型的具体序列化协议。摘要报告换至较弱入口或使用MSA可带来最高100%的相对ASR增长，但增加通道并不单调提高成功率，组合也可能降低攻击效果。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "搜索Agent",
-          "证据获取",
-          "多模态评估",
-          "工具成本"
+          "Agent安全",
+          "多通道输入",
+          "鲁棒性评测"
         ],
-        "importance": 3,
-        "researchFitZh": "关联Agent工具链、执行成本和观察调度，但没有提出LLM加速器或低位量化设计。",
+        "importance": 2,
+        "researchFitZh": "与Agent安全评估及输入边界相关，未提供LLM算子执行、硬件隔离或芯片架构的新机制。",
         "hardwareRelevance": 1,
         "algorithmRelevance": 3,
-        "systemRelevance": 3,
+        "systemRelevance": 2,
         "readPriority": "skim",
-        "whyReadZh": "可用于设计Agent观察覆盖与成本评估，值得关注正确来源到有效证据之间的失败模式。",
-        "limitationsZh": "网站随时间变化，评分器和运行时配置影响结果；来源合规结论仅适用于已检查轨迹，不能推广为全体任务保证。",
+        "whyReadZh": "可略读通道效应和组合非单调性，检查Agent安全评测是否覆盖工具输出和环境状态。",
+        "limitationsZh": "最高相对增长不是增加100个百分点；需结合绝对基线及每项协议解释，合成上下文也不能替代所有真实部署。",
         "motivationDetail": {
-          "problemZh": "端到端搜索得分混合来源发现与证据获取，难区分找到页面之后为何仍无法正确回答。",
-          "gapZh": "到达正确资源并不保证查看必要视图、视频片段或交互状态，需要单独评估站内观察覆盖。",
-          "whyImportantZh": "无效浏览和过早停止会消耗Agent调用预算，也使最终答案缺乏真正读取到的证据支持。",
-          "userRelevanceZh": "关联Agent工具链、执行成本和观察调度，但没有提出LLM加速器或低位量化设计。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02456v1（作者信息、第4.1–4.2节及任务定义）"
+          "problemZh": "Agent同时读取用户、工具、记忆和环境等多个通道，单一入口的安全测试可能遗漏较弱通道。",
+          "gapZh": "将固定攻击绑定某个入口会混淆攻击内容与通道效应，难以判断不同入口及组合的实际影响。",
+          "whyImportantZh": "多通道证据影响Agent决策，识别通道间相互作用有助明确部署中的可信边界和评测覆盖。",
+          "userRelevanceZh": "与Agent安全评估及输入边界相关，未提供LLM算子执行、硬件隔离或芯片架构的新机制。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04309v1（摘要）"
         },
         "methodDetail": {
-          "coreIdeaZh": "固定起始URL与允许来源范围，建立站内问答任务，以答案判定、工具配置对照和轨迹检查诊断多模态证据获取。",
+          "coreIdeaZh": "固定攻击内容并改变投递通道，比较单通道与多通道组合及合成Agent上下文，建立多表面攻击评测。",
           "componentsZh": [
-            "指定起点与来源边界的InSite-Bench任务",
-            "精确匹配和LLM裁判双重评分",
-            "工具与运行时对照",
-            "获取失败的轨迹观察"
+            "相同内容跨输入通道的对照",
+            "聊天模型的合成Agent上下文",
+            "多通道同时作用的组合评估",
+            "由既有基准改造的统一测试集"
           ],
-          "hardwareSystemDetailZh": "实验在沙箱中执行浏览和抓取，记录模型费用、时间和工具调用；这些是Agent流程成本，不是芯片性能指标。",
-          "noveltyZh": "把搜索中的来源发现因素收窄，聚焦正确资源内部的视图选择与观察覆盖，而非仅统计最终回答。",
-          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.02456v1（作者信息、第4.1–4.2节及任务定义）"
+          "hardwareSystemDetailZh": "方法是输入通道层的模型安全评测；没有硬件授权、内存隔离或加速器设计，不能与硬件防护混为一谈。",
+          "noveltyZh": "把攻击通道作为独立变量，并检查通道组合的正负相互作用，而非仅将固定入口测试扩大数量。",
+          "evidence": "队列完整arXiv摘要；https://arxiv.org/html/2612.04309v1（摘要）"
         },
         "experimentDetail": {
-          "setupZh": "完整集为802任务、145网站；工具及运行时比较使用400任务子集，禁用网络搜索以约束站内获取。",
-          "baselinesZh": "比较Claude Code、Codex及OpenCode、Pi等运行时和多种模型，默认结合Bash、Web Fetch与浏览能力。",
+          "setupZh": "摘要说明覆盖九种Agent通道、五个语言模型与四个既有基准，并比较聊天模型的合成上下文设置。",
+          "baselinesZh": "以同一恶意内容的基准入口为参照，比较其他单入口和多入口组合；本轮未核验每种模型的具体序列化协议。",
           "metricsZh": [
-            "精确匹配EM",
-            "LLM判定准确率",
-            "推理成本",
-            "执行时间及工具调用"
+            "攻击成功率ASR",
+            "相对基准通道的成功率变化"
           ],
-          "mainResultsZh": "摘要与正文显示Agent会找到资源却遗漏必要观察；正文指出模型差距会随EM或LLM判定标准改变，不能只看单一得分。",
-          "limitationsZh": "网站随时间变化，评分器和运行时配置影响结果；来源合规结论仅适用于已检查轨迹，不能推广为全体任务保证。",
-          "evidence": "队列完整摘要；公开HTML第4.1节列出802全任务与400子集、运行时、工具和成本时间指标，第4.2节说明评分标准影响差距。"
+          "mainResultsZh": "摘要报告换至较弱入口或使用MSA可带来最高100%的相对ASR增长，但增加通道并不单调提高成功率，组合也可能降低攻击效果。",
+          "limitationsZh": "最高相对增长不是增加100个百分点；需结合绝对基线及每项协议解释，合成上下文也不能替代所有真实部署。",
+          "evidence": "队列完整摘要及公开HTML摘要提供九通道、五模型、四基准设置，最大相对ASR变化和组合非单调结论。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.02456v1（作者信息、第4.1–4.2节及任务定义）"
+            "https://arxiv.org/html/2612.04309v1（摘要）"
           ],
-          "affiliationEvidence": "公开HTML作者区L56逐人标注HKUST、CUHK、HKU及Ant Group。",
-          "experimentEvidence": "队列完整摘要；公开HTML第4.1节列出802全任务与400子集、运行时、工具和成本时间指标，第4.2节说明评分标准影响差距。",
+          "affiliationEvidence": "队列authorAffiliations与affiliations均为空；此字段按DBLP/arXiv元数据缺失情况填写，不按作者姓名、邮箱推断。",
+          "experimentEvidence": "队列完整摘要及公开HTML摘要提供九通道、五模型、四基准设置，最大相对ASR变化和组合非单调结论。",
           "missingFields": [
-            "独立复现",
-            "硬件能效和推理kernel评估"
+            "DBLP/arXiv元数据中的作者单位",
+            "每模型绝对ASR与完整协议核验",
+            "真实系统普适性",
+            "硬件防护实验"
           ]
         },
         "confidence": {
           "summary": 0.9,
           "motivation": 0.88,
-          "method": 0.85,
-          "experiments": 0.82,
-          "affiliations": 0.93
+          "method": 0.79,
+          "experiments": 0.79,
+          "affiliations": 0
         }
       }
     }
