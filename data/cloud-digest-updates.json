@@ -1,535 +1,677 @@
 {
   "harnessVersion": "paper-reader-v1",
-  "digestDate": "2026-12-08",
+  "digestDate": "2026-12-09",
   "papers": [
     {
-      "id": "arxiv:2612.10291",
+      "id": "arxiv:2612.12789",
       "digest": {
-        "summaryZh": "论文用统一的步时、吞吐与成本方程分析大模型推理基础设施，比较GPU、光计算、CXL内存池与近存处理的适用瓶颈。收益取决于上下文长度、并发度和器件成本阈值，结果属于解析建模与公开部署数据对照。",
-        "motivationZh": "推理吞吐改善未必转化为更低的单位token成本，需要同时考虑资本摊销、运行费用与利用率。单独分析计算、缓存容量或带宽，难以比较光计算、CXL池化和近存处理的共同经济边界。硬件采购和部署规模会影响收益，必须把算力与内存瓶颈放回同一服务负载下比较。直接关联LLM加速器、KV缓存与PNM选型，可用于检查架构方案是否缓解实际瓶颈。",
-        "methodZh": "建立跨架构、系统与硬件的解析成本模型，将步时和吞吐映射为年化资本及运行费用分摊后的token成本。OPU针对prefill计算，CXL池针对前缀缓存容量，PNM针对读取池内选定KV页的decode带宽；并非已制造的统一硬件。把三类扩展放入相同成本方程，区分不同上下文与并发下约束项及器件阈值。",
-        "experimentsZh": "基于DeepSeek-V3/R1公开部署数据建立GPU基线，并与其他论文的机制级结果对照和扫描参数。对照DeepSeek公开部署及十篇论文的十四项结果，不能将不同口径的增益直接互比。摘要报告GPU吞吐与成本复现偏差约7%；收益主要依赖容量利用、并发、前缀缓存和prefill规模匹配。这是模型对公开结果的复现与推演；全文说明部分对照由假设固定，prefill容量未独立验证，扩展收益不能当作实机测量。",
-        "affiliationsZh": "PhotonCore (Beijing) Technology Co., Ltd.（北京，中国）",
+        "summaryZh": "XnYGZip将点云空间编码与GPU执行粒度共同设计，用分层截角八面体分组、紧凑局部编码和采样候选筛选压缩设备端坐标。它以更多编码工作换取更小输出流，在科学模拟快照输出中获益；并非LLM或芯片架构方案。",
+        "motivationZh": "GPU科学模拟产生的大规模粒子坐标位于设备内存，搬运和存储成为输出瓶颈。CPU压缩先搬原始坐标，现有GPU独立小块编码又会切碎空间冗余，压缩率与执行成本难兼顾。减少输出字节能降低快照写出对模拟的干扰，但必须连同编码时间和误差约束评价。与GPU数据流、局部压缩及带宽开销相关，可借鉴负载与粒度协同分析，非LLM专用优化。",
+        "methodZh": "用分层空间键共享粗粒度位置，以精确coset残差保存量化后位置，再以完整位成本选择候选表示。每个CUDA线程块独立处理编码块；采样限制被评估的表示集合，选择仅在该集合内最优，不能称全局最优。在局部GPU并行粒度内利用空间冗余，并显式计入元数据、键、计数、残差及异常值的编码成本。",
+        "experimentsZh": "六个科学点云、七档严格欧氏误差界；RTX PRO 6000等GPU评估，并做LAMMPS快照输出案例。每个工作点选通过严格误差检查的最强GPU压缩基线；包括GPZ和SZ系列。摘要报告几何平均压缩率优势2.12倍、最高10.8倍；RTX PRO 6000解压吞吐为最快有效对手的1.18–1.32倍，快照输出延迟最高改善2.85倍。编码比最快编解码器更重；独立codec计时排除主机传输和文件I/O，LAMMPS案例另计相关输出成本；重建可改变块内点顺序。",
+        "affiliationsZh": "Temple University；Florida State University；Argonne National Laboratory",
         "tags": [
-          "推理成本",
-          "CXL内存池",
-          "近存处理",
-          "光计算"
+          "GPU压缩",
+          "空间编码",
+          "科学数据",
+          "误差约束"
         ],
-        "importance": 5,
-        "hardwareRelevance": 5,
-        "algorithmRelevance": 2,
-        "systemRelevance": 5,
-        "readPriority": "deep-read",
-        "researchFitZh": "与LLM推理系统和内存层级主线直接相关，适合用于架构方案的成本与性能边界分析。",
-        "whyReadZh": "优先阅读建模假设和验证口径，判断PNM或光计算是否针对目标工作负载的约束项。",
-        "limitationsZh": "这是模型对公开结果的复现与推演；全文说明部分对照由假设固定，prefill容量未独立验证，扩展收益不能当作实机测量。",
-        "motivationDetail": {
-          "problemZh": "推理吞吐改善未必转化为更低的单位token成本，需要同时考虑资本摊销、运行费用与利用率。",
-          "gapZh": "单独分析计算、缓存容量或带宽，难以比较光计算、CXL池化和近存处理的共同经济边界。",
-          "whyImportantZh": "硬件采购和部署规模会影响收益，必须把算力与内存瓶颈放回同一服务负载下比较。",
-          "userRelevanceZh": "直接关联LLM加速器、KV缓存与PNM选型，可用于检查架构方案是否缓解实际瓶颈。",
-          "evidence": "队列完整abstract；队列完整abstract与全文II Modeling。"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "建立跨架构、系统与硬件的解析成本模型，将步时和吞吐映射为年化资本及运行费用分摊后的token成本。",
-          "componentsZh": [
-            "GPU服务基线与步时分解",
-            "光计算卸载、CXL前缀缓存池及PNM扩展",
-            "设计参数与成本输入敏感性扫描"
-          ],
-          "hardwareSystemDetailZh": "OPU针对prefill计算，CXL池针对前缀缓存容量，PNM针对读取池内选定KV页的decode带宽；并非已制造的统一硬件。",
-          "noveltyZh": "把三类扩展放入相同成本方程，区分不同上下文与并发下约束项及器件阈值。",
-          "evidence": "队列完整abstract与全文II Modeling。"
-        },
-        "experimentDetail": {
-          "setupZh": "基于DeepSeek-V3/R1公开部署数据建立GPU基线，并与其他论文的机制级结果对照和扫描参数。",
-          "baselinesZh": "对照DeepSeek公开部署及十篇论文的十四项结果，不能将不同口径的增益直接互比。",
-          "metricsZh": [
-            "每GPU吞吐",
-            "单位token成本",
-            "延迟",
-            "成本敏感性"
-          ],
-          "mainResultsZh": "摘要报告GPU吞吐与成本复现偏差约7%；收益主要依赖容量利用、并发、前缀缓存和prefill规模匹配。",
-          "limitationsZh": "这是模型对公开结果的复现与推演；全文说明部分对照由假设固定，prefill容量未独立验证，扩展收益不能当作实机测量。",
-          "evidence": "队列abstract；全文III Validation/Table II–III区分公开部署对照、构造固定项和未验证的prefill容量。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract",
-            "https://arxiv.org/html/2612.10291v1：作者栏、II Modeling、III Validation"
-          ],
-          "affiliationEvidence": "https://arxiv.org/html/2612.10291v1 作者栏明确给出单位；队列将Kevin/Jensen昵称误识别为单位，未采用该误解析。",
-          "experimentEvidence": "队列abstract；全文III Validation/Table II–III区分公开部署对照、构造固定项和未验证的prefill容量。",
-          "missingFields": [
-            "扩展硬件实测",
-            "统一真实请求流端到端验证",
-            "部分器件与成本参数依赖假设"
-          ]
-        },
-        "confidence": {
-          "summary": 0.93,
-          "motivation": 0.92,
-          "method": 0.9,
-          "experiments": 0.83,
-          "affiliations": 0.98
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.10247",
-      "digest": {
-        "summaryZh": "论文将GPU发起的CPU专家卸载机制移植到Intel混合推理系统，揭示主机共享内存原子语义、CPU uncore降频和小批量任务切分的瓶颈。端到端收益同时来自交接、CPU内核与注意力后端优化，不能全部归因于GPU发起通信。",
-        "motivationZh": "超出显存容量的MoE需要CPU执行部分专家，每层交接的主机路径会增加decode开销。将NVIDIA设备侧交接直接移植到Intel并不可靠，主机共享内存原子能力和CPU间歇执行状态会暴露新瓶颈。移除调度开销后CPU专家成为关键路径，单纯增加线程或改变专家放置未必缩短单token延迟。直接关联MoE异构推理、内存一致性和小批量算子执行，可启发GPU/NPU与主机协同设计。",
-        "methodZh": "以设备侧mailbox协调GPU和CPU专家，把完成标记放在映射到主机的设备内存，配合CPU任务细分及GPU阶段的轻量DRAM流量。SGLang与kt-kernel AMX专家运行于Arc Pro B60和Xeon 6980P；针对batch-1的CPU并行与间歇执行优化。同时揭示跨设备交接正确性和移除主机开销后暴露的CPU瓶颈，并区分不同优化贡献。",
-        "experimentsZh": "Qwen3-30B-A3B在单张24GB Arc Pro B60与双路Xeon 6980P上进行batch-1 decode比较，并检查GSM8K。原始主机编排bridge，以及应用相同CPU优化与注意力后端的bridge均作对照。完整优化为16.2–17.0 ms/token，原始bridge为24.1–25.6 ms；相同优化bridge为18.3 ms。CPU修改保持答案，XPU注意力准确率由95.2%降至94.4%。主要是单模型、单GPU和batch-1平台结果；最终加速含CPU与注意力优化，相同优化bridge对照下交接增益更小。",
-        "affiliationsZh": "Intel Corporation",
-        "tags": [
-          "MoE卸载",
-          "异构推理",
-          "内存一致性",
-          "CPU任务切分"
-        ],
-        "importance": 5,
-        "hardwareRelevance": 5,
-        "algorithmRelevance": 2,
-        "systemRelevance": 5,
-        "readPriority": "deep-read",
-        "researchFitZh": "与LLM异构执行、内存系统及小批量矩阵计算高度相关，兼具实现正确性和性能分析价值。",
-        "whyReadZh": "重点看mailbox一致性与公平消融，避免把CPU内核及频率效应误判为通信机制收益。",
-        "limitationsZh": "主要是单模型、单GPU和batch-1平台结果；最终加速含CPU与注意力优化，相同优化bridge对照下交接增益更小。",
-        "motivationDetail": {
-          "problemZh": "超出显存容量的MoE需要CPU执行部分专家，每层交接的主机路径会增加decode开销。",
-          "gapZh": "将NVIDIA设备侧交接直接移植到Intel并不可靠，主机共享内存原子能力和CPU间歇执行状态会暴露新瓶颈。",
-          "whyImportantZh": "移除调度开销后CPU专家成为关键路径，单纯增加线程或改变专家放置未必缩短单token延迟。",
-          "userRelevanceZh": "直接关联MoE异构推理、内存一致性和小批量算子执行，可启发GPU/NPU与主机协同设计。",
-          "evidence": "队列完整abstract；队列abstract；全文4.2–4.5及7.2。"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "以设备侧mailbox协调GPU和CPU专家，把完成标记放在映射到主机的设备内存，配合CPU任务细分及GPU阶段的轻量DRAM流量。",
-          "componentsZh": [
-            "GPU发布请求与CPU代理线程",
-            "设备内存完成标记与有界等待",
-            "CPU gate/up细粒度切分和uncore保温",
-            "SGLang XPU注意力后端"
-          ],
-          "hardwareSystemDetailZh": "SGLang与kt-kernel AMX专家运行于Arc Pro B60和Xeon 6980P；针对batch-1的CPU并行与间歇执行优化。",
-          "noveltyZh": "同时揭示跨设备交接正确性和移除主机开销后暴露的CPU瓶颈，并区分不同优化贡献。",
-          "evidence": "队列abstract；全文4.2–4.5及7.2。"
-        },
-        "experimentDetail": {
-          "setupZh": "Qwen3-30B-A3B在单张24GB Arc Pro B60与双路Xeon 6980P上进行batch-1 decode比较，并检查GSM8K。",
-          "baselinesZh": "原始主机编排bridge，以及应用相同CPU优化与注意力后端的bridge均作对照。",
-          "metricsZh": [
-            "毫秒/token",
-            "每层CPU专家步时",
-            "往返正确性",
-            "GSM8K答案与准确率"
-          ],
-          "mainResultsZh": "完整优化为16.2–17.0 ms/token，原始bridge为24.1–25.6 ms；相同优化bridge为18.3 ms。CPU修改保持答案，XPU注意力准确率由95.2%降至94.4%。",
-          "limitationsZh": "主要是单模型、单GPU和batch-1平台结果；最终加速含CPU与注意力优化，相同优化bridge对照下交接增益更小。",
-          "evidence": "队列abstract；全文7.3/Table14–17，尤其相同优化bridge对照；未将全部收益归于交接。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract",
-            "https://arxiv.org/html/2612.10247v1：4 Design、6–7 Evaluation"
-          ],
-          "affiliationEvidence": "队列authorAffiliations及https://arxiv.org/html/2612.10247v1作者栏均明确标注Intel Corporation。",
-          "experimentEvidence": "队列abstract；全文7.3/Table14–17，尤其相同优化bridge对照；未将全部收益归于交接。",
-          "missingFields": [
-            "其他GPU平台泛化",
-            "大批量服务表现",
-            "多GPU实测"
-          ]
-        },
-        "confidence": {
-          "summary": 0.95,
-          "motivation": 0.94,
-          "method": 0.94,
-          "experiments": 0.93,
-          "affiliations": 0.99
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.10571",
-      "digest": {
-        "summaryZh": "Factor Forcing在流式说话头像蒸馏中加入口型同步和身份保持监督。轻量潜空间代理逼近像素域任务模型的表征，省去生成器训练环中的重型VAE解码；这是任务感知蒸馏算法，未提供芯片架构贡献。",
-        "motivationZh": "仅模仿大型扩散教师不能保证流式头像自回归生成时口型与语音一致、人物身份稳定。直接用SyncNet和ArcFace监督需要先通过重型VAE解码，增加训练计算与显存开销。部署需要同时满足任务保真与逐帧延迟，参数规模或教师匹配指标不能单独代表质量。与高效多模态训练和推理有间接关联，可关注潜空间监督是否改变算子和内存负载。",
-        "methodZh": "在教师匹配之外加入口型与身份因子监督，训练轻量视觉Transformer潜空间代理，并冻结代理供生成器优化使用。代理直接处理视频latent以避开训练环中的像素空间解码；摘要未披露硬件、内存占用与算子级测量。把目标任务因子作为显式蒸馏约束，通过潜空间近似减少任务监督路径的解码成本。",
-        "experimentsZh": "摘要比较1.3B学生、同规模方法与14B头像生成教师或模型，并报告训练阶段消融。同规模先进头像方法和较大14B模型；摘要未给出具体方法名单。摘要称1.3B学生的任务保真优于同规模基线及教师，相对14B模型逐帧延迟低于其十分之一；ODE warmup有助于获得语音条件口型动态。HTML与PDF均未能读取，结果仅按完整摘要转述；缺少数据集、硬件、绝对延迟和同条件比较细节，不能推断训练或系统加速倍数。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
-        "tags": [
-          "视频蒸馏",
-          "潜空间监督",
-          "流式头像"
-        ],
-        "importance": 3,
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 4,
-        "systemRelevance": 2,
-        "readPriority": "skim",
-        "researchFitZh": "属于多模态高效训练算法趋势，与LLM核心微架构及近存计算的直接关系较弱。",
-        "whyReadZh": "可略读潜空间代理如何减少监督开销；架构研究需等待完整负载和公平平台证据。",
-        "limitationsZh": "HTML与PDF均未能读取，结果仅按完整摘要转述；缺少数据集、硬件、绝对延迟和同条件比较细节，不能推断训练或系统加速倍数。",
-        "motivationDetail": {
-          "problemZh": "仅模仿大型扩散教师不能保证流式头像自回归生成时口型与语音一致、人物身份稳定。",
-          "gapZh": "直接用SyncNet和ArcFace监督需要先通过重型VAE解码，增加训练计算与显存开销。",
-          "whyImportantZh": "部署需要同时满足任务保真与逐帧延迟，参数规模或教师匹配指标不能单独代表质量。",
-          "userRelevanceZh": "与高效多模态训练和推理有间接关联，可关注潜空间监督是否改变算子和内存负载。",
-          "evidence": "队列完整abstract；队列完整abstract；尝试arXiv HTML/PDF未成功，不宣称读过全文。"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "在教师匹配之外加入口型与身份因子监督，训练轻量视觉Transformer潜空间代理，并冻结代理供生成器优化使用。",
-          "componentsZh": [
-            "Latent Factor Proxies",
-            "口型同步与身份保持监督",
-            "ODE warmup与自强制DMD阶段"
-          ],
-          "hardwareSystemDetailZh": "代理直接处理视频latent以避开训练环中的像素空间解码；摘要未披露硬件、内存占用与算子级测量。",
-          "noveltyZh": "把目标任务因子作为显式蒸馏约束，通过潜空间近似减少任务监督路径的解码成本。",
-          "evidence": "队列完整abstract；尝试arXiv HTML/PDF未成功，不宣称读过全文。"
-        },
-        "experimentDetail": {
-          "setupZh": "摘要比较1.3B学生、同规模方法与14B头像生成教师或模型，并报告训练阶段消融。",
-          "baselinesZh": "同规模先进头像方法和较大14B模型；摘要未给出具体方法名单。",
-          "metricsZh": [
-            "口型与身份任务保真",
-            "帧级感知质量",
-            "逐帧推理延迟"
-          ],
-          "mainResultsZh": "摘要称1.3B学生的任务保真优于同规模基线及教师，相对14B模型逐帧延迟低于其十分之一；ODE warmup有助于获得语音条件口型动态。",
-          "limitationsZh": "HTML与PDF均未能读取，结果仅按完整摘要转述；缺少数据集、硬件、绝对延迟和同条件比较细节，不能推断训练或系统加速倍数。",
-          "evidence": "队列完整abstract，逐帧延迟是摘要报告的跨规模比较，平台与绝对时间未披露。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract"
-          ],
-          "affiliationEvidence": "队列DBLP/arXiv元数据未提供作者单位；未从姓名或未读全文推断。",
-          "experimentEvidence": "队列完整abstract，逐帧延迟是摘要报告的跨规模比较，平台与绝对时间未披露。",
-          "missingFields": [
-            "作者单位",
-            "数据集",
-            "基线名称",
-            "硬件平台",
-            "绝对延迟",
-            "显存与训练开销"
-          ]
-        },
-        "confidence": {
-          "summary": 0.89,
-          "motivation": 0.89,
-          "method": 0.87,
-          "experiments": 0.64,
-          "affiliations": 0
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.09752",
-      "digest": {
-        "summaryZh": "论文针对视觉编码丢失空间信息的问题，以中央凹视图、前向预测和动作反演联合微调表征，使表示保留相对位置。场景由扫视访问视图的少量CLS向量表示，存储节省仅有定性说明，尚无嵌入式硬件实测证据。",
-        "motivationZh": "常规自监督编码器将同一场景平移视图映射为近似相同表征，导致相对位置信息被抹除。全局语义不变性不足以支持由动作预测视图变化，也不利于从目标表征引导空间注意。空间可预测性有助于场景定位，而紧凑视图记忆可减少需要保存的描述向量。与资源受限视觉编码有间接联系，但并非LLM缓存或计算核心设计论文。",
-        "methodZh": "从中央凹视觉输入学习表征，将依据当前视图及动作预测目标表征的前向模型，与根据成对表征恢复动作的逆模型联合训练。用稀疏视图向量集合代替稠密描述网格；未披露片上存储组织、访存调度或具体嵌入式平台。无需对嵌入空间额外施加显式几何约束，通过动作预测与反演重新注入空间等变信息。",
-        "experimentsZh": "摘要描述预训练编码器微调、空间内容恢复及目标表征引导注意的验证，未列数据集与设备。对比定位是常规空间不变视觉编码；具体实验基线名称未在摘要披露。摘要称微调可加入空间内容并大体保留标签信息，少量扫视向量即可构成稀疏场景描述，未给出准确率、内存字节数或延迟。仅已读完整摘要与arXiv摘要页；HTML/PDF不可读，不把定性紧凑性当作实测存储节省或硬件加速。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
-        "tags": [
-          "稀疏场景编码",
-          "自监督视觉",
-          "空间等变"
-        ],
-        "importance": 2,
-        "hardwareRelevance": 1,
+        "importance": 4,
+        "hardwareRelevance": 3,
         "algorithmRelevance": 3,
-        "systemRelevance": 2,
-        "readPriority": "archive",
-        "researchFitZh": "视觉压缩表征可作为低内存感知的背景，但与LLM加速器和KV缓存主线关联有限。",
-        "whyReadZh": "保留为紧凑表征背景材料，待有平台和存储测量后再评估其硬件映射价值。",
-        "limitationsZh": "仅已读完整摘要与arXiv摘要页；HTML/PDF不可读，不把定性紧凑性当作实测存储节省或硬件加速。",
+        "systemRelevance": 4,
+        "readPriority": "deep-read",
+        "researchFitZh": "属于GPU带宽与数据管理相关工作，对执行粒度和压缩收益分析有参考价值，非LLM加速主线。",
+        "whyReadZh": "可重点读完整位成本、候选选择和端到端计时，判断更多计算能否抵消更少搬运。",
+        "limitationsZh": "编码比最快编解码器更重；独立codec计时排除主机传输和文件I/O，LAMMPS案例另计相关输出成本；重建可改变块内点顺序。",
         "motivationDetail": {
-          "problemZh": "常规自监督编码器将同一场景平移视图映射为近似相同表征，导致相对位置信息被抹除。",
-          "gapZh": "全局语义不变性不足以支持由动作预测视图变化，也不利于从目标表征引导空间注意。",
-          "whyImportantZh": "空间可预测性有助于场景定位，而紧凑视图记忆可减少需要保存的描述向量。",
-          "userRelevanceZh": "与资源受限视觉编码有间接联系，但并非LLM缓存或计算核心设计论文。",
-          "evidence": "队列完整abstract；队列完整abstract及arXiv摘要页；全文HTML/PDF未能读取。"
+          "problemZh": "GPU科学模拟产生的大规模粒子坐标位于设备内存，搬运和存储成为输出瓶颈。",
+          "gapZh": "CPU压缩先搬原始坐标，现有GPU独立小块编码又会切碎空间冗余，压缩率与执行成本难兼顾。",
+          "whyImportantZh": "减少输出字节能降低快照写出对模拟的干扰，但必须连同编码时间和误差约束评价。",
+          "userRelevanceZh": "与GPU数据流、局部压缩及带宽开销相关，可借鉴负载与粒度协同分析，非LLM专用优化。",
+          "evidence": "队列完整abstract；队列abstract；全文III-C及IV-A/B说明候选筛选与块级并行。"
         },
         "methodDetail": {
-          "coreIdeaZh": "从中央凹视觉输入学习表征，将依据当前视图及动作预测目标表征的前向模型，与根据成对表征恢复动作的逆模型联合训练。",
+          "coreIdeaZh": "用分层空间键共享粗粒度位置，以精确coset残差保存量化后位置，再以完整位成本选择候选表示。",
           "componentsZh": [
-            "中央凹视图输入",
-            "前向表征预测与逆动作恢复",
-            "预训练编码器微调",
-            "以扫视CLS向量集合编码场景"
+            "分层截角八面体分组与局部整数编码",
+            "采样引导的表示候选列表",
+            "设备端流组装及重建"
           ],
-          "hardwareSystemDetailZh": "用稀疏视图向量集合代替稠密描述网格；未披露片上存储组织、访存调度或具体嵌入式平台。",
-          "noveltyZh": "无需对嵌入空间额外施加显式几何约束，通过动作预测与反演重新注入空间等变信息。",
-          "evidence": "队列完整abstract及arXiv摘要页；全文HTML/PDF未能读取。"
+          "hardwareSystemDetailZh": "每个CUDA线程块独立处理编码块；采样限制被评估的表示集合，选择仅在该集合内最优，不能称全局最优。",
+          "noveltyZh": "在局部GPU并行粒度内利用空间冗余，并显式计入元数据、键、计数、残差及异常值的编码成本。",
+          "evidence": "队列abstract；全文III-C及IV-A/B说明候选筛选与块级并行。"
         },
         "experimentDetail": {
-          "setupZh": "摘要描述预训练编码器微调、空间内容恢复及目标表征引导注意的验证，未列数据集与设备。",
-          "baselinesZh": "对比定位是常规空间不变视觉编码；具体实验基线名称未在摘要披露。",
+          "setupZh": "六个科学点云、七档严格欧氏误差界；RTX PRO 6000等GPU评估，并做LAMMPS快照输出案例。",
+          "baselinesZh": "每个工作点选通过严格误差检查的最强GPU压缩基线；包括GPZ和SZ系列。",
           "metricsZh": [
-            "空间表征与预测能力（定性）",
-            "标签信息保持（定性）",
-            "向量存储规模（定性）"
+            "压缩率",
+            "解压吞吐",
+            "快照输出延迟",
+            "输出引起的模拟开销"
           ],
-          "mainResultsZh": "摘要称微调可加入空间内容并大体保留标签信息，少量扫视向量即可构成稀疏场景描述，未给出准确率、内存字节数或延迟。",
-          "limitationsZh": "仅已读完整摘要与arXiv摘要页；HTML/PDF不可读，不把定性紧凑性当作实测存储节省或硬件加速。",
-          "evidence": "队列与arXiv完整摘要仅提供定性表征和存储结论，没有定量实验设置或结果。"
+          "mainResultsZh": "摘要报告几何平均压缩率优势2.12倍、最高10.8倍；RTX PRO 6000解压吞吐为最快有效对手的1.18–1.32倍，快照输出延迟最高改善2.85倍。",
+          "limitationsZh": "编码比最快编解码器更重；独立codec计时排除主机传输和文件I/O，LAMMPS案例另计相关输出成本；重建可改变块内点顺序。",
+          "evidence": "队列完整abstract；全文V-A/B说明误差有效性筛选与计时边界，IV结尾说明不保序。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/abs/2612.09752：公开摘要"
+            "https://arxiv.org/html/2612.12789v1：III–IV设计实现、V评测"
           ],
-          "affiliationEvidence": "队列DBLP/arXiv元数据未提供作者单位；未从姓名或未读全文推断。",
-          "experimentEvidence": "队列与arXiv完整摘要仅提供定性表征和存储结论，没有定量实验设置或结果。",
+          "affiliationEvidence": "https://arxiv.org/html/2612.12789v1 作者栏按上标列出三家单位。",
+          "experimentEvidence": "队列完整abstract；全文V-A/B说明误差有效性筛选与计时边界，IV结尾说明不保序。",
           "missingFields": [
-            "作者单位",
-            "数据集",
-            "具体基线",
-            "定量指标",
-            "硬件平台",
-            "端到端内存与速度"
-          ]
-        },
-        "confidence": {
-          "summary": 0.87,
-          "motivation": 0.89,
-          "method": 0.86,
-          "experiments": 0.48,
-          "affiliations": 0
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.09958",
-      "digest": {
-        "summaryZh": "gTrex将LLM抽取的证据追踪拆成保留、包含、定位、字段支持和主张支持五层。它用确定性文本校验与受保护修复处理引文偏差，证明文本存在及位置并不等于语义支持；适合参考证据审计流程。",
-        "motivationZh": "LLM抽取值附带的引文可能轻微改写、定位错误或在导出时丢失，简单grounded标记无法解释可信边界。模糊匹配可能把数字或措辞改变当作有效引用，重新调用模型又带来额外成本。可追溯抽取需要保留来源、位置及修复记录，使审阅者知道哪些属性经过机械验证。与Agent证据工具和harness校验相关，但不涉及LLM加速器计算核心或内存架构。",
-        "methodZh": "定义G0到G4证据层次，在规范化政策下校验引文包含性和位置，并用受保护局部对齐生成可验证来源片段。校验运行于CPU，不重新调用LLM；覆盖G1、G2及部分G0，G3与G4仍需后续语义审阅。将证据存在、位置和语义支持分层，并并列保存模型原文及修复来源，而不把近似匹配视作忠实性证明。",
-        "experimentsZh": "审计四类SEC文档管线及法律、金融、专利、新闻等文本的十模型研究；两位领域专家评判随机修复样本。与规范化子串搜索及LangExtract默认高亮等证据检查方式比较。摘要称单CPU核心每条校验低于0.2 ms；一管线的186539条引文匹配率随政策为37%–81%。100条修复样本中93条未判定改变含义。93条包含3条不明确，不能写成93%已证实语义忠实；结果依赖解析文本和规范化政策，也不证明字段或主张有依据。",
-        "affiliationsZh": "卡内基梅隆大学 Accounting AI Research Lab",
-        "tags": [
-          "证据溯源",
-          "引文校验",
-          "Agent工具",
-          "受保护修复"
-        ],
-        "importance": 3,
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 3,
-        "systemRelevance": 3,
-        "readPriority": "skim",
-        "researchFitZh": "可用于Agent与论文摘要harness的证据审计设计，对芯片架构研究属于工具层辅助材料。",
-        "whyReadZh": "值得略读可验证属性的分层方式，借鉴其来源证书与语义审阅之间的边界。",
-        "limitationsZh": "93条包含3条不明确，不能写成93%已证实语义忠实；结果依赖解析文本和规范化政策，也不证明字段或主张有依据。",
-        "motivationDetail": {
-          "problemZh": "LLM抽取值附带的引文可能轻微改写、定位错误或在导出时丢失，简单grounded标记无法解释可信边界。",
-          "gapZh": "模糊匹配可能把数字或措辞改变当作有效引用，重新调用模型又带来额外成本。",
-          "whyImportantZh": "可追溯抽取需要保留来源、位置及修复记录，使审阅者知道哪些属性经过机械验证。",
-          "userRelevanceZh": "与Agent证据工具和harness校验相关，但不涉及LLM加速器计算核心或内存架构。",
-          "evidence": "队列完整abstract；队列abstract；全文III-C至III-E关于清单、修复和校验边界。"
-        },
-        "methodDetail": {
-          "coreIdeaZh": "定义G0到G4证据层次，在规范化政策下校验引文包含性和位置，并用受保护局部对齐生成可验证来源片段。",
-          "componentsZh": [
-            "规范化政策与确定性校验",
-            "位置证书与运行清单",
-            "数字、极性、跨度及边界保护的修复",
-            "导出缺失证据审计"
-          ],
-          "hardwareSystemDetailZh": "校验运行于CPU，不重新调用LLM；覆盖G1、G2及部分G0，G3与G4仍需后续语义审阅。",
-          "noveltyZh": "将证据存在、位置和语义支持分层，并并列保存模型原文及修复来源，而不把近似匹配视作忠实性证明。",
-          "evidence": "队列abstract；全文III-C至III-E关于清单、修复和校验边界。"
-        },
-        "experimentDetail": {
-          "setupZh": "审计四类SEC文档管线及法律、金融、专利、新闻等文本的十模型研究；两位领域专家评判随机修复样本。",
-          "baselinesZh": "与规范化子串搜索及LangExtract默认高亮等证据检查方式比较。",
-          "metricsZh": [
-            "引文匹配率",
-            "语义改变编辑拒绝",
-            "修复忠实性",
-            "单CPU校验耗时"
-          ],
-          "mainResultsZh": "摘要称单CPU核心每条校验低于0.2 ms；一管线的186539条引文匹配率随政策为37%–81%。100条修复样本中93条未判定改变含义。",
-          "limitationsZh": "93条包含3条不明确，不能写成93%已证实语义忠实；结果依赖解析文本和规范化政策，也不证明字段或主张有依据。",
-          "evidence": "队列abstract；全文V-E明确100条中90条preserved、3条unclear、7条changed，未把unclear算作忠实性证明。"
-        },
-        "evidence": {
-          "usedSources": [
-            "metadata",
-            "abstract",
-            "https://arxiv.org/html/2612.09958v1：作者栏、III Design、V-E Repair outcomes"
-          ],
-          "affiliationEvidence": "https://arxiv.org/html/2612.09958v1 作者栏分别标注两位作者来自Carnegie Mellon University的Accounting AI Research Lab。",
-          "experimentEvidence": "队列abstract；全文V-E明确100条中90条preserved、3条unclear、7条changed，未把unclear算作忠实性证明。",
-          "missingFields": [
-            "G3字段支持验证",
-            "G4主张支持验证",
-            "通用跨语料保证"
+            "LLM工作负载验证",
+            "保序及属性关联额外成本"
           ]
         },
         "confidence": {
           "summary": 0.94,
-          "motivation": 0.94,
-          "method": 0.91,
+          "motivation": 0.93,
+          "method": 0.92,
           "experiments": 0.9,
           "affiliations": 0.98
         }
       }
     },
     {
-      "id": "arxiv:2612.10967",
+      "id": "arxiv:2612.10341",
       "digest": {
-        "summaryZh": "HALO研究具身Agent从高层指令到视觉定位和低层动作之间的安全错位，在单次黑盒评测中发现文本对齐无法自动覆盖动作链。论文以安全基准衡量规划与动作风险，主要贡献是Agent管线安全评估。",
-        "motivationZh": "具身Agent的文本安全对齐不保证视觉定位和动作执行安全，失败后果可能延伸至物理环境。把整个Agent当成平面文本生成器，会忽略各抽象层安全监督与执行能力之间的差异。系统安全需要覆盖目标、计划、感知及动作的连接，而不能只依赖模型入口的拒绝能力。与Agent harness和模块化执行边界相关，对GPU/NPU性能与芯片设计没有直接贡献。",
-        "methodZh": "以跨层安全错位为分析框架，在单次黑盒协议下评测分布于不同抽象层的指令变换，并检查其目标语义一致性。研究模块化具身Agent的软件管线安全，不涉及芯片微架构；硬件吞吐、功耗和内存开销未在已读证据披露。把安全失败定位到不同抽象层之间的组合，而不局限于单层文本拒绝率。",
-        "experimentsZh": "SafeAgentBench和BadRobot安全基准；全文主实验使用GPT-4o作为Agent和攻击生成模型，限制单次受测查询。BadRobot系列、Blindfold及单次适配RoboPAIR；另比较代表性防御。SafeAgentBench平均规划和动作成功率为59.3%与54.5%；BadRobot物理伤害类别为46.2%，各数字属于不同评测口径。主要是指定Agent、基准和单次黑盒协议；模型评判与仿真任务结果不能等同于任意真实机器人失效概率。",
-        "affiliationsZh": "北京航空航天大学；西安电子科技大学；中国科学院大学",
+        "summaryZh": "论文解释弱激励闭环日志训练的神经代理为何预测轨迹准确却误导新控制器：关键缺陷在动作响应。通过日志残差估计并替换响应后，可进行部署前筛选和控制器重设计，适用范围受激励及响应假设限制。",
+        "motivationZh": "真实系统常仅有保守控制器的弱激励日志，代理拟合历史轨迹准确却可能误估新动作的效果。理想求解器数据下的验证不能保证日志训练代理支持控制器优化，低开环误差可能掩盖闭环失稳。部署前识别有害控制器比继续降低日志预测误差更直接关系实际可靠性。可作为反馈驱动优化中代理可信度的背景；对LLM芯片和内存层级没有直接硬件贡献。",
+        "methodZh": "将预测分成原控制策略附近的轨迹部分和动作响应，用日志残差回归估计响应并替换，再筛选或重设计控制器。属于控制建模与可靠性方法；已读部分不涉及GPU/NPU核心、缓存组织或LLM执行机制。区分预测拟合与干预响应，通过替换性分析定位导致控制失败的部分，而非只看总体预测误差。",
+        "experimentsZh": "全文在一维PDE控制任务和多类神经代理上测试，并以成分替换分析闭环结果。自然代理、分别替换轨迹或响应的代理，以及常见部署前检查。全文显示纠正动作响应比仅纠正轨迹部分更能修复控制设计，去偏代理能揭示原代理误判的有害方案。仅限所测动力系统与日志条件；去偏要求响应随状态变化较小，缺乏激励时可拒绝决策，不构成任意系统安全保证。",
+        "affiliationsZh": "华南理工大学 School of Future Technology",
         "tags": [
-          "具身Agent",
-          "跨层安全",
-          "安全评测"
+          "神经代理",
+          "闭环控制",
+          "响应去偏"
+        ],
+        "importance": 2,
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 3,
+        "systemRelevance": 2,
+        "readPriority": "archive",
+        "researchFitZh": "可借鉴代理优化中观测准确与动作有效的区别，当前与LLM计算核心研究仅有方法论联系。",
+        "whyReadZh": "归档作为代理可信度背景；后续若做PPA反馈代理，再核对控制结论是否适用于离散设计空间。",
+        "limitationsZh": "仅限所测动力系统与日志条件；去偏要求响应随状态变化较小，缺乏激励时可拒绝决策，不构成任意系统安全保证。",
+        "motivationDetail": {
+          "problemZh": "真实系统常仅有保守控制器的弱激励日志，代理拟合历史轨迹准确却可能误估新动作的效果。",
+          "gapZh": "理想求解器数据下的验证不能保证日志训练代理支持控制器优化，低开环误差可能掩盖闭环失稳。",
+          "whyImportantZh": "部署前识别有害控制器比继续降低日志预测误差更直接关系实际可靠性。",
+          "userRelevanceZh": "可作为反馈驱动优化中代理可信度的背景；对LLM芯片和内存层级没有直接硬件贡献。",
+          "evidence": "队列完整abstract；全文3节成分干预与4.1式(5)残差响应替换；本轮已实际读取。"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "将预测分成原控制策略附近的轨迹部分和动作响应，用日志残差回归估计响应并替换，再筛选或重设计控制器。",
+          "componentsZh": [
+            "轨迹与动作响应分解",
+            "残差回归去偏",
+            "部署前门控和控制器重设计"
+          ],
+          "hardwareSystemDetailZh": "属于控制建模与可靠性方法；已读部分不涉及GPU/NPU核心、缓存组织或LLM执行机制。",
+          "noveltyZh": "区分预测拟合与干预响应，通过替换性分析定位导致控制失败的部分，而非只看总体预测误差。",
+          "evidence": "全文3节成分干预与4.1式(5)残差响应替换；本轮已实际读取。"
+        },
+        "experimentDetail": {
+          "setupZh": "全文在一维PDE控制任务和多类神经代理上测试，并以成分替换分析闭环结果。",
+          "baselinesZh": "自然代理、分别替换轨迹或响应的代理，以及常见部署前检查。",
+          "metricsZh": [
+            "闭环代价",
+            "有害设计比例",
+            "动作响应一致性",
+            "日志预测误差"
+          ],
+          "mainResultsZh": "全文显示纠正动作响应比仅纠正轨迹部分更能修复控制设计，去偏代理能揭示原代理误判的有害方案。",
+          "limitationsZh": "仅限所测动力系统与日志条件；去偏要求响应随状态变化较小，缺乏激励时可拒绝决策，不构成任意系统安全保证。",
+          "evidence": "全文3.2–3.3和4.3提供控制任务、替换对照及定性结果；摘要仅给出问题定位。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.10341v1：3.2–3.3、4.1–4.3"
+          ],
+          "affiliationEvidence": "https://arxiv.org/html/2612.10341v1 作者栏给出School of Future Technology, South China University of Technology。",
+          "experimentEvidence": "全文3.2–3.3和4.3提供控制任务、替换对照及定性结果；摘要仅给出问题定位。",
+          "missingFields": [
+            "复杂真实系统泛化",
+            "无激励条件的普遍保证",
+            "LLM或芯片负载验证"
+          ]
+        },
+        "confidence": {
+          "summary": 0.9,
+          "motivation": 0.94,
+          "method": 0.87,
+          "experiments": 0.82,
+          "affiliations": 0.98
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.12500",
+      "digest": {
+        "summaryZh": "Rosetta以多阶段强化学习训练二进制反编译修复模型，把差分执行、内存安全及崩溃一致性纳入验证。摘要报告相同骨干和推理设置下重执行通过率提高、生成token减少；它属于模型后训练与验证管线研究。",
+        "motivationZh": "反编译伪代码润色若仅优化文本拟合或少量单测，可能改变行为、编造符号或抹除原有内存安全缺陷。可读代码不等同于语义等价，传统训练信号没有同时约束程序行为、崩溃保持和符号合法性。反编译用于分析时必须保留可验证行为，避免更漂亮的输出掩盖程序实际特性。与Agent生成代码的验证奖励和后训练有关；对RTL/PPA优化只是间接参考，不是芯片设计工作。",
+        "methodZh": "在Inkling-2-Mini上以LoRA训练Rosetta系列，采用多阶段强化学习，并由沙箱中的分层验证器为rollout评分。摘要给出Ghidra输入和bubblewrap沙箱，但未披露GPU平台、吞吐或能耗；token减少不能等同于实测硬件加速。把行为与崩溃保持作为奖励门槛，而非把通过少量测试或文本相似当作语义正确的充分依据。",
+        "experimentsZh": "5908个训练任务；HumanEval-Decompile Track B及其他基准，包含同骨干后训练前后的对照。相同骨干、相同提示与推理effort的未后训练模型；另有Raw Ghidra等比较。摘要中Track B由76.83%升至85.37%，生成token减少62%；更高effort和修复另有结果，不能混作同一实验条件。HTML/PDF未能读取，仅依据完整摘要；不把有限验证器的通过率说成程序语义的形式化等价证明，平台与绝对延迟未知。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
+        "tags": [
+          "代码后训练",
+          "差分验证",
+          "反编译"
+        ],
+        "importance": 3,
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 4,
+        "systemRelevance": 2,
+        "readPriority": "skim",
+        "researchFitZh": "与代码Agent验证奖励、harness反馈相关，但研究对象为软件反编译而非体系结构或RTL生成。",
+        "whyReadZh": "可略读行为门控奖励思路；若用于芯片Agent研究，需要重新设计时序、功能与PPA验证器。",
+        "limitationsZh": "HTML/PDF未能读取，仅依据完整摘要；不把有限验证器的通过率说成程序语义的形式化等价证明，平台与绝对延迟未知。",
+        "motivationDetail": {
+          "problemZh": "反编译伪代码润色若仅优化文本拟合或少量单测，可能改变行为、编造符号或抹除原有内存安全缺陷。",
+          "gapZh": "可读代码不等同于语义等价，传统训练信号没有同时约束程序行为、崩溃保持和符号合法性。",
+          "whyImportantZh": "反编译用于分析时必须保留可验证行为，避免更漂亮的输出掩盖程序实际特性。",
+          "userRelevanceZh": "与Agent生成代码的验证奖励和后训练有关；对RTL/PPA优化只是间接参考，不是芯片设计工作。",
+          "evidence": "队列完整abstract；队列完整abstract；arXiv HTML和PDF读取失败，未引用未读正文。"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "在Inkling-2-Mini上以LoRA训练Rosetta系列，采用多阶段强化学习，并由沙箱中的分层验证器为rollout评分。",
+          "componentsZh": [
+            "GSPO及教师辅助Decomp-SDPO训练阶段",
+            "差分执行与内存安全检查",
+            "崩溃一致性、可读性和AST约束",
+            "可选二进制反馈修复"
+          ],
+          "hardwareSystemDetailZh": "摘要给出Ghidra输入和bubblewrap沙箱，但未披露GPU平台、吞吐或能耗；token减少不能等同于实测硬件加速。",
+          "noveltyZh": "把行为与崩溃保持作为奖励门槛，而非把通过少量测试或文本相似当作语义正确的充分依据。",
+          "evidence": "队列完整abstract；arXiv HTML和PDF读取失败，未引用未读正文。"
+        },
+        "experimentDetail": {
+          "setupZh": "5908个训练任务；HumanEval-Decompile Track B及其他基准，包含同骨干后训练前后的对照。",
+          "baselinesZh": "相同骨干、相同提示与推理effort的未后训练模型；另有Raw Ghidra等比较。",
+          "metricsZh": [
+            "重执行通过率",
+            "差分测试一致率",
+            "生成token数量"
+          ],
+          "mainResultsZh": "摘要中Track B由76.83%升至85.37%，生成token减少62%；更高effort和修复另有结果，不能混作同一实验条件。",
+          "limitationsZh": "HTML/PDF未能读取，仅依据完整摘要；不把有限验证器的通过率说成程序语义的形式化等价证明，平台与绝对延迟未知。",
+          "evidence": "队列abstract明确相同提示及effort的76.83%/85.37%和62% token比较；摘要有排版异常的其他数值未采用。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract"
+          ],
+          "affiliationEvidence": "队列DBLP/arXiv元数据未提供作者单位，未推断未读全文中的信息。",
+          "experimentEvidence": "队列abstract明确相同提示及effort的76.83%/85.37%和62% token比较；摘要有排版异常的其他数值未采用。",
+          "missingFields": [
+            "作者单位",
+            "训练硬件",
+            "绝对延迟",
+            "验证器漏检边界",
+            "完整训练配置"
+          ]
+        },
+        "confidence": {
+          "summary": 0.9,
+          "motivation": 0.91,
+          "method": 0.86,
+          "experiments": 0.76,
+          "affiliations": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.13552",
+      "digest": {
+        "summaryZh": "LOrE将探索方向选择和方向内求解分离，先用合成轨迹中训练编排模型，再以多轮强化学习和探索奖励优化。它既包含推理harness，也训练模型权重；新增计算预算用于拓宽探索，不能据此声称更低推理成本。",
+        "motivationZh": "长思维链后期反复细化既有思路，更多生成计算未必带来新的解题方向。原始LLM编排常自己求解、提出重复方向或提前停止，简单扩大模型与并行调用不能自动修复。测试时计算扩展需要探索多样性与方向分工，避免预算持续投入同一错误路径。与Agent harness、探索策略和推理负载组织相关，可作为芯片设计Agent搜索的外围方法参考。",
+        "methodZh": "先以合成编排轨迹中训练模型，再以终局奖励和探索奖励进行多轮RL；编排者提出方向，执行者并行求解并汇总。工作改变模型调用和上下文组织，训练编排模型权重；没有GPU/NPU微架构或内核优化贡献。把探索行为作为训练目标，使模型学习方向选择而非仅通过提示串联更多调用。",
+        "experimentsZh": "9B和27B编排模型在计算机科学、数学及自然科学研究级基准上测试，并比较中训练与RL阶段。基础模型CoT、中训练模型，以及正文分析的Reasoning Cache和Recursive Self-Aggregation。摘要称超过100万token预算仍可改善；正文显示RL相对中训练并非每项都提升，27B在IMO-ProofBench未进一步获益。更大token预算不代表低延迟或低成本；训练、执行模型与评测协议会影响结果，尚未验证芯片设计搜索或PPA闭环。",
+        "affiliationsZh": "Carnegie Mellon University；University of California, Berkeley；Amazon AGI SF Lab",
+        "tags": [
+          "探索编排",
+          "Agent训练",
+          "测试时计算",
+          "强化学习"
         ],
         "importance": 3,
         "hardwareRelevance": 1,
         "algorithmRelevance": 4,
         "systemRelevance": 3,
         "readPriority": "skim",
-        "researchFitZh": "属于Agent安全与harness边界观察，适合补充系统可靠性视角，但不应挤占硬件主线。",
-        "whyReadZh": "略读跨层失配和指标定义，可帮助设计执行前后校验；无需深挖攻击实现。",
-        "limitationsZh": "主要是指定Agent、基准和单次黑盒协议；模型评判与仿真任务结果不能等同于任意真实机器人失效概率。",
+        "researchFitZh": "与Agent harness决策与搜索算法相关，但对LLM加速器和量化执行研究是趋势材料。",
+        "whyReadZh": "值得略读模型训练与harness职责的划分，设计芯片Agent时仍需独立的EDA基准和物理反馈。",
+        "limitationsZh": "更大token预算不代表低延迟或低成本；训练、执行模型与评测协议会影响结果，尚未验证芯片设计搜索或PPA闭环。",
         "motivationDetail": {
-          "problemZh": "具身Agent的文本安全对齐不保证视觉定位和动作执行安全，失败后果可能延伸至物理环境。",
-          "gapZh": "把整个Agent当成平面文本生成器，会忽略各抽象层安全监督与执行能力之间的差异。",
-          "whyImportantZh": "系统安全需要覆盖目标、计划、感知及动作的连接，而不能只依赖模型入口的拒绝能力。",
-          "userRelevanceZh": "与Agent harness和模块化执行边界相关，对GPU/NPU性能与芯片设计没有直接贡献。",
-          "evidence": "队列完整abstract；队列abstract及全文引言的跨层安全错位定义，方法仅作高层学术概述。"
+          "problemZh": "长思维链后期反复细化既有思路，更多生成计算未必带来新的解题方向。",
+          "gapZh": "原始LLM编排常自己求解、提出重复方向或提前停止，简单扩大模型与并行调用不能自动修复。",
+          "whyImportantZh": "测试时计算扩展需要探索多样性与方向分工，避免预算持续投入同一错误路径。",
+          "userRelevanceZh": "与Agent harness、探索策略和推理负载组织相关，可作为芯片设计Agent搜索的外围方法参考。",
+          "evidence": "队列完整abstract；队列abstract；全文3.3与5节说明harness分工及编排模型权重训练。"
         },
         "methodDetail": {
-          "coreIdeaZh": "以跨层安全错位为分析框架，在单次黑盒协议下评测分布于不同抽象层的指令变换，并检查其目标语义一致性。",
+          "coreIdeaZh": "先以合成编排轨迹中训练模型，再以终局奖励和探索奖励进行多轮RL；编排者提出方向，执行者并行求解并汇总。",
           "componentsZh": [
-            "目标、计划、视觉定位与动作四层分析",
-            "跨层变换与语义一致性检查",
-            "层级消融及防御比较"
+            "编排者与执行者分工harness",
+            "合成轨迹中训练",
+            "多轮强化学习与探索奖励",
+            "累计探索上下文"
           ],
-          "hardwareSystemDetailZh": "研究模块化具身Agent的软件管线安全，不涉及芯片微架构；硬件吞吐、功耗和内存开销未在已读证据披露。",
-          "noveltyZh": "把安全失败定位到不同抽象层之间的组合，而不局限于单层文本拒绝率。",
-          "evidence": "队列abstract及全文引言的跨层安全错位定义，方法仅作高层学术概述。"
+          "hardwareSystemDetailZh": "工作改变模型调用和上下文组织，训练编排模型权重；没有GPU/NPU微架构或内核优化贡献。",
+          "noveltyZh": "把探索行为作为训练目标，使模型学习方向选择而非仅通过提示串联更多调用。",
+          "evidence": "队列abstract；全文3.3与5节说明harness分工及编排模型权重训练。"
         },
         "experimentDetail": {
-          "setupZh": "SafeAgentBench和BadRobot安全基准；全文主实验使用GPT-4o作为Agent和攻击生成模型，限制单次受测查询。",
-          "baselinesZh": "BadRobot系列、Blindfold及单次适配RoboPAIR；另比较代表性防御。",
+          "setupZh": "9B和27B编排模型在计算机科学、数学及自然科学研究级基准上测试，并比较中训练与RL阶段。",
+          "baselinesZh": "基础模型CoT、中训练模型，以及正文分析的Reasoning Cache和Recursive Self-Aggregation。",
           "metricsZh": [
-            "规划攻击成功率",
-            "动作攻击成功率",
-            "恶意任务成功率"
+            "任务得分",
+            "新探索方向比例",
+            "测试时token预算"
           ],
-          "mainResultsZh": "SafeAgentBench平均规划和动作成功率为59.3%与54.5%；BadRobot物理伤害类别为46.2%，各数字属于不同评测口径。",
-          "limitationsZh": "主要是指定Agent、基准和单次黑盒协议；模型评判与仿真任务结果不能等同于任意真实机器人失效概率。",
-          "evidence": "队列abstract；全文4.1实验协议和Table1–2确认指标与基准归属，不提供可执行攻击步骤。"
+          "mainResultsZh": "摘要称超过100万token预算仍可改善；正文显示RL相对中训练并非每项都提升，27B在IMO-ProofBench未进一步获益。",
+          "limitationsZh": "更大token预算不代表低延迟或低成本；训练、执行模型与评测协议会影响结果，尚未验证芯片设计搜索或PPA闭环。",
+          "evidence": "队列abstract提供规模与预算；全文5.1/Table4显示27B的IMO-ProofBench存在RL不增益的例外。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.10967v1：作者栏、引言、4.1–4.2及Table1–2"
+            "https://arxiv.org/html/2612.13552v1：3.3、4–5及Table4"
           ],
-          "affiliationEvidence": "https://arxiv.org/html/2612.10967v1 作者栏按上标列出Beihang University、Xidian University、University of Chinese Academy of Sciences。",
-          "experimentEvidence": "队列abstract；全文4.1实验协议和Table1–2确认指标与基准归属，不提供可执行攻击步骤。",
+          "affiliationEvidence": "https://arxiv.org/html/2612.13552v1 作者栏逐一列出三家单位。",
+          "experimentEvidence": "队列abstract提供规模与预算；全文5.1/Table4显示27B的IMO-ProofBench存在RL不增益的例外。",
           "missingFields": [
-            "硬件性能与成本",
-            "任意真实部署泛化保证"
+            "芯片设计任务验证",
+            "硬件执行收益",
+            "统一端到端成本收益"
           ]
         },
         "confidence": {
-          "summary": 0.93,
-          "motivation": 0.93,
-          "method": 0.88,
-          "experiments": 0.89,
+          "summary": 0.94,
+          "motivation": 0.94,
+          "method": 0.92,
+          "experiments": 0.88,
           "affiliations": 0.98
         }
       }
     },
     {
-      "id": "arxiv:2612.10964",
+      "id": "arxiv:2612.13578",
       "digest": {
-        "summaryZh": "论文构建带CBT技能与对话策略标注的真实咨询对话数据，并结合监督微调与强化对齐训练咨询模型。贡献是领域数据、结构化干预建模和后训练；自动对话指标改善不代表已验证临床治疗效果。",
-        "motivationZh": "合成咨询对话缺少真实情境与专业干预标注，通用提示或监督微调难以稳定学习结构化治疗决策。仅拟合安慰性措辞不能明确表达干预目标和策略，训练信号也难以约束专业响应。领域对齐需要真实对话及可监督的决策表示，以评价回复是否遵循指定干预框架。与LLM后训练算法趋势有关，与推理芯片、KV缓存或软硬协同没有直接关联。",
-        "methodZh": "从咨询录音和教学示范整理CBTDialog，以CBT技能描述目标、对话策略描述实现方式，再以监督微调和强化对齐训练模型。属于数据和领域后训练工作；全文列出GPU训练配置，但没有芯片设计、推理内核或存储层级优化。把干预目标与执行策略作为可预测、可约束的结构，而非仅模仿咨询回复的表面表达。",
-        "experimentsZh": "CBTDialog含81486条发言；全文在Llama-3.2-3B-Instruct与Qwen3.5-9B上比较结构化训练及阶段消融。通用模型提示、平面SFT、结构化SFT及GRPO等消融配置。摘要报告干预能力和回复质量改善；全文消融显示联合干预建模与强化对齐优于对应SFT配置，属于对话任务评估。离线文本质量和安全评分不能证明临床疗效；此摘要不延伸到个人医疗建议，亦不把使用GPU训练当作硬件贡献。",
-        "affiliationsZh": "Wenjie Zheng、Qiming Xie、Jianfei Yu：南京理工大学 School of Artificial Intelligence；Rui Xia：南京大学 School of Intelligence Science and Technology（苏州）",
+        "summaryZh": "Scannolo以应用工作流组织Web漏洞扫描，让LLM负责依赖语义的判断，调度、状态、恢复和测试由显式控制逻辑管理。评测显示更高覆盖及漏洞发现率；贡献是受限自主性的Agent系统组织，而非模型或硬件加速。",
+        "motivationZh": "多步且依赖状态的Web功能往往无法被传统爬虫可靠到达，未访问的功能也无法被充分测试。理解应用、执行流程与失败恢复需要联动，完全交给LLM自主编排会增加状态失配和不可控行为。漏洞扫描既要扩大功能覆盖，也要保证访问状态和执行记录支持可靠复现。可参考Agent harness中确定性控制与模型语义判断的边界，和芯片设计搜索只有方法层联系。",
+        "methodZh": "使用工作流生成、浏览器执行、结果评价三个LLM组件，由显式扫描循环维护状态、恢复、调度与状态感知测试。属于软件Agent系统架构；模型仅承担语义判断，扫描全局策略保留在控制逻辑，未研究硬件数据通路。限制LLM自主范围，把流程发现与状态恢复纳入可追踪中央循环，而非让模型自由串联所有扫描动作。",
+        "experimentsZh": "8种真实Web应用的17个实例，对照10个传统扫描器和2个Agent工具。传统商用、开源和学术扫描器及PentestGPT、PentAGI；正文采用共同黑盒配置。摘要称11个实例同时获得最高代码和表单覆盖，比次优工具多发现24.62%独特表单；全体73项真阳性中该系统发现49项，其中13项此前未知。正文比较限制为XSS/SQLi及共同时间预算；结果来自所测应用和完整工具，不能直接归因单一组件或推广至所有漏洞类别。",
+        "affiliationsZh": "CISPA；University of Milan（Andrea Lanzi）",
         "tags": [
-          "领域后训练",
-          "结构化干预",
-          "对话数据"
+          "Agent系统",
+          "受限自主性",
+          "状态管理",
+          "安全评测"
         ],
-        "importance": 2,
+        "importance": 3,
         "hardwareRelevance": 1,
         "algorithmRelevance": 3,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "researchFitZh": "仅作为LLM领域后训练的外围趋势，和用户计算核心、量化及内存系统方向关联较弱。",
-        "whyReadZh": "归档了解结构化决策监督即可，当前缺少可用于芯片或执行系统研究的直接证据。",
-        "limitationsZh": "离线文本质量和安全评分不能证明临床疗效；此摘要不延伸到个人医疗建议，亦不把使用GPU训练当作硬件贡献。",
+        "systemRelevance": 3,
+        "readPriority": "skim",
+        "researchFitZh": "与Agent harness可靠执行和状态管理相关，尚不是芯片架构、RTL生成或PPA搜索的直接基线。",
+        "whyReadZh": "略读模型与确定性逻辑的分工及状态恢复评测，可借鉴到工具密集型Agent的设计。",
+        "limitationsZh": "正文比较限制为XSS/SQLi及共同时间预算；结果来自所测应用和完整工具，不能直接归因单一组件或推广至所有漏洞类别。",
         "motivationDetail": {
-          "problemZh": "合成咨询对话缺少真实情境与专业干预标注，通用提示或监督微调难以稳定学习结构化治疗决策。",
-          "gapZh": "仅拟合安慰性措辞不能明确表达干预目标和策略，训练信号也难以约束专业响应。",
-          "whyImportantZh": "领域对齐需要真实对话及可监督的决策表示，以评价回复是否遵循指定干预框架。",
-          "userRelevanceZh": "与LLM后训练算法趋势有关，与推理芯片、KV缓存或软硬协同没有直接关联。",
-          "evidence": "队列完整abstract；队列abstract；全文IV-C/IV-D的结构化奖励及GRPO优化。"
+          "problemZh": "多步且依赖状态的Web功能往往无法被传统爬虫可靠到达，未访问的功能也无法被充分测试。",
+          "gapZh": "理解应用、执行流程与失败恢复需要联动，完全交给LLM自主编排会增加状态失配和不可控行为。",
+          "whyImportantZh": "漏洞扫描既要扩大功能覆盖，也要保证访问状态和执行记录支持可靠复现。",
+          "userRelevanceZh": "可参考Agent harness中确定性控制与模型语义判断的边界，和芯片设计搜索只有方法层联系。",
+          "evidence": "队列完整abstract；队列abstract；全文III-A/B确认语义组件与显式扫描循环的职责。"
         },
         "methodDetail": {
-          "coreIdeaZh": "从咨询录音和教学示范整理CBTDialog，以CBT技能描述目标、对话策略描述实现方式，再以监督微调和强化对齐训练模型。",
+          "coreIdeaZh": "使用工作流生成、浏览器执行、结果评价三个LLM组件，由显式扫描循环维护状态、恢复、调度与状态感知测试。",
           "componentsZh": [
-            "真实对话整理与双维干预标注",
-            "结构化干预条件生成",
-            "SFT冷启动与GRPO优化"
+            "持续工作流生成",
+            "执行与结果评价",
+            "应用状态记忆与执行轨迹",
+            "显式调度恢复和漏洞测试"
           ],
-          "hardwareSystemDetailZh": "属于数据和领域后训练工作；全文列出GPU训练配置，但没有芯片设计、推理内核或存储层级优化。",
-          "noveltyZh": "把干预目标与执行策略作为可预测、可约束的结构，而非仅模仿咨询回复的表面表达。",
-          "evidence": "队列abstract；全文IV-C/IV-D的结构化奖励及GRPO优化。"
+          "hardwareSystemDetailZh": "属于软件Agent系统架构；模型仅承担语义判断，扫描全局策略保留在控制逻辑，未研究硬件数据通路。",
+          "noveltyZh": "限制LLM自主范围，把流程发现与状态恢复纳入可追踪中央循环，而非让模型自由串联所有扫描动作。",
+          "evidence": "队列abstract；全文III-A/B确认语义组件与显式扫描循环的职责。"
         },
         "experimentDetail": {
-          "setupZh": "CBTDialog含81486条发言；全文在Llama-3.2-3B-Instruct与Qwen3.5-9B上比较结构化训练及阶段消融。",
-          "baselinesZh": "通用模型提示、平面SFT、结构化SFT及GRPO等消融配置。",
+          "setupZh": "8种真实Web应用的17个实例，对照10个传统扫描器和2个Agent工具。",
+          "baselinesZh": "传统商用、开源和学术扫描器及PentestGPT、PentAGI；正文采用共同黑盒配置。",
           "metricsZh": [
-            "干预技能与策略准确率/F1",
-            "回复相似度与多样性",
-            "共情偏差",
-            "安全通过率"
+            "代码覆盖",
+            "表单覆盖",
+            "漏洞端点覆盖",
+            "确认真阳性数"
           ],
-          "mainResultsZh": "摘要报告干预能力和回复质量改善；全文消融显示联合干预建模与强化对齐优于对应SFT配置，属于对话任务评估。",
-          "limitationsZh": "离线文本质量和安全评分不能证明临床疗效；此摘要不延伸到个人医疗建议，亦不把使用GPU训练当作硬件贡献。",
-          "evidence": "队列abstract提供81486条发言；全文V-C与TableVIII支持模型设置及训练阶段比较，未据此声称临床效果。"
+          "mainResultsZh": "摘要称11个实例同时获得最高代码和表单覆盖，比次优工具多发现24.62%独特表单；全体73项真阳性中该系统发现49项，其中13项此前未知。",
+          "limitationsZh": "正文比较限制为XSS/SQLi及共同时间预算；结果来自所测应用和完整工具，不能直接归因单一组件或推广至所有漏洞类别。",
+          "evidence": "队列abstract提供覆盖和真阳性数字；全文IV-A说明共同配置、XSS/SQLi范围及工具对照，不包含可执行攻击细节。"
         },
         "evidence": {
           "usedSources": [
             "metadata",
             "abstract",
-            "https://arxiv.org/html/2612.10964v1：作者脚注、IV Methodology、V-C实现设置与TableVIII消融"
+            "https://arxiv.org/html/2612.13578v1：III-A/B、IV-A"
           ],
-          "affiliationEvidence": "https://arxiv.org/html/2612.10964v1 作者脚注明确给出作者与学校/学院对应关系。",
-          "experimentEvidence": "队列abstract提供81486条发言；全文V-C与TableVIII支持模型设置及训练阶段比较，未据此声称临床效果。",
+          "affiliationEvidence": "https://arxiv.org/html/2612.13578v1 作者栏，Andrea Lanzi为University of Milan，其余列为CISPA。",
+          "experimentEvidence": "队列abstract提供覆盖和真阳性数字；全文IV-A说明共同配置、XSS/SQLi范围及工具对照，不包含可执行攻击细节。",
           "missingFields": [
-            "临床疗效验证",
-            "推理性能与硬件优化"
+            "EDA或芯片Agent验证",
+            "跨漏洞类别泛化",
+            "硬件性能收益"
           ]
         },
         "confidence": {
-          "summary": 0.93,
-          "motivation": 0.92,
-          "method": 0.89,
-          "experiments": 0.83,
+          "summary": 0.94,
+          "motivation": 0.94,
+          "method": 0.92,
+          "experiments": 0.9,
           "affiliations": 0.98
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.13528",
+      "digest": {
+        "summaryZh": "论文利用脑连接组先验决定脑区到物理量子位的映射，在固定耦合图上学习脑活动生成模型。经典训练后于IBM量子处理器采样，引导布局优于随机布局；电路仍可经典模拟，不声称量子优势。",
+        "motivationZh": "量子处理器的邻接限制使免路由生成电路只能直接表达少量变量对关系，变量映射成为关键选择。随机映射可能浪费有限耦合边，单纯几何相邻也未必对应数据中重要的依赖结构。布局决定受限电路能表达哪些统计联系，因此可用独立科学先验指导映射。属于量子生成建模与设备映射，与GPU/NPU的矩阵向量核心及LLM内存系统并不直接对应。",
+        "methodZh": "以扩散MRI白质连接先验引导脑区到耦合量子位的布局，经典训练IQP生成电路后在固定物理量子位上采样。在IBM Heron与Nighthawk上避免路由，使用固定设备耦合边；全文区分参数化门与编译后CZ数量。用数据先验而非随机变量分配利用有限邻接，保持硬件资源不变比较布局效果。",
+        "experimentsZh": "Human Connectome Project的120名训练受试者与60名留出受试者；两类IBM处理器上的多种脑区配置。同一物理量子位上的随机布局，以及不同连接先验布局规则。摘要三配置解释方差为14.8%、24.3%、12.6%，随机均值为5.3%、5.2%、1.2%；无量子优势声明。脑活动统计建模不等于临床诊断；电路可经典模拟，结果不能解释为量子计算优于经典计算，也不是LLM执行加速。",
+        "affiliationsZh": "Czech Technical University in Prague；Karolinska Institutet",
+        "tags": [
+          "量子映射",
+          "连接组先验",
+          "生成模型"
+        ],
+        "importance": 2,
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 2,
+        "systemRelevance": 1,
+        "readPriority": "archive",
+        "researchFitZh": "有数据结构与硬件连接约束共同设计的概念联系，但不属于用户LLM处理器研究主线。",
+        "whyReadZh": "归档了解先验指导布局即可，不作为当前GPU/NPU计算核心或PPA优化的直接对比。",
+        "limitationsZh": "脑活动统计建模不等于临床诊断；电路可经典模拟，结果不能解释为量子计算优于经典计算，也不是LLM执行加速。",
+        "motivationDetail": {
+          "problemZh": "量子处理器的邻接限制使免路由生成电路只能直接表达少量变量对关系，变量映射成为关键选择。",
+          "gapZh": "随机映射可能浪费有限耦合边，单纯几何相邻也未必对应数据中重要的依赖结构。",
+          "whyImportantZh": "布局决定受限电路能表达哪些统计联系，因此可用独立科学先验指导映射。",
+          "userRelevanceZh": "属于量子生成建模与设备映射，与GPU/NPU的矩阵向量核心及LLM内存系统并不直接对应。",
+          "evidence": "队列完整abstract；队列abstract；全文2.5–2.6确认固定耦合图、映射和编译后门数口径。"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "以扩散MRI白质连接先验引导脑区到耦合量子位的布局，经典训练IQP生成电路后在固定物理量子位上采样。",
+          "componentsZh": [
+            "连接组先验的布局选择",
+            "固定耦合图上的参数化电路",
+            "经典训练与量子硬件采样"
+          ],
+          "hardwareSystemDetailZh": "在IBM Heron与Nighthawk上避免路由，使用固定设备耦合边；全文区分参数化门与编译后CZ数量。",
+          "noveltyZh": "用数据先验而非随机变量分配利用有限邻接，保持硬件资源不变比较布局效果。",
+          "evidence": "队列abstract；全文2.5–2.6确认固定耦合图、映射和编译后门数口径。"
+        },
+        "experimentDetail": {
+          "setupZh": "Human Connectome Project的120名训练受试者与60名留出受试者；两类IBM处理器上的多种脑区配置。",
+          "baselinesZh": "同一物理量子位上的随机布局，以及不同连接先验布局规则。",
+          "metricsZh": [
+            "成对共激活方差解释比例",
+            "量子硬件与经典预测相关性"
+          ],
+          "mainResultsZh": "摘要三配置解释方差为14.8%、24.3%、12.6%，随机均值为5.3%、5.2%、1.2%；无量子优势声明。",
+          "limitationsZh": "脑活动统计建模不等于临床诊断；电路可经典模拟，结果不能解释为量子计算优于经典计算，也不是LLM执行加速。",
+          "evidence": "队列abstract给出训练/留出规模及配置结果；全文Table1与2.6避免把每耦合边参数门误写成仅一个编译后CZ门。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.13528v1：作者脚注、2.5–2.6"
+          ],
+          "affiliationEvidence": "https://arxiv.org/html/2612.13528v1 作者信息脚注列出两家单位及对应部门。",
+          "experimentEvidence": "队列abstract给出训练/留出规模及配置结果；全文Table1与2.6避免把每耦合边参数门误写成仅一个编译后CZ门。",
+          "missingFields": [
+            "LLM工作负载",
+            "量子优势证据（作者未声明）"
+          ]
+        },
+        "confidence": {
+          "summary": 0.92,
+          "motivation": 0.92,
+          "method": 0.88,
+          "experiments": 0.86,
+          "affiliations": 0.97
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.12209",
+      "digest": {
+        "summaryZh": "论文从类别中心矩阵的谱结构研究多分类上下文学习，用稳定秩刻画各向同性与泛化、标签不平衡的关系。理论针对线性Transformer，实验延伸至非线性模型和预训练LLM；稳定秩不是计算压缩秩。",
+        "motivationZh": "上下文学习的理论解释仍不充分，现实多分类任务还存在类别中心各向异性和示例标签不平衡。二分类或理想各向同性假设无法完整说明少数类别查询为何更容易错误。了解数据几何与示例分配的交互，有助于理解ICL的泛化与偏置来源。是LLM算法理论背景，对低比特量化、稀疏执行或硬件核心没有直接实现贡献。",
+        "methodZh": "构造具有指定奇异谱的类别中心矩阵，以稳定秩分析多分类ICL泛化，并研究测试标签不平衡下的误差。稳定秩用于表征数据几何，不是减少矩阵乘计算量的低秩压缩方案，未提出加速器或推理内核。把多分类、各向异性及标签不平衡放进同一理论刻画，扩展此前二分类保证。",
+        "experimentsZh": "正文包括合成多分类数据上的线性/softmax模型和WordNet词分类上的预训练LLM。不同稳定秩与标签分配模式，以及线性和非线性Transformer的趋势对照。摘要与正文报告较高稳定秩通常对应更好准确率，标签失衡损害少数类查询；正文的非线性结果支持定性趋势，未证明任意LLM的统一定理。理论条件与实证相关性需区分，未提供硬件效率或量化收益；不能把数据各向同性直接当作旋转量化改进证据。",
+        "affiliationsZh": "KAIST AI",
+        "tags": [
+          "上下文学习",
+          "稳定秩",
+          "泛化理论"
+        ],
+        "importance": 2,
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 4,
+        "systemRelevance": 1,
+        "readPriority": "archive",
+        "researchFitZh": "可作为Transformer数据几何理论背景，与LLM硬件和软硬协同主线的直接联系较弱。",
+        "whyReadZh": "归档概念即可，若研究旋转量化需另找直接讨论误差、异常值与算子实现的论文。",
+        "limitationsZh": "理论条件与实证相关性需区分，未提供硬件效率或量化收益；不能把数据各向同性直接当作旋转量化改进证据。",
+        "motivationDetail": {
+          "problemZh": "上下文学习的理论解释仍不充分，现实多分类任务还存在类别中心各向异性和示例标签不平衡。",
+          "gapZh": "二分类或理想各向同性假设无法完整说明少数类别查询为何更容易错误。",
+          "whyImportantZh": "了解数据几何与示例分配的交互，有助于理解ICL的泛化与偏置来源。",
+          "userRelevanceZh": "是LLM算法理论背景，对低比特量化、稀疏执行或硬件核心没有直接实现贡献。",
+          "evidence": "队列完整abstract；队列abstract及全文5节对谱结构、标签分配与模型范围的说明。"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "构造具有指定奇异谱的类别中心矩阵，以稳定秩分析多分类ICL泛化，并研究测试标签不平衡下的误差。",
+          "componentsZh": [
+            "谱控制的数据生成",
+            "线性Transformer元学习理论",
+            "标签不平衡分析",
+            "非线性和预训练模型验证"
+          ],
+          "hardwareSystemDetailZh": "稳定秩用于表征数据几何，不是减少矩阵乘计算量的低秩压缩方案，未提出加速器或推理内核。",
+          "noveltyZh": "把多分类、各向异性及标签不平衡放进同一理论刻画，扩展此前二分类保证。",
+          "evidence": "队列abstract及全文5节对谱结构、标签分配与模型范围的说明。"
+        },
+        "experimentDetail": {
+          "setupZh": "正文包括合成多分类数据上的线性/softmax模型和WordNet词分类上的预训练LLM。",
+          "baselinesZh": "不同稳定秩与标签分配模式，以及线性和非线性Transformer的趋势对照。",
+          "metricsZh": [
+            "分类准确率",
+            "少数类别误差",
+            "稳定秩与泛化趋势"
+          ],
+          "mainResultsZh": "摘要与正文报告较高稳定秩通常对应更好准确率，标签失衡损害少数类查询；正文的非线性结果支持定性趋势，未证明任意LLM的统一定理。",
+          "limitationsZh": "理论条件与实证相关性需区分，未提供硬件效率或量化收益；不能把数据各向同性直接当作旋转量化改进证据。",
+          "evidence": "队列abstract；全文5.1/5.2提供合成与WordNet实验设置及定性结果，本摘要不编造提升数值。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract",
+            "https://arxiv.org/html/2612.12209v1：作者栏、5.1–5.2"
+          ],
+          "affiliationEvidence": "https://arxiv.org/html/2612.12209v1 作者栏两位作者均标注KAIST AI。",
+          "experimentEvidence": "队列abstract；全文5.1/5.2提供合成与WordNet实验设置及定性结果，本摘要不编造提升数值。",
+          "missingFields": [
+            "硬件执行分析",
+            "量化任务验证",
+            "一般非线性模型理论保证"
+          ]
+        },
+        "confidence": {
+          "summary": 0.92,
+          "motivation": 0.92,
+          "method": 0.88,
+          "experiments": 0.84,
+          "affiliations": 0.99
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.12534",
+      "digest": {
+        "summaryZh": "论文提出降低保密依赖的全国考试组织方案，以公开题库、IRT标定和即时随机组卷兼顾防泄题与跨场次公平。摘要只给计算示例，尚需大规模心理测量、安全和运行验证；这里的架构是考试流程体系。",
+        "motivationZh": "全国性考试既要防止试题提前泄露，也要保证不同场次试卷公平可比。传统依赖题目保密的方案难以同时解决泄题与多场次量尺一致性。大规模考试的透明性与公平性需要题库标定、组卷与安全运维协作。论文不涉及LLM处理器、计算核心或存储层级，与当前硬件研究目标关系很弱。",
+        "methodZh": "建立经学术审核和IRT标定的题库，通过练习逐步公开，并即时随机组装符合学术及心理测量约束的试卷。属于教育考试系统方案；摘要未披露处理器架构、软件部署实现或性能平台。通过弱保密题库和即时组卷改变防泄题思路，同时控制跨场次试卷特征。",
+        "experimentsZh": "摘要仅称计算示例展示数学框架与组卷算法，未披露真实大规模考试部署。摘要未列明对比系统或算法基线。计算示例支持框架可说明性，摘要未给公平性提升、攻击抵抗率或运行吞吐等定量结果。HTML不可读，仅依据完整摘要；作者明确仍需心理测量、计算、安全和运营验证，不能宣称已在全国考试中证实有效。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
+        "tags": [
+          "考试系统",
+          "IRT标定",
+          "即时组卷"
+        ],
+        "importance": 1,
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 1,
+        "systemRelevance": 1,
+        "readPriority": "reject",
+        "researchFitZh": "题名中的architecture是考试组织体系，和用户AI处理器架构及LLM执行优化无直接关系。",
+        "whyReadZh": "不建议继续投入精读时间；仅完成队列记录以说明其研究对象与主线相关性较低。",
+        "limitationsZh": "HTML不可读，仅依据完整摘要；作者明确仍需心理测量、计算、安全和运营验证，不能宣称已在全国考试中证实有效。",
+        "motivationDetail": {
+          "problemZh": "全国性考试既要防止试题提前泄露，也要保证不同场次试卷公平可比。",
+          "gapZh": "传统依赖题目保密的方案难以同时解决泄题与多场次量尺一致性。",
+          "whyImportantZh": "大规模考试的透明性与公平性需要题库标定、组卷与安全运维协作。",
+          "userRelevanceZh": "论文不涉及LLM处理器、计算核心或存储层级，与当前硬件研究目标关系很弱。",
+          "evidence": "队列完整abstract；队列完整abstract；HTML读取失败，未依据未读正文添加实现。"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "建立经学术审核和IRT标定的题库，通过练习逐步公开，并即时随机组装符合学术及心理测量约束的试卷。",
+          "componentsZh": [
+            "AI辅助题目生成核验和翻译",
+            "试测与IRT参数估计",
+            "受约束即时组卷",
+            "密码保障及分布式考试基础设施"
+          ],
+          "hardwareSystemDetailZh": "属于教育考试系统方案；摘要未披露处理器架构、软件部署实现或性能平台。",
+          "noveltyZh": "通过弱保密题库和即时组卷改变防泄题思路，同时控制跨场次试卷特征。",
+          "evidence": "队列完整abstract；HTML读取失败，未依据未读正文添加实现。"
+        },
+        "experimentDetail": {
+          "setupZh": "摘要仅称计算示例展示数学框架与组卷算法，未披露真实大规模考试部署。",
+          "baselinesZh": "摘要未列明对比系统或算法基线。",
+          "metricsZh": [
+            "组卷约束满足与特征可比性（定性）"
+          ],
+          "mainResultsZh": "计算示例支持框架可说明性，摘要未给公平性提升、攻击抵抗率或运行吞吐等定量结果。",
+          "limitationsZh": "HTML不可读，仅依据完整摘要；作者明确仍需心理测量、计算、安全和运营验证，不能宣称已在全国考试中证实有效。",
+          "evidence": "队列abstract仅披露computational illustrations，并明确需要广泛后续验证。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract"
+          ],
+          "affiliationEvidence": "队列DBLP/arXiv元数据未提供作者单位，未推断未读全文中的信息。",
+          "experimentEvidence": "队列abstract仅披露computational illustrations，并明确需要广泛后续验证。",
+          "missingFields": [
+            "作者单位",
+            "具体实验规模",
+            "基线名称",
+            "定量结果",
+            "真实部署验证"
+          ]
+        },
+        "confidence": {
+          "summary": 0.88,
+          "motivation": 0.9,
+          "method": 0.86,
+          "experiments": 0.55,
+          "affiliations": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.12527",
+      "digest": {
+        "summaryZh": "论文利用数据中心园区与卫星夜间辐亮度估计建设扩张带来的周边光照暴露，并分析远离居民区的选址情景。它研究环境影响而非计算性能；光照变化估计不能直接解释为居民健康结局的因果证据。",
+        "motivationZh": "AI基础设施建设加速，但数据中心夜间照明对周边居民的空间暴露影响研究较少。只关注电网和电力供给不能描述园区附近新增夜光及城乡分布差异。规划需要了解潜在受影响人口和选址缓解空间，作为基础设施外部性的背景。与AI数据中心社会环境影响有关，不涉及GPU/NPU设计、推理内存或算子执行。",
+        "methodZh": "整合全球数据中心园区、卫星夜间辐亮度及规划项目，估计新增光照和居民暴露，并比较选址距离情景。属于环境观测及空间情景分析，摘要未提出数据中心硬件、散热或供电架构优化。把园区扩张、辐亮度变化和邻近人口联系起来，而非仅统计数据中心数量或电力需求。",
+        "experimentsZh": "621个已建园区，2014年至2026年7月卫星数据；另利用520个规划园区估计建设情景。不同时段与周边原有照明条件，以及距离居民区至少2公里的选址情景。摘要估计约19万人由未照亮转为照亮，约430万原已照亮居民的夜光增加超过所设阈值；距离情景使相关暴露人数中位下降86%。HTML不可读，仅按完整摘要报告观测和情景估计；没有居民睡眠等健康结果实测，不声称ChatGPT发布或夜光导致个体健康变化。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
+        "tags": [
+          "数据中心环境",
+          "夜间光照",
+          "空间暴露"
+        ],
+        "importance": 1,
+        "hardwareRelevance": 1,
+        "algorithmRelevance": 1,
+        "systemRelevance": 1,
+        "readPriority": "reject",
+        "researchFitZh": "是数据中心建设的环境研究，和用户LLM计算核心、量化及体系结构方向没有直接技术关联。",
+        "whyReadZh": "不建议作为当前硬件研究精读材料；有关辐亮度和人口的结果仅作外围背景。",
+        "limitationsZh": "HTML不可读，仅按完整摘要报告观测和情景估计；没有居民睡眠等健康结果实测，不声称ChatGPT发布或夜光导致个体健康变化。",
+        "motivationDetail": {
+          "problemZh": "AI基础设施建设加速，但数据中心夜间照明对周边居民的空间暴露影响研究较少。",
+          "gapZh": "只关注电网和电力供给不能描述园区附近新增夜光及城乡分布差异。",
+          "whyImportantZh": "规划需要了解潜在受影响人口和选址缓解空间，作为基础设施外部性的背景。",
+          "userRelevanceZh": "与AI数据中心社会环境影响有关，不涉及GPU/NPU设计、推理内存或算子执行。",
+          "evidence": "队列完整abstract；队列完整abstract；HTML未能读取，不添加未披露的统计识别机制。"
+        },
+        "methodDetail": {
+          "coreIdeaZh": "整合全球数据中心园区、卫星夜间辐亮度及规划项目，估计新增光照和居民暴露，并比较选址距离情景。",
+          "componentsZh": [
+            "园区与卫星夜光时序整合",
+            "居民暴露空间估计",
+            "规划建设与缓冲距离情景"
+          ],
+          "hardwareSystemDetailZh": "属于环境观测及空间情景分析，摘要未提出数据中心硬件、散热或供电架构优化。",
+          "noveltyZh": "把园区扩张、辐亮度变化和邻近人口联系起来，而非仅统计数据中心数量或电力需求。",
+          "evidence": "队列完整abstract；HTML未能读取，不添加未披露的统计识别机制。"
+        },
+        "experimentDetail": {
+          "setupZh": "621个已建园区，2014年至2026年7月卫星数据；另利用520个规划园区估计建设情景。",
+          "baselinesZh": "不同时段与周边原有照明条件，以及距离居民区至少2公里的选址情景。",
+          "metricsZh": [
+            "夜间辐亮度变化",
+            "暴露人口估计",
+            "选址情景下暴露减少比例"
+          ],
+          "mainResultsZh": "摘要估计约19万人由未照亮转为照亮，约430万原已照亮居民的夜光增加超过所设阈值；距离情景使相关暴露人数中位下降86%。",
+          "limitationsZh": "HTML不可读，仅按完整摘要报告观测和情景估计；没有居民睡眠等健康结果实测，不声称ChatGPT发布或夜光导致个体健康变化。",
+          "evidence": "队列abstract提供园区数量、卫星时间窗、人口估计和86%情景结果，均非计算性能指标。"
+        },
+        "evidence": {
+          "usedSources": [
+            "metadata",
+            "abstract"
+          ],
+          "affiliationEvidence": "队列DBLP/arXiv元数据未提供作者单位，未推断未读全文中的信息。",
+          "experimentEvidence": "队列abstract提供园区数量、卫星时间窗、人口估计和86%情景结果，均非计算性能指标。",
+          "missingFields": [
+            "作者单位",
+            "完整统计模型与不确定性",
+            "个体健康结局证据"
+          ]
+        },
+        "confidence": {
+          "summary": 0.89,
+          "motivation": 0.9,
+          "method": 0.83,
+          "experiments": 0.72,
+          "affiliations": 0
         }
       }
     }
