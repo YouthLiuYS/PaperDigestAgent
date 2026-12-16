@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:00:05.911Z",
+  "generatedAt": "2026-12-16T02:34:17.274Z",
   "digestDate": "2026-12-15",
   "kind": "daily-new",
   "timezone": "Asia/Shanghai",
@@ -142,8 +142,8 @@
     "backfillCandidates": 0,
     "rawCandidates": 148,
     "newlyAdded": 8,
-    "pendingDigest": 10,
-    "pendingEmail": 126,
+    "pendingDigest": 2,
+    "pendingEmail": 134,
     "pushed": 0,
     "failedDigest": 0,
     "failedEmail": 0,
@@ -469,68 +469,77 @@
       "conferenceVenues": [],
       "conferenceYears": [],
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent requests. While one request's ...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "BOLT-KV 针对机密计算下大块KV搬运干扰前台解码的问题，结合显式非阻塞流与独立提交的字节有界分块。它保留已有缓存策略和依赖，仅改变搬运执行粒度；效果随后端可分割粒度变化，改善尾延迟并不意味着确定性延迟保证。",
+        "motivationZh": "长上下文与并发服务需要在GPU和CPU间移动KV，而前台解码仍依赖少量时敏数据传输。机密计算下传统默认流耦合及同向大传输会阻塞无关前台工作，单纯换流可能把瓶颈移到输出回读。需要控制已经选定搬运任务的执行单元，减少后台传输对交互时延的影响。直接关联用户的KV缓存管理、CPU/GPU数据路径和高并发推理系统研究。",
+        "methodZh": "移除可避免的legacy-stream耦合，并把可分割KV任务拆为按顺序独立提交的字节有界单元。属于GPU运行时与搬运调度优化；提交边界为前台工作创造机会，但并不强制前台优先，不可分割对象也可能超过字节上限。关键不是在单个API调用内部切描述符，而是暴露独立提交边界，同时处理流耦合与同向传输干扰。",
+        "experimentsZh": "正文附录C.1使用开启CC的H100 NVL和Qwen3-8B BF16，主要服务实验维持四个持续解码的前台请求。每个运行时与自己的无搬运控制及原始搬运实现比较；SGLang为受控重放，vLLM使用真实KV-store后端。完整摘要报告SGLang吞吐由无搬运基线的78.5%恢复至99.7%，p99从101降至8ms；vLLM相应为80.1%至88.5%、74至41ms。vLLM后端相同请求到达不保证搬运工作完全相同；正文未给出同等完成字节核算，稀有长停顿仍存在。恢复测试衡量传输分量而非恢复后注意力执行，不能泛化为所有CC路径的完整恢复收益。",
+        "affiliationsZh": "Acompany Co., Ltd.。",
         "tags": [
-          "cs.DC",
-          "cs.CR",
-          "cs.PF"
+          "KV搬运",
+          "机密计算",
+          "CUDA流",
+          "尾延迟",
+          "推理系统"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 5,
+        "hardwareRelevance": 4,
+        "algorithmRelevance": 3,
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "researchFitZh": "与长上下文KV缓存和搬运干扰高度相关，可直接启发后台传输对前台解码的调度设计。",
+        "whyReadZh": "值得深读API提交边界与后端粒度，评估其是否适用于目标KV缓存运行时。",
+        "limitationsZh": "vLLM后端相同请求到达不保证搬运工作完全相同；正文未给出同等完成字节核算，稀有长停顿仍存在。恢复测试衡量传输分量而非恢复后注意力执行，不能泛化为所有CC路径的完整恢复收益。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "长上下文与并发服务需要在GPU和CPU间移动KV，而前台解码仍依赖少量时敏数据传输。",
+          "gapZh": "机密计算下传统默认流耦合及同向大传输会阻塞无关前台工作，单纯换流可能把瓶颈移到输出回读。",
+          "whyImportantZh": "需要控制已经选定搬运任务的执行单元，减少后台传输对交互时延的影响。",
+          "userRelevanceZh": "直接关联用户的KV缓存管理、CPU/GPU数据路径和高并发推理系统研究。",
+          "evidence": "daily.json 完整 abstract；https://arxiv.org/html/2612.22447v1 作者区、第4节、第5.2—5.3节、附录C.1"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "移除可避免的legacy-stream耦合，并把可分割KV任务拆为按顺序独立提交的字节有界单元。",
           "componentsZh": [
-            "未分析"
+            "前台推理使用显式非阻塞流隔离默认流依赖",
+            "按后端可支持粒度限制一次提交字节数",
+            "前一单元到达后端提交边界才提交下一单元",
+            "保持逻辑任务顺序与完成依赖"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于GPU运行时与搬运调度优化；提交边界为前台工作创造机会，但并不强制前台优先，不可分割对象也可能超过字节上限。",
+          "noveltyZh": "关键不是在单个API调用内部切描述符，而是暴露独立提交边界，同时处理流耦合与同向传输干扰。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.22447v1 第4.1—4.4节已读取流隔离、提交边界与不可分割粒度限制。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "正文附录C.1使用开启CC的H100 NVL和Qwen3-8B BF16，主要服务实验维持四个持续解码的前台请求。",
+          "baselinesZh": "每个运行时与自己的无搬运控制及原始搬运实现比较；SGLang为受控重放，vLLM使用真实KV-store后端。",
           "metricsZh": [
-            "未分析"
+            "相对无搬运吞吐",
+            "token间延迟p99",
+            "后台搬运进度",
+            "恢复时前台服务"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "完整摘要报告SGLang吞吐由无搬运基线的78.5%恢复至99.7%，p99从101降至8ms；vLLM相应为80.1%至88.5%、74至41ms。",
+          "limitationsZh": "vLLM后端相同请求到达不保证搬运工作完全相同；正文未给出同等完成字节核算，稀有长停顿仍存在。恢复测试衡量传输分量而非恢复后注意力执行，不能泛化为所有CC路径的完整恢复收益。",
+          "evidence": "队列完整abstract的吞吐及p99数值；https://arxiv.org/html/2612.22447v1 第5.2—5.3节及附录C.1已读取平台、对照、工作量和恢复边界。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据及完整 abstract",
+            "https://arxiv.org/html/2612.22447v1 作者区、第4节、第5.2—5.3节、附录C.1"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "https://arxiv.org/html/2612.22447v1 标题作者区明确列出Acompany Co., Ltd.。",
+          "experimentEvidence": "队列完整abstract的吞吐及p99数值；https://arxiv.org/html/2612.22447v1 第5.2—5.3节及附录C.1已读取平台、对照、工作量和恢复边界。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未复现CC与非CC对照",
+            "vLLM同等完成字节核算",
+            "其他设备及CC实现的可迁移性"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.96,
+          "motivation": 0.96,
+          "method": 0.94,
+          "experiments": 0.94,
+          "affiliations": 0.99
         }
       },
       "recommendationTrack": "hardware-primary",
@@ -539,12 +548,14 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       }
     },
     {
@@ -588,67 +599,77 @@
       "conferenceVenues": [],
       "conferenceYears": [],
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Large language model (LLM) serving deployments jointly involve scheduling, parallelism, KV cache management, and speculation, with optimal settings sensitive to...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "TierSim 将KV块生命周期和融合CUDA图时序统一到服务仿真中，用版本句柄、跨层迁移及依赖屏障连接缓存状态与计算。其价值是避免把KV仅当带宽项或把算子延迟简单相加；预测精度仍依赖目标配置的轨迹覆盖和校准质量。",
+        "motivationZh": "部署配置同时涉及调度、并行、缓存分层与推测解码，最优组合会随负载、硬件及HBM溢出变化。逐算子延迟求和忽略生产引擎融合执行，粗粒度服务仿真又遗漏跨内存层KV移动与计算依赖。长期占用集群逐项实测代价大，需要与真实执行单元和缓存生命周期一致的模拟工具。直接对应用户KV层次管理、推理系统评测和可复现架构探索需求。",
+        "methodZh": "把KV块作为带版本的执行状态对象，并用记录的融合CUDA图时间线驱动计算与跨层迁移。这是离散事件服务模拟与实测性能表结合的系统；图级时间来自实际融合执行，不是从每个算子独立估算后相加。把KV的状态、地址与依赖纳入执行模型，区分搬移导致图失效和虚拟地址解耦保留图有效的情况。",
+        "experimentsZh": "正文在A800配Qwen3-30B-A3B及H100配Llama-2-13B验证，服务真值来自vLLM，图级真值来自融合launch计时。比较Vidur、Frontier及图级预测方法；另以同配置空间穷举最优值对照近似搜索。摘要称请求时延预测优于已有模拟器并以更低搜索成本找到穷举最优。正文第5.8节显示其在576点网格、三个负载上只评估约5%点即达到相同目标值，这属于实测网格结果而非全局最优保证。图级匹配受已有profile覆盖影响；升级引擎、更换设备或并行度需重新检查。正文限制段说明块放置、驱逐与抢占策略及图捕获开销未完整建模，代码计划发表后发布，不能把低误差当作任意生产配置的保证。",
+        "affiliationsZh": "同济大学；阿里巴巴集团；浙江工商大学。",
         "tags": [
-          "cs.DC",
-          "cs.AI"
+          "KV生命周期",
+          "服务仿真",
+          "CUDA图",
+          "分层缓存",
+          "部署搜索"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 5,
+        "hardwareRelevance": 4,
+        "algorithmRelevance": 3,
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "researchFitZh": "与KV缓存管理研究及系统实验平台高度契合，适合优先检查其模型范围和评测方法。",
+        "whyReadZh": "值得深读缓存依赖如何影响执行时序，同时分清轨迹查表精度与未见配置预测能力。",
+        "limitationsZh": "图级匹配受已有profile覆盖影响；升级引擎、更换设备或并行度需重新检查。正文限制段说明块放置、驱逐与抢占策略及图捕获开销未完整建模，代码计划发表后发布，不能把低误差当作任意生产配置的保证。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "部署配置同时涉及调度、并行、缓存分层与推测解码，最优组合会随负载、硬件及HBM溢出变化。",
+          "gapZh": "逐算子延迟求和忽略生产引擎融合执行，粗粒度服务仿真又遗漏跨内存层KV移动与计算依赖。",
+          "whyImportantZh": "长期占用集群逐项实测代价大，需要与真实执行单元和缓存生命周期一致的模拟工具。",
+          "userRelevanceZh": "直接对应用户KV层次管理、推理系统评测和可复现架构探索需求。",
+          "evidence": "daily.json 完整 abstract；https://arxiv.org/html/2612.22271v1 作者区、第3.5节、第5.1—5.2节、第5.8—5.10节"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "把KV块作为带版本的执行状态对象，并用记录的融合CUDA图时间线驱动计算与跨层迁移。",
           "componentsZh": [
-            "未分析"
+            "版本句柄追踪分配、访问与迁移",
+            "共享带宽下的内存层传输原语",
+            "计算依赖所需KV块的超边屏障",
+            "地址稳定性与图失效判断",
+            "统一循环组织连续批处理、分离服务及推测执行"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "这是离散事件服务模拟与实测性能表结合的系统；图级时间来自实际融合执行，不是从每个算子独立估算后相加。",
+          "noveltyZh": "把KV的状态、地址与依赖纳入执行模型，区分搬移导致图失效和虚拟地址解耦保留图有效的情况。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.22271v1 第3.5节已读取KV生命周期建模，并结合第5.10节核实模型边界。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "正文在A800配Qwen3-30B-A3B及H100配Llama-2-13B验证，服务真值来自vLLM，图级真值来自融合launch计时。",
+          "baselinesZh": "比较Vidur、Frontier及图级预测方法；另以同配置空间穷举最优值对照近似搜索。",
           "metricsZh": [
-            "未分析"
+            "TTFT与TBT预测误差",
+            "配置搜索目标差距",
+            "搜索评估点数及耗时"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要称请求时延预测优于已有模拟器并以更低搜索成本找到穷举最优。正文第5.8节显示其在576点网格、三个负载上只评估约5%点即达到相同目标值，这属于实测网格结果而非全局最优保证。",
+          "limitationsZh": "图级匹配受已有profile覆盖影响；升级引擎、更换设备或并行度需重新检查。正文限制段说明块放置、驱逐与抢占策略及图捕获开销未完整建模，代码计划发表后发布，不能把低误差当作任意生产配置的保证。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.22271v1 第5.1—5.2节、5.8—5.10节已读取平台、基线、576点搜索和外推限制。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据及完整 abstract",
+            "https://arxiv.org/html/2612.22271v1 作者区、第3.5节、第5.1—5.2节、第5.8—5.10节"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "https://arxiv.org/html/2612.22271v1 标题作者区列出Tongji University、Alibaba Group、Zhejiang Gong Shang University。",
+          "experimentEvidence": "队列完整abstract；https://arxiv.org/html/2612.22271v1 第5.1—5.2节、5.8—5.10节已读取平台、基线、576点搜索和外推限制。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未取得发表后计划释放的完整代码和profile",
+            "完整生产集群验证",
+            "未复现不同profile覆盖下的误差"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.94,
+          "motivation": 0.96,
+          "method": 0.92,
+          "experiments": 0.9,
+          "affiliations": 0.98
         }
       },
       "recommendationTrack": "hardware-primary",
@@ -657,12 +678,14 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       }
     },
     {
@@ -1357,66 +1380,78 @@
       "conferenceVenues": [],
       "conferenceYears": [],
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：The rapid proliferation of Large Language Models (LLMs) imposes unprecedented demands on LLM accelerators, contributing to a growing share of global environment...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "MOCHA 对混合键合LLM加速器联合建模制造隐含碳和运行碳，考虑堆叠良率、封装与prefill/decode的计算、存储、NoC功耗。结果支持按负载和生命周期权重选架构：芯粒降低制造碳的优势可能被跨芯粒通信延迟抵消。",
+        "motivationZh": "混合键合和三维芯粒可提高带宽与能效，但生命周期环境影响不能仅凭运行功耗判断。制造良率、堆叠流程和封装改变隐含碳，而prefill与decode的计算及通信组成又不同。需要把制造、部署能耗和延迟共同纳入设计权衡，否则碳最优与性能最优可能产生相反选择。对应用户的LLM加速器、芯粒和三维存储架构研究，可补充PPA之外的设计目标。",
+        "methodZh": "建立面向混合键合加速器的生命周期模型，按堆叠及封装估算制造碳，并分推理阶段计算运行碳。属于架构分析和碳模型，性能模型改造自Calculon并以内部数据校准；所读实验为建模评估，不是新芯片实测碳排。将混合键合制造流程与阶段相关通信功耗连到统一生命周期目标，避免仅优化运行能耗。",
+        "experimentsZh": "正文模型涵盖单片、3D芯粒和两种3.5D封装，以及不同堆叠流程；使用Llama3工作负载分析短长序列。制造碳比较保持同堆叠流程；案例比较不同架构的tCDP，基线和优胜设计随场景变化。完整摘要称3D芯粒相对同流程单片制造碳最高减少39.8%，短长序列tCDP最高改善1.53倍和5.28倍。正文指出短序列制造碳主导案例偏向3.5D EMIB，长序列则可能单片最优，不能把两倍数都归于芯粒化。结论依赖良率、电网碳强度、利用率及寿命假设；内部校准数据未在本轮独立核验。制造碳、tCDP和纯运行能耗是不同指标，不能互换为统一节能或速度收益。",
+        "affiliationsZh": "香港科技大学电子与计算机工程系；复旦大学先进计算系统研究院FiSAC。",
         "tags": [
-          "cs.AR"
+          "LLM加速器",
+          "混合键合",
+          "芯粒",
+          "生命周期碳",
+          "NoC建模"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 4,
+        "hardwareRelevance": 5,
+        "algorithmRelevance": 2,
+        "systemRelevance": 4,
+        "readPriority": "deep-read",
+        "researchFitZh": "适合扩展AI加速器的架构评价目标，尤其关注芯粒互联如何改变长序列部署收益。",
+        "whyReadZh": "值得读模型假设及场景翻转机制，避免只用制造或运行一端指标决定架构。",
+        "limitationsZh": "结论依赖良率、电网碳强度、利用率及寿命假设；内部校准数据未在本轮独立核验。制造碳、tCDP和纯运行能耗是不同指标，不能互换为统一节能或速度收益。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "混合键合和三维芯粒可提高带宽与能效，但生命周期环境影响不能仅凭运行功耗判断。",
+          "gapZh": "制造良率、堆叠流程和封装改变隐含碳，而prefill与decode的计算及通信组成又不同。",
+          "whyImportantZh": "需要把制造、部署能耗和延迟共同纳入设计权衡，否则碳最优与性能最优可能产生相反选择。",
+          "userRelevanceZh": "对应用户的LLM加速器、芯粒和三维存储架构研究，可补充PPA之外的设计目标。",
+          "evidence": "daily.json 完整 abstract；https://arxiv.org/html/2612.22383v1 作者区、第3.2—3.3节、第4.1节、第5.1—5.2节"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "建立面向混合键合加速器的生命周期模型，按堆叠及封装估算制造碳，并分推理阶段计算运行碳。",
           "componentsZh": [
-            "未分析"
+            "区分DoD、DoW和WoW堆叠及良率项",
+            "纳入芯粒、桥接和中介层封装开销",
+            "分解prefill/decode的计算、DRAM和NoC功耗",
+            "按运行时间与电网碳强度累计碳足迹",
+            "以总碳延迟积tCDP比较架构"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于架构分析和碳模型，性能模型改造自Calculon并以内部数据校准；所读实验为建模评估，不是新芯片实测碳排。",
+          "noveltyZh": "将混合键合制造流程与阶段相关通信功耗连到统一生命周期目标，避免仅优化运行能耗。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.22383v1 第3.2—3.3节已读取堆叠良率和阶段相关运行碳模型。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "正文模型涵盖单片、3D芯粒和两种3.5D封装，以及不同堆叠流程；使用Llama3工作负载分析短长序列。",
+          "baselinesZh": "制造碳比较保持同堆叠流程；案例比较不同架构的tCDP，基线和优胜设计随场景变化。",
           "metricsZh": [
-            "未分析"
+            "制造隐含碳",
+            "运行碳与功耗",
+            "推理延迟",
+            "总碳延迟积tCDP"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "完整摘要称3D芯粒相对同流程单片制造碳最高减少39.8%，短长序列tCDP最高改善1.53倍和5.28倍。正文指出短序列制造碳主导案例偏向3.5D EMIB，长序列则可能单片最优，不能把两倍数都归于芯粒化。",
+          "limitationsZh": "结论依赖良率、电网碳强度、利用率及寿命假设；内部校准数据未在本轮独立核验。制造碳、tCDP和纯运行能耗是不同指标，不能互换为统一节能或速度收益。",
+          "evidence": "队列完整abstract的39.8%、1.53倍与5.28倍；https://arxiv.org/html/2612.22383v1 第4.1节及5.1—5.2节已读取模型设置及场景间优胜架构差异。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据及完整 abstract",
+            "https://arxiv.org/html/2612.22383v1 作者区、第3.2—3.3节、第4.1节、第5.1—5.2节"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "https://arxiv.org/html/2612.22383v1 标题作者区明确列出HKUST及复旦FiSAC。",
+          "experimentEvidence": "队列完整abstract的39.8%、1.53倍与5.28倍；https://arxiv.org/html/2612.22383v1 第4.1节及5.1—5.2节已读取模型设置及场景间优胜架构差异。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "内部校准数据的独立核验",
+            "制造和电网参数的不确定性传播",
+            "真实器件生命周期实测"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.94,
+          "motivation": 0.94,
+          "method": 0.92,
+          "experiments": 0.89,
+          "affiliations": 0.99
         }
       },
       "recommendationTrack": "hardware-primary",
@@ -1425,12 +1460,14 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       }
     },
     {
@@ -2276,73 +2313,86 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Prefill--decode (PD) disaggregation has emerged as the dominant architecture for large language model (LLM) serving, separating the compute-bound prefill and me...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "ConServe 在预填充解码分离服务中维持prefill功率，按在途请求构成动态降低decode功率，结合长度区间、MPC和松弛度调度保护SLO。其节能与SLO收益来自不同机制，评测还包含离线预测及特定截止期定义，应分别审视。",
+        "motivationZh": "分离服务中decode常受内存带宽限制，即使维持高功率也难以显著缩短执行时间，形成能量浪费。高负载下输出长度不确定且短请求可能被长请求排队阻塞，直接降功率可能损害截止期。需要联合请求排序与跨实例功率管理，在利用内存瓶颈节能的同时控制服务违约。与用户LLM训练推理负载差异、GPU能效和计算存储瓶颈研究直接相关。",
+        "methodZh": "prefill保持高功率，decode按请求批次构成及预测长度区间进行MPC限功率，并以剩余松弛度排序。属于推理调度和功率控制系统；性能模型来自离线profile，运行时通过NVML调功率，未设计新计算单元。将不确定性估计、阶段感知调度和功率决策共同组织，以批次构成创造可降低功率的窗口。",
+        "experimentsZh": "正文主实验为两张A100的1P1D、Llama-3-8B-Instruct BF16和2000条LMSYS请求，另报告A800/V100。所有基线共享1P1D引擎并使用FCFS，比较峰值、固定低功率、Util-DVFS、DynamoLLM和ThrottLLM；只有ConServe改变队列。摘要概述约22%节能。正文A100表1给出相对vLLM-base节能21.7%，SLO由86.8%升至98.8%，即12个百分点；SLO改善不能等同所有延迟指标改善。长度预测在主评测离线预生成，完整在线成本需另核算；截止期由真实长度定义，基线调度不同。所谓共形SLO界还依赖控制模型及经验残差，不能据此声称任意漂移和排队条件下的全局保证。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.AI"
+          "分离推理",
+          "功率控制",
+          "SLO调度",
+          "长度预测",
+          "GPU能效"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 4,
+        "hardwareRelevance": 4,
+        "algorithmRelevance": 3,
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "researchFitZh": "对prefill和decode资源差异及内存受限负载的功率优化有直接参考价值。",
+        "whyReadZh": "适合深读功率和调度的独立贡献，并检验在线预测及截止期设定是否匹配实际部署。",
+        "limitationsZh": "长度预测在主评测离线预生成，完整在线成本需另核算；截止期由真实长度定义，基线调度不同。所谓共形SLO界还依赖控制模型及经验残差，不能据此声称任意漂移和排队条件下的全局保证。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "分离服务中decode常受内存带宽限制，即使维持高功率也难以显著缩短执行时间，形成能量浪费。",
+          "gapZh": "高负载下输出长度不确定且短请求可能被长请求排队阻塞，直接降功率可能损害截止期。",
+          "whyImportantZh": "需要联合请求排序与跨实例功率管理，在利用内存瓶颈节能的同时控制服务违约。",
+          "userRelevanceZh": "与用户LLM训练推理负载差异、GPU能效和计算存储瓶颈研究直接相关。",
+          "evidence": "daily.json 完整 abstract；https://arxiv.org/html/2612.21567v1 Method、Conformal SLO Guarantee、Experimental Setup、Main Results表1、附录B及E.1"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "prefill保持高功率，decode按请求批次构成及预测长度区间进行MPC限功率，并以剩余松弛度排序。",
           "componentsZh": [
-            "未分析"
+            "长度预测经共形校准产生区间",
+            "CLASP分阶段优先保护紧截止期请求",
+            "MPC结合批量和功率延迟模型选择功率",
+            "功率平滑降低，SLO需要时快速恢复"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于推理调度和功率控制系统；性能模型来自离线profile，运行时通过NVML调功率，未设计新计算单元。",
+          "noveltyZh": "将不确定性估计、阶段感知调度和功率决策共同组织，以批次构成创造可降低功率的窗口。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.21567v1 Method及Conformal SLO Guarantee段已读取区间、批次自适应功率及经验残差条件。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "正文主实验为两张A100的1P1D、Llama-3-8B-Instruct BF16和2000条LMSYS请求，另报告A800/V100。",
+          "baselinesZh": "所有基线共享1P1D引擎并使用FCFS，比较峰值、固定低功率、Util-DVFS、DynamoLLM和ThrottLLM；只有ConServe改变队列。",
           "metricsZh": [
-            "未分析"
+            "prefill与decode总能量",
+            "SLO达标率",
+            "平均与p99延迟",
+            "能量延迟积"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要概述约22%节能。正文A100表1给出相对vLLM-base节能21.7%，SLO由86.8%升至98.8%，即12个百分点；SLO改善不能等同所有延迟指标改善。",
+          "limitationsZh": "长度预测在主评测离线预生成，完整在线成本需另核算；截止期由真实长度定义，基线调度不同。所谓共形SLO界还依赖控制模型及经验残差，不能据此声称任意漂移和排队条件下的全局保证。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.21567v1 Experimental Setup、Main Results表1、附录B及E.1已读取平台、基线、21.7%与达标率、离线预测成本边界。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据及完整 abstract",
+            "https://arxiv.org/html/2612.21567v1 Method、Conformal SLO Guarantee、Experimental Setup、Main Results表1、附录B及E.1"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "当前DBLP/arXiv元数据的affiliations与authorAffiliations均为空；本轮无可靠作者单位证据。",
+          "experimentEvidence": "队列完整abstract；https://arxiv.org/html/2612.21567v1 Experimental Setup、Main Results表1、附录B及E.1已读取平台、基线、21.7%与达标率、离线预测成本边界。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "作者单位",
+            "在线预测全流程能量复现",
+            "真实动态SLO和非平稳到达的独立验证"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.94,
+          "motivation": 0.95,
+          "method": 0.91,
+          "experiments": 0.9,
           "affiliations": 0
         }
       }
@@ -3553,73 +3603,86 @@
       "relevanceReason": "命中 PNM/processing-near-memory、近数据计算、memory-side/CXL/HBM 或 AI 处理器体系结构主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Memory lets an embodied agent that plans with a language model reuse what it learned in earlier tasks. Many memory designs exist, but each has been evaluated wi...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "该研究固定agent、模型、提示和任务，只改变知识图谱、程序记忆或HomeWiki，以隔离长期记忆的贡献。文本ALFWorld中图谱和wiki效果接近，wiki构建调用更少且可人工修页。这里的memory是语义知识组织，硬件架构关联有限。",
+        "motivationZh": "具身长程规划可从过去任务积累知识，但不同记忆方案常与不同agent和评测设置绑定，难以比较记忆本身作用。模型、提示和任务不一致会混入评测差异，使复杂记忆系统的收益来源不清。需要控制其余变量，衡量记忆组织对成功率、构建成本及可维护性的影响。可为用户Agent系统评测提供实验方法参考，但未涉及SRAM、KV缓存或CXL硬件组织。",
+        "methodZh": "建立只变记忆架构的统一评测，比较知识图谱、程序记忆和结构化LLM wiki记忆HomeWiki。属于语义长期记忆和agent评测，memory-side调用指管理记忆的模型调用，不是硬件内存侧计算。把不同记忆接入同一控制框架以隔离记忆贡献，并将可编辑知识页面作为可维护性目标。",
+        "experimentsZh": "完整摘要在文本ALFWorld进行三次重复；每次新记忆经历500训练任务，冻结后测试134个未见房间任务。比较无记忆、知识图谱、程序记忆和HomeWiki，其他agent因素保持一致。摘要报告无记忆成功率11.4%，图谱和wiki都约50%，主要收益来自提示去哪里寻找；wiki构建仅需图谱7.1%的记忆侧模型调用，程序记忆收益明显较小。证据限队列完整摘要，未读取具体模型、提示、调用token量和误差区间；调用量降低不等于同幅度延迟或费用下降，文本环境结果也未证明真实机器人泛化。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.RO"
+          "Agent记忆",
+          "控制评测",
+          "知识图谱",
+          "结构化Wiki"
         ],
         "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 4,
+        "systemRelevance": 2,
+        "readPriority": "skim",
+        "researchFitZh": "适合借鉴隔离变量的Agent评测方法，与硬件内存层次研究只有间接联系。",
+        "whyReadZh": "可略读收益来源和构建成本，防止被memory关键词误导为硬件架构研究。",
+        "limitationsZh": "证据限队列完整摘要，未读取具体模型、提示、调用token量和误差区间；调用量降低不等于同幅度延迟或费用下降，文本环境结果也未证明真实机器人泛化。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "具身长程规划可从过去任务积累知识，但不同记忆方案常与不同agent和评测设置绑定，难以比较记忆本身作用。",
+          "gapZh": "模型、提示和任务不一致会混入评测差异，使复杂记忆系统的收益来源不清。",
+          "whyImportantZh": "需要控制其余变量，衡量记忆组织对成功率、构建成本及可维护性的影响。",
+          "userRelevanceZh": "可为用户Agent系统评测提供实验方法参考，但未涉及SRAM、KV缓存或CXL硬件组织。",
+          "evidence": "daily.json 完整 abstract；原始元数据"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "建立只变记忆架构的统一评测，比较知识图谱、程序记忆和结构化LLM wiki记忆HomeWiki。",
           "componentsZh": [
-            "未分析"
+            "固定规划agent、模型、提示与任务设置",
+            "各记忆从训练任务积累经验",
+            "训练后冻结记忆并测试未见房间任务",
+            "检查构建调用成本与人工修复wiki页面"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于语义长期记忆和agent评测，memory-side调用指管理记忆的模型调用，不是硬件内存侧计算。",
+          "noveltyZh": "把不同记忆接入同一控制框架以隔离记忆贡献，并将可编辑知识页面作为可维护性目标。",
+          "evidence": "daily.json完整abstract，明确只改变记忆组织、冻结后测试及三种记忆方案；未读取PDF全文。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "完整摘要在文本ALFWorld进行三次重复；每次新记忆经历500训练任务，冻结后测试134个未见房间任务。",
+          "baselinesZh": "比较无记忆、知识图谱、程序记忆和HomeWiki，其他agent因素保持一致。",
           "metricsZh": [
-            "未分析"
+            "任务成功率",
+            "记忆构建的模型调用量",
+            "人工定位和修复错误的能力"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告无记忆成功率11.4%，图谱和wiki都约50%，主要收益来自提示去哪里寻找；wiki构建仅需图谱7.1%的记忆侧模型调用，程序记忆收益明显较小。",
+          "limitationsZh": "证据限队列完整摘要，未读取具体模型、提示、调用token量和误差区间；调用量降低不等于同幅度延迟或费用下降，文本环境结果也未证明真实机器人泛化。",
+          "evidence": "daily.json完整abstract给出三次重复、500/134任务、11.4%至约50%及7.1%调用比例；未补充未披露统计量。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据",
+            "daily.json 完整 abstract"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "当前DBLP/arXiv元数据的affiliations与authorAffiliations均为空；本轮无可靠作者单位证据。",
+          "experimentEvidence": "daily.json完整abstract给出三次重复、500/134任务、11.4%至约50%及7.1%调用比例；未补充未披露统计量。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "作者单位",
+            "模型与提示详细设置",
+            "token和时间成本",
+            "重复实验方差",
+            "真实机器人验证"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.92,
+          "motivation": 0.93,
+          "method": 0.87,
+          "experiments": 0.84,
           "affiliations": 0
         }
       }
@@ -4426,74 +4489,88 @@
       "relevanceReason": "命中 PNM/processing-near-memory、近数据计算、memory-side/CXL/HBM 或 AI 处理器体系结构主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：AI agents execute commands in sandboxes, typically microVMs, which wait for the LLM or a user for most of their lifetime while holding all of their memory. Memo...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "Mooring 利用agent沙箱长时间等待的特征，把闲置页从DRAM降到CXL，并在共享池上迁移等待沙箱到空闲CPU节点。它以免完整恢复和少复制迁移提高承载量，代价是命令执行变慢；主要收益针对沙箱资源而非LLM token生成。",
+        "motivationZh": "微虚拟机沙箱多数时间等待LLM或用户，却持续占用内存，命令突发又可能短时耗尽CPU核心。快照和压缩在下次命令前需要昂贵恢复，单节点附加CXL又无法消除DRAM闲页或跨节点资源不平衡。需要把等待状态转化为可回收内存与可调度位置，才能提高agent平台承载能力。高度关联用户的CXL分层内存、共享池及Agent执行系统协同方向。",
+        "methodZh": "在内存压力下优先降低等待最久沙箱的冷页驻留，将页放入CXL；跨节点迁移仅在等待阶段进行。属于微VM、操作系统和CXL内存协同；共享设备本身不保持服务器缓存一致，因此每个沙箱同一时刻只在一个节点运行并显式维护一致性。相对给每台VM固定保留DRAM或完整快照恢复，将等待沙箱的页驻留和下一条命令执行节点一并解耦。",
+        "experimentsZh": "正文以两台Xeon服务器连接共享CXL设备运行Firecracker，重放编码agent和Terminal-Bench等记录命令及等待间隔。比较DRAM预留、快照恢复与不使用池迁移的分层配置；含平衡和人为构造不平衡负载。摘要报告承载量是DRAM预留基线的3.6倍，命令耗时为DRAM-only的1.27倍而快照为4.05倍；不平衡下池化迁移将慢化从1.44倍降到1.28倍。这是记录轨迹重放和双节点原型，不是大规模在线生产agent评测；承载量提高伴随访问慢化，依赖等待行为和热页复用，不能换算为LLM推理吞吐加速。",
+        "affiliationsZh": "KAIST；SK hynix Inc.；高丽大学。",
         "tags": [
-          "cs.OS"
+          "CXL内存池",
+          "Agent沙箱",
+          "微虚拟机",
+          "内存分层",
+          "轻量迁移"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 5,
+        "hardwareRelevance": 5,
+        "algorithmRelevance": 3,
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "researchFitZh": "与分层存储和Agent基础设施高度相关，适合研究等待阶段资源回收与执行位置变化。",
+        "whyReadZh": "值得读页和页表如何共同迁移，以及容量收益和命令慢化之间的真实取舍。",
+        "limitationsZh": "这是记录轨迹重放和双节点原型，不是大规模在线生产agent评测；承载量提高伴随访问慢化，依赖等待行为和热页复用，不能换算为LLM推理吞吐加速。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "微虚拟机沙箱多数时间等待LLM或用户，却持续占用内存，命令突发又可能短时耗尽CPU核心。",
+          "gapZh": "快照和压缩在下次命令前需要昂贵恢复，单节点附加CXL又无法消除DRAM闲页或跨节点资源不平衡。",
+          "whyImportantZh": "需要把等待状态转化为可回收内存与可调度位置，才能提高agent平台承载能力。",
+          "userRelevanceZh": "高度关联用户的CXL分层内存、共享池及Agent执行系统协同方向。",
+          "evidence": "daily.json 完整 abstract；https://arxiv.org/html/2612.21578v1 作者区、第IV-A—IV-B节、第VI-A节"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "在内存压力下优先降低等待最久沙箱的冷页驻留，将页放入CXL；跨节点迁移仅在等待阶段进行。",
           "componentsZh": [
-            "未分析"
+            "按等待时长与近期热页组织DRAM/CXL分层",
+            "下一条命令直接访问CXL驻留页，避免完整恢复",
+            "共享池保存降层页和扩展页表EPT",
+            "迁移少量残留状态到空闲核心节点",
+            "迁移时进行必要缓存写回与失效"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于微VM、操作系统和CXL内存协同；共享设备本身不保持服务器缓存一致，因此每个沙箱同一时刻只在一个节点运行并显式维护一致性。",
+          "noveltyZh": "相对给每台VM固定保留DRAM或完整快照恢复，将等待沙箱的页驻留和下一条命令执行节点一并解耦。",
+          "evidence": "队列完整abstract；https://arxiv.org/html/2612.21578v1 第IV-A—IV-B节已读取等待降层、共享EPT、少复制迁移与一致性维护。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "正文以两台Xeon服务器连接共享CXL设备运行Firecracker，重放编码agent和Terminal-Bench等记录命令及等待间隔。",
+          "baselinesZh": "比较DRAM预留、快照恢复与不使用池迁移的分层配置；含平衡和人为构造不平衡负载。",
           "metricsZh": [
-            "未分析"
+            "同时可容纳沙箱数",
+            "命令相对DRAM基线慢化",
+            "资源不平衡下慢化",
+            "迁移代价"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告承载量是DRAM预留基线的3.6倍，命令耗时为DRAM-only的1.27倍而快照为4.05倍；不平衡下池化迁移将慢化从1.44倍降到1.28倍。",
+          "limitationsZh": "这是记录轨迹重放和双节点原型，不是大规模在线生产agent评测；承载量提高伴随访问慢化，依赖等待行为和热页复用，不能换算为LLM推理吞吐加速。",
+          "evidence": "队列完整abstract的全部容量与慢化数值；https://arxiv.org/html/2612.21578v1 第VI-A节已读取双节点平台、原始镜像命令重放及负载构造。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据及完整 abstract",
+            "https://arxiv.org/html/2612.21578v1 作者区、第IV-A—IV-B节、第VI-A节"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "https://arxiv.org/html/2612.21578v1 标题作者区明确列出KAIST、SK hynix及Korea University。",
+          "experimentEvidence": "队列完整abstract的全部容量与慢化数值；https://arxiv.org/html/2612.21578v1 第VI-A节已读取双节点平台、原始镜像命令重放及负载构造。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "大规模生产集群验证",
+            "不同等待分布和设备一致性架构外推",
+            "未复现迁移及隔离开销"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.96,
+          "motivation": 0.95,
+          "method": 0.93,
+          "experiments": 0.92,
+          "affiliations": 0.99
         }
       }
     },
@@ -14175,73 +14252,86 @@
       "relevanceReason": "命中 LLM/Agent/多模态/后训练等算法趋势主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Robot-use-agents (RUAs) built on multimodal large language models (MLLMs) can reason about tasks and generate control programs. However, manipulation tasks ofte...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "PRIORA 把多模态推理与动作基础模型接到共享动作接口上，动作提案既可执行，也供MLLM检查、细化或替换。它通过观察和工具反馈迭代生成动作，研究重点是机器人harness；摘要未给出延迟、缓存或硬件执行收益。",
+        "motivationZh": "多模态LLM能推理并生成控制代码，但复杂物理接触行为难以通过语言或程序显式描述。动作基础模型能从交互数据学到这些行为，却可能缺少复杂任务推理与失败恢复能力。需要把学习到的动作先验和可解释的任务推理结合，使agent既能复用动作技能又能按现场反馈调整。与用户Agent控制接口研究有方法交集，但没有直接AI芯片或推理内存系统创新。",
+        "methodZh": "通过共享动作接口连接MLLM与动作模型，让动作提案同时作为可执行轨迹及推理修改对象。属于机器人agent harness和动作推理协同，摘要未说明GPU部署、量化内核、缓存生命周期或时延优化。相对仅把动作模型当黑盒执行工具，提案本身成为MLLM推理与生成动作的共享媒介。",
+        "experimentsZh": "摘要使用GPT-6.3 Astra与WALL-OSS 1.0 Lite，在RoboDojo五类能力和42项任务上评测。摘要报告PRIORA-Full与面向Agent Track的PRIORA-RGB变体，但未完整列出外部对比方法或同预算控制。PRIORA-Full五维平均成功率85.28%，42任务中34个超过80%；四个非Open维度中Full为89.31%、RGB为85.42%。仅使用完整摘要，未核实任务次数、误差条、RGB变体输入差异及动作预算；分组均值不能当全体任务同等提升，也没有实际控制延迟和计算成本证据。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.RO"
+          "机器人Harness",
+          "动作先验",
+          "多模态推理",
+          "工具反馈"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 2,
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 3,
+        "systemRelevance": 2,
+        "readPriority": "skim",
+        "researchFitZh": "作为Agent接口和工具反馈趋势有参考，优先级低于本轮KV与CXL系统论文。",
+        "whyReadZh": "可略读动作提案如何进入agent决策，若借鉴执行架构需再补资源与时延证据。",
+        "limitationsZh": "仅使用完整摘要，未核实任务次数、误差条、RGB变体输入差异及动作预算；分组均值不能当全体任务同等提升，也没有实际控制延迟和计算成本证据。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "多模态LLM能推理并生成控制代码，但复杂物理接触行为难以通过语言或程序显式描述。",
+          "gapZh": "动作基础模型能从交互数据学到这些行为，却可能缺少复杂任务推理与失败恢复能力。",
+          "whyImportantZh": "需要把学习到的动作先验和可解释的任务推理结合，使agent既能复用动作技能又能按现场反馈调整。",
+          "userRelevanceZh": "与用户Agent控制接口研究有方法交集，但没有直接AI芯片或推理内存系统创新。",
+          "evidence": "daily.json 完整 abstract；原始元数据"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "通过共享动作接口连接MLLM与动作模型，让动作提案同时作为可执行轨迹及推理修改对象。",
           "componentsZh": [
-            "未分析"
+            "动作基础模型产生候选动作",
+            "多模态表示让MLLM结合环境观察审视提案",
+            "调用工具与技能选择保留、细化或替换动作",
+            "动态修改语言指令影响下一轮提案"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于机器人agent harness和动作推理协同，摘要未说明GPU部署、量化内核、缓存生命周期或时延优化。",
+          "noveltyZh": "相对仅把动作模型当黑盒执行工具，提案本身成为MLLM推理与生成动作的共享媒介。",
+          "evidence": "daily.json完整abstract，明确共享动作接口、动作提案推理、工具和技能以及指令自适应；未读取PDF全文。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "摘要使用GPT-6.3 Astra与WALL-OSS 1.0 Lite，在RoboDojo五类能力和42项任务上评测。",
+          "baselinesZh": "摘要报告PRIORA-Full与面向Agent Track的PRIORA-RGB变体，但未完整列出外部对比方法或同预算控制。",
           "metricsZh": [
-            "未分析"
+            "任务成功率",
+            "不同能力维度平均成功率",
+            "达到成功阈值的任务数"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "PRIORA-Full五维平均成功率85.28%，42任务中34个超过80%；四个非Open维度中Full为89.31%、RGB为85.42%。",
+          "limitationsZh": "仅使用完整摘要，未核实任务次数、误差条、RGB变体输入差异及动作预算；分组均值不能当全体任务同等提升，也没有实际控制延迟和计算成本证据。",
+          "evidence": "daily.json完整abstract给出模型组合、42任务、五维85.28%、34任务阈值及四维89.31%/85.42%；未自行补充外部基线结果。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据",
+            "daily.json 完整 abstract"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "当前DBLP/arXiv元数据的affiliations与authorAffiliations均为空；本轮无可靠作者单位证据。",
+          "experimentEvidence": "daily.json完整abstract给出模型组合、42任务、五维85.28%、34任务阈值及四维89.31%/85.42%；未自行补充外部基线结果。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "作者单位",
+            "外部基线和完整消融",
+            "每任务样本数及方差",
+            "RGB变体详细设置",
+            "推理硬件和时间成本"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.91,
+          "motivation": 0.92,
+          "method": 0.87,
+          "experiments": 0.8,
           "affiliations": 0
         }
       }
@@ -15336,73 +15426,86 @@
       "relevanceReason": "命中 LLM/Agent/多模态/后训练等算法趋势主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-16T02:34:17.274Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：World models have become foundational environments for agent training, as training in imagination is more efficient than collecting expensive real-world interac...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "DreamPrint 在世界模型中按密钥选定潜在锚点和动作，对这些局部交互施加轻微偏置，使其中训练的策略形成可识别偏好。后续仅查询agent来追溯训练来源；摘要称检测率高且保持任务效果，但未披露具体数字与攻击条件。",
+        "motivationZh": "世界模型可作为agent想象训练环境，但部署后的策略是否来自某个模型缺乏可核查机制。只观察agent行为时，难以从通用任务能力判断其训练来源，世界模型提供者难以验证使用关系。需要把来源信号通过普通训练传递到策略行为，同时避免破坏原任务表现。属于世界模型溯源和模型水印趋势，和用户硬件执行、低比特量化及存储体系结构关联较弱。",
+        "methodZh": "以密钥选择anchor latent及anchor action，在对应局部交互下轻微偏置世界模型，使RL策略学到锚点动作偏好。属于模型和策略行为水印；密钥用于确定锚点配对，摘要未披露专用硬件、内存组织或推理加速实现。把水印从训练环境传播到策略行为，使追溯对象从世界模型自身转为其中训练出来的agent。",
+        "experimentsZh": "完整摘要在五种世界模型上检验来源追溯，同时考察标记agent的任务表现。比较检测率、误报率及水印前后的任务保持；摘要未列所有模型、攻击和消融基线。摘要报告在低误报率下具有较高检测率并保留任务性能，但没有具体阈值、检测数字或统计区间，不能量化其安全强度。证据限完整摘要，未读取agent查询协议、锚点可达性及微调蒸馏等移除攻击；行为水印检测不等于无条件来源证明，尤其不能扩展到未知训练和攻击方式。",
+        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供",
         "tags": [
-          "cs.LG"
+          "世界模型",
+          "策略水印",
+          "训练溯源",
+          "行为检测"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 2,
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
+        "algorithmRelevance": 3,
         "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "readPriority": "skim",
+        "researchFitZh": "可作世界模型与Agent可信性趋势观察，与当前AI硬件主线关系较远。",
+        "whyReadZh": "略读环境到策略的信号传播即可，若关注可信评测需进一步核实查询和攻击模型。",
+        "limitationsZh": "证据限完整摘要，未读取agent查询协议、锚点可达性及微调蒸馏等移除攻击；行为水印检测不等于无条件来源证明，尤其不能扩展到未知训练和攻击方式。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "世界模型可作为agent想象训练环境，但部署后的策略是否来自某个模型缺乏可核查机制。",
+          "gapZh": "只观察agent行为时，难以从通用任务能力判断其训练来源，世界模型提供者难以验证使用关系。",
+          "whyImportantZh": "需要把来源信号通过普通训练传递到策略行为，同时避免破坏原任务表现。",
+          "userRelevanceZh": "属于世界模型溯源和模型水印趋势，和用户硬件执行、低比特量化及存储体系结构关联较弱。",
+          "evidence": "daily.json 完整 abstract；原始元数据"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "以密钥选择anchor latent及anchor action，在对应局部交互下轻微偏置世界模型，使RL策略学到锚点动作偏好。",
           "componentsZh": [
-            "未分析"
+            "按密钥确定潜状态与动作配对",
+            "局部修改世界模型的交互信号",
+            "普通强化学习把偏好传递到agent",
+            "训练后通过查询agent检验来源水印"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "属于模型和策略行为水印；密钥用于确定锚点配对，摘要未披露专用硬件、内存组织或推理加速实现。",
+          "noveltyZh": "把水印从训练环境传播到策略行为，使追溯对象从世界模型自身转为其中训练出来的agent。",
+          "evidence": "daily.json完整abstract，明确锚潜状态、锚动作、世界模型轻微偏置和策略查询追溯机制；未读取PDF全文。"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "完整摘要在五种世界模型上检验来源追溯，同时考察标记agent的任务表现。",
+          "baselinesZh": "比较检测率、误报率及水印前后的任务保持；摘要未列所有模型、攻击和消融基线。",
           "metricsZh": [
-            "未分析"
+            "来源检测率",
+            "误报率",
+            "任务表现保持"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告在低误报率下具有较高检测率并保留任务性能，但没有具体阈值、检测数字或统计区间，不能量化其安全强度。",
+          "limitationsZh": "证据限完整摘要，未读取agent查询协议、锚点可达性及微调蒸馏等移除攻击；行为水印检测不等于无条件来源证明，尤其不能扩展到未知训练和攻击方式。",
+          "evidence": "daily.json完整abstract的五世界模型、低误报高检测及任务保持定性结果；没有披露数值，故不补充。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "daily.json 原始元数据",
+            "daily.json 完整 abstract"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "当前DBLP/arXiv元数据的affiliations与authorAffiliations均为空；本轮无可靠作者单位证据。",
+          "experimentEvidence": "daily.json完整abstract的五世界模型、低误报高检测及任务保持定性结果；没有披露数值，故不补充。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "作者单位",
+            "世界模型和任务名单",
+            "查询协议及预算",
+            "检测阈值与统计区间",
+            "水印移除攻击"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
+          "summary": 0.9,
+          "motivation": 0.92,
+          "method": 0.85,
+          "experiments": 0.74,
           "affiliations": 0
         }
       }
