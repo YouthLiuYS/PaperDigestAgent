@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T23:59:27.763Z",
+  "generatedAt": "2026-12-28T02:37:39.414Z",
   "digestDate": "2026-12-28",
   "kind": "daily-new",
   "timezone": "Asia/Shanghai",
@@ -142,8 +142,8 @@
     "backfillCandidates": 0,
     "rawCandidates": 151,
     "newlyAdded": 8,
-    "pendingDigest": 10,
-    "pendingEmail": 230,
+    "pendingDigest": 2,
+    "pendingEmail": 238,
     "pushed": 0,
     "failedDigest": 0,
     "failedEmail": 0,
@@ -17397,75 +17397,86 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Generating multi-module RTL designs with large language models requires consistent behavior across module boundaries. Existing LLM-based flows entangle specific...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "DeRTL 用结构、协议和功能契约分离设计推理与 RTL 编码，再以可执行 IR、受协议约束的测试和实例回放定位跨模块错误。结果支持契约化验证的价值，但有限展开测试与生成契约都不能替代完整设计正确性证明。",
+        "motivationZh": "多模块 RTL 的接口、时序和状态更新相互依赖，顶层错误可能来自上游而非报错模块。直接生成同时承担规格推理与编码，集成失败后又缺少可靠的模块级归因。将设计意图变成可执行参考，可让生成和修复反馈更具体并减少误改模块。直接面向芯片 RTL 设计与验证自动化，属于 Agent 辅助硬件工程的重要方向。",
+        "methodZh": "从自然语言产生三类契约，静态检查后编译为可执行 IR，按周期对比 RTL 与参考行为。这是硬件设计工具流程而非芯片吞吐优化；使用 Z3、Icarus Verilog 与 Python IR 执行器，协议约束决定合法激励。把跨模块行为契约与实例级故障定位结合，使验证反馈能指向模块逻辑或连接错误。",
+        "experimentsZh": "在 CVDP 与 ChipVerilog 多模块任务上生成候选，使用同一模型生成契约、RTL及修复；最终仅以官方验证判定通过。包括直接生成；本轮重点核对契约/IR流程与官方评测隔离，不补造未读完整系统对照结果。ChipVerilog三模块及以上任务上，三种LLM的pass@5为52.94%–58.82%，直接生成对照为0%。SMT仅展开8个周期，未达目标计为未解决；生成IR与契约也可能偏离原规格。通过有界测试不等于对任意输入/时长的形式化正确性保证，未据此推断PPA。",
+        "affiliationsZh": "香港科技大学（广州）微电子学域（Microelectronics Thrust）。",
         "tags": [
-          "cs.AR",
-          "cs.AI"
+          "RTL生成",
+          "设计契约",
+          "形式化测试",
+          "故障定位"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 4,
+        "hardwareRelevance": 5,
+        "algorithmRelevance": 3,
+        "systemRelevance": 4,
+        "readPriority": "deep-read",
+        "researchFitZh": "直接面向芯片 RTL 设计与验证自动化，属于 Agent 辅助硬件工程的重要方向。",
+        "whyReadZh": "应细读契约是否忠实表达规格、IR与RTL之间的验证边界，以及回放定位是否减少跨模块误修。",
+        "limitationsZh": "SMT仅展开8个周期，未达目标计为未解决；生成IR与契约也可能偏离原规格。通过有界测试不等于对任意输入/时长的形式化正确性保证，未据此推断PPA。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "多模块 RTL 的接口、时序和状态更新相互依赖，顶层错误可能来自上游而非报错模块。",
+          "gapZh": "直接生成同时承担规格推理与编码，集成失败后又缺少可靠的模块级归因。",
+          "whyImportantZh": "将设计意图变成可执行参考，可让生成和修复反馈更具体并减少误改模块。",
+          "userRelevanceZh": "直接面向芯片 RTL 设计与验证自动化，属于 Agent 辅助硬件工程的重要方向。",
+          "evidence": "https://arxiv.org/html/2612.40697v1 — 作者栏、摘要、§III-B–III-E、§IV-A–IV-B"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "从自然语言产生三类契约，静态检查后编译为可执行 IR，按周期对比 RTL 与参考行为。",
           "componentsZh": [
-            "未分析"
+            "结构、协议与功能契约",
+            "多IR及跨契约静态lint",
+            "SMT有界可达性测试生成",
+            "输入历史回放与依赖追踪",
+            "局部修复后回归验证"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "这是硬件设计工具流程而非芯片吞吐优化；使用 Z3、Icarus Verilog 与 Python IR 执行器，协议约束决定合法激励。",
+          "noveltyZh": "把跨模块行为契约与实例级故障定位结合，使验证反馈能指向模块逻辑或连接错误。",
+          "evidence": "https://arxiv.org/html/2612.40697v1 — 作者栏、摘要、§III-B–III-E、§IV-A–IV-B"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "在 CVDP 与 ChipVerilog 多模块任务上生成候选，使用同一模型生成契约、RTL及修复；最终仅以官方验证判定通过。",
+          "baselinesZh": "包括直接生成；本轮重点核对契约/IR流程与官方评测隔离，不补造未读完整系统对照结果。",
           "metricsZh": [
-            "未分析"
+            "pass@k",
+            "IR覆盖率",
+            "与官方验证的一致性"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "ChipVerilog三模块及以上任务上，三种LLM的pass@5为52.94%–58.82%，直接生成对照为0%。",
+          "limitationsZh": "SMT仅展开8个周期，未达目标计为未解决；生成IR与契约也可能偏离原规格。通过有界测试不等于对任意输入/时长的形式化正确性保证，未据此推断PPA。",
+          "evidence": "摘要给出多模块pass@5区间与直接生成0%；§IV-A明确Z3展开B=8、五候选、官方harness仅最终评测；§III-E说明实例回放和单次行为修复。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.40697v1 — 作者栏、摘要、§III-B–III-E、§IV-A–IV-B"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者栏将四位作者列于 The Hong Kong University of Science and Technology (Guangzhou), Microelectronics Thrust。",
+          "experimentEvidence": "摘要给出多模块pass@5区间与直接生成0%；§IV-A明确Z3展开B=8、五候选、官方harness仅最终评测；§III-E说明实例回放和单次行为修复。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未独立复现生成任务",
+            "未完整核对所有系统基线表",
+            "无综合PPA测量证据"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.91,
+          "experiments": 0.88,
+          "affiliations": 0.94
         }
       }
     },
@@ -17889,67 +17900,79 @@
       "conferenceVenues": [],
       "conferenceYears": [],
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Generative recommendation (GR) has emerged as a promising paradigm for ranking over long user interaction histories, but efficient serving still remains challen...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "REFORGE 按 action/item 区分推荐历史 KV 的复用、放置和重算，并联合搜索 Cube/Vector 资源配置。吞吐收益来自系统和架构模型仿真，不能表述为已流片或已部署芯片的实测结果。",
+        "motivationZh": "生成式推荐长历史全重算消耗计算，全缓存又造成远端存储访问及容量压力。通用LLM跨请求KV复用无法充分利用推荐历史中动作空间小、物品空间大的差异。按数据语义组织缓存与重算，能重新平衡存储访问和在线计算瓶颈。高度关联分层存储、KV放置、近数据计算取舍与NPU软硬件协同设计。",
+        "methodZh": "局部复用相近action-KV，按用户活跃度放置item-KV，并按成本选择部分item重算。自建C++仿真器组合ONNXim的NPU模型、Ramulator2和FEMU，联合建模HBM/DRAM/SSD；搜索计算单元比例及向量宽度，不改周边存储层次。把推荐KV的异质语义管理与GR算子特征对应的NPU配置放在同一优化流程。",
+        "experimentsZh": "以HSTU不同规模在MovieLens-20M和KuaiRand-1K上评测；系统配置采用建模的Ascend与MTIA类平台。Full KV Cache（CA）使用LRU分层缓存；Full Recompute（RE）每次在线重算；增量消融分离KV管理与NPU配置贡献。相对CA，action复用与item管理合计为2.659×几何均值吞吐，加入GR配置后为3.035×。结果依赖仿真及存储带宽/成本模型；面积功耗仅覆盖所建模计算单元。动作复用有非零AUC损失，不能把摘要的negligible解释为无损，也不能将NPU重配置视为软件可直接改变现有芯片。",
+        "affiliationsZh": "上海交通大学；华为技术有限公司。",
         "tags": [
-          "cs.OS",
-          "cs.AR"
+          "生成式推荐",
+          "KV管理",
+          "分层存储",
+          "NPU架构",
+          "缓存重算"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 5,
+        "hardwareRelevance": 5,
+        "algorithmRelevance": 3,
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "researchFitZh": "高度关联分层存储、KV放置、近数据计算取舍与NPU软硬件协同设计。",
+        "whyReadZh": "值得精读语义相关KV复用、远端访问与重算边界，以及从Cube偏重转向向量资源的建模依据。",
+        "limitationsZh": "结果依赖仿真及存储带宽/成本模型；面积功耗仅覆盖所建模计算单元。动作复用有非零AUC损失，不能把摘要的negligible解释为无损，也不能将NPU重配置视为软件可直接改变现有芯片。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "生成式推荐长历史全重算消耗计算，全缓存又造成远端存储访问及容量压力。",
+          "gapZh": "通用LLM跨请求KV复用无法充分利用推荐历史中动作空间小、物品空间大的差异。",
+          "whyImportantZh": "按数据语义组织缓存与重算，能重新平衡存储访问和在线计算瓶颈。",
+          "userRelevanceZh": "高度关联分层存储、KV放置、近数据计算取舍与NPU软硬件协同设计。",
+          "evidence": "https://arxiv.org/html/2612.40988v1 — 作者栏、摘要、§5.2–5.3、§6.1–6.3"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "局部复用相近action-KV，按用户活跃度放置item-KV，并按成本选择部分item重算。",
           "componentsZh": [
-            "未分析"
+            "局部窗口action-KV复用",
+            "活跃度感知存储放置",
+            "访问成本驱动item重算与embedding布局",
+            "面积归一化Cube/Vector周期指标",
+            "面积/功耗预算内配置搜索"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "自建C++仿真器组合ONNXim的NPU模型、Ramulator2和FEMU，联合建模HBM/DRAM/SSD；搜索计算单元比例及向量宽度，不改周边存储层次。",
+          "noveltyZh": "把推荐KV的异质语义管理与GR算子特征对应的NPU配置放在同一优化流程。",
+          "evidence": "https://arxiv.org/html/2612.40988v1 — 作者栏、摘要、§5.2–5.3、§6.1–6.3"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "以HSTU不同规模在MovieLens-20M和KuaiRand-1K上评测；系统配置采用建模的Ascend与MTIA类平台。",
+          "baselinesZh": "Full KV Cache（CA）使用LRU分层缓存；Full Recompute（RE）每次在线重算；增量消融分离KV管理与NPU配置贡献。",
           "metricsZh": [
-            "未分析"
+            "服务QPS",
+            "P99时延",
+            "AUC",
+            "归一化KV访问量",
+            "计算单元面积/功耗模型"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "相对CA，action复用与item管理合计为2.659×几何均值吞吐，加入GR配置后为3.035×。",
+          "limitationsZh": "结果依赖仿真及存储带宽/成本模型；面积功耗仅覆盖所建模计算单元。动作复用有非零AUC损失，不能把摘要的negligible解释为无损，也不能将NPU重配置视为软件可直接改变现有芯片。",
+          "evidence": "§6.1明确C++/ONNXim/Ramulator2/FEMU仿真；§6.2表6报告AUC与NKV；§6.3给出O1+O2的2.659×与完整方案3.035×几何均值吞吐，不是硅片实测。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.40988v1 — 作者栏、摘要、§5.2–5.3、§6.1–6.3"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者栏明确列出 Shanghai Jiao Tong University 与 Huawei Technologies Co., Ltd.。",
+          "experimentEvidence": "§6.1明确C++/ONNXim/Ramulator2/FEMU仿真；§6.2表6报告AUC与NKV；§6.3给出O1+O2的2.659×与完整方案3.035×几何均值吞吐，不是硅片实测。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未独立复现模拟器",
+            "没有已读硅片测量或生产部署证据",
+            "部分数据/存储模型敏感性未核验"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.91,
+          "experiments": 0.88,
+          "affiliations": 0.94
         }
       },
       "recommendationTrack": "hardware-primary",
@@ -17958,12 +17981,14 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       }
     },
     {
@@ -18651,74 +18676,86 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Medical vision-language models have shown substantial promise across various medical tasks. However, the large number of visual tokens generated from medical im...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "MedScissor 在视觉投影后按语义和邻域一致性分组，再选择代表原始token压缩医学VLM输入。论文提供任务质量与prefill/KV指标，但保留平均基准分数不等于证明细小病灶和临床决策始终不受影响。",
+        "motivationZh": "高分辨率或三维影像产生大量视觉token，增加医学VLM的prefill和KV开销。依赖内部注意力的压缩不易兼容FlashAttention，面向三维的方案也未必适用于二维任务。在不读取模型内部注意力的条件下压缩输入，有助于降低部署集成成本。关联多模态token压缩、prefill与KV效率，应用特定但有系统方法参考价值。",
+        "methodZh": "以语义相似度和邻域一致性构建分组，迭代合并至预算，再按中心性与全局偏离选择原始代表token。在投影后、进入LLM前压缩，不要求访问内部LLM或视觉编码器注意力；KV缩减不是等比例总GPU显存缩减。结合局部结构变化与全局互补信息选择原始token，使同一流程可用于二维及三维医学输入。",
+        "experimentsZh": "使用Lingshu-7B的六项二维任务与Hulu-Med-7B的两项三维任务，比较不同压缩比例；已读摘录未确认具体GPU型号。包括未压缩模型、FastV、SparseVLM、ToMe、DivPrune、MedPruner和CARVE等。摘要报告二维删50%token保留98.6%性能，prefill为1.4×加速；三维删70%token保留99.0%，prefill为2.1×加速。这些保留率是相对基准分数，不能泛化为每样本无损或临床安全；正文附录的prefill数字随设置不同，不能混用。未读取可确认的临床部署或细粒度病灶保证。",
+        "affiliationsZh": "复旦大学；上海交通大学；香港理工大学（HKPolyU）；HIT（保留论文缩写）。",
         "tags": [
-          "cs.CV"
+          "视觉token压缩",
+          "医学VLM",
+          "KV缓存",
+          "prefill效率"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 4,
+        "hardwareRelevance": 3,
+        "algorithmRelevance": 4,
+        "systemRelevance": 4,
+        "readPriority": "deep-read",
+        "researchFitZh": "关联多模态token压缩、prefill与KV效率，应用特定但有系统方法参考价值。",
+        "whyReadZh": "可参考无需内部注意力的输入压缩接口，重点核对代表token选择的边界、质量评测与各显存口径。",
+        "limitationsZh": "这些保留率是相对基准分数，不能泛化为每样本无损或临床安全；正文附录的prefill数字随设置不同，不能混用。未读取可确认的临床部署或细粒度病灶保证。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "高分辨率或三维影像产生大量视觉token，增加医学VLM的prefill和KV开销。",
+          "gapZh": "依赖内部注意力的压缩不易兼容FlashAttention，面向三维的方案也未必适用于二维任务。",
+          "whyImportantZh": "在不读取模型内部注意力的条件下压缩输入，有助于降低部署集成成本。",
+          "userRelevanceZh": "关联多模态token压缩、prefill与KV效率，应用特定但有系统方法参考价值。",
+          "evidence": "https://arxiv.org/html/2612.40296v1 — 作者栏、摘要、§3.3–3.4、§4.2及附录B"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "以语义相似度和邻域一致性构建分组，迭代合并至预算，再按中心性与全局偏离选择原始代表token。",
           "componentsZh": [
-            "未分析"
+            "Semantic-Neighborhood Grouping",
+            "预算驱动渐进分组合并",
+            "局部中心性和全局偏离联合选择"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "在投影后、进入LLM前压缩，不要求访问内部LLM或视觉编码器注意力；KV缩减不是等比例总GPU显存缩减。",
+          "noveltyZh": "结合局部结构变化与全局互补信息选择原始token，使同一流程可用于二维及三维医学输入。",
+          "evidence": "https://arxiv.org/html/2612.40296v1 — 作者栏、摘要、§3.3–3.4、§4.2及附录B"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "使用Lingshu-7B的六项二维任务与Hulu-Med-7B的两项三维任务，比较不同压缩比例；已读摘录未确认具体GPU型号。",
+          "baselinesZh": "包括未压缩模型、FastV、SparseVLM、ToMe、DivPrune、MedPruner和CARVE等。",
           "metricsZh": [
-            "未分析"
+            "任务分数保留率",
+            "LLM prefill时间",
+            "峰值KV缓存",
+            "峰值GPU显存"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告二维删50%token保留98.6%性能，prefill为1.4×加速；三维删70%token保留99.0%，prefill为2.1×加速。",
+          "limitationsZh": "这些保留率是相对基准分数，不能泛化为每样本无损或临床安全；正文附录的prefill数字随设置不同，不能混用。未读取可确认的临床部署或细粒度病灶保证。",
+          "evidence": "摘要明确50%/98.6%/1.4×与70%/99.0%/2.1×；表1–2及§4.2区分二维与三维；附录B单列LLM prefill、KV和总显存，不能互换统计口径。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.40296v1 — 作者栏、摘要、§3.3–3.4、§4.2及附录B"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者栏列出 Fudan University、Shanghai Jiao Tong University、HKPolyU、HIT；未清晰呈现逐人映射，不扩展HIT缩写。",
+          "experimentEvidence": "摘要明确50%/98.6%/1.4×与70%/99.0%/2.1×；表1–2及§4.2区分二维与三维；附录B单列LLM prefill、KV和总显存，不能互换统计口径。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "具体GPU型号未从已读摘录确认",
+            "作者与单位逐人映射不清晰",
+            "无临床有效性或每样本无损保证",
+            "未独立复现"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.91,
+          "experiments": 0.88,
+          "affiliations": 0.85
         }
       }
     },
@@ -18892,74 +18929,85 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose Prax, a framework where a multimodal large la...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "Prax 让MLLM预测紧凑连续视觉语义，直接作为视频DiT条件，并用历史自适应监督与时间对齐缓解自回归误差。质量提升伴随额外预测模型和运行开销，表中的5B只指视频合成器。",
+        "motivationZh": "文本提示通常没有完整指定场景布局和运动，高维视觉特征又难从文本稳定预测。仅优化teacher-forcing损失难匹配采样历史，固定参考目标也可能惩罚有效的不同生成选择。在可预测的语义空间规划，有助于让视觉条件既有信息又适合自回归生成。属于多模态生成和世界模型趋势，与芯片/KV优化的直接关联弱于本轮NPU论文。",
+        "methodZh": "学习紧凑通道瓶颈，MLLM连续预测视觉token后直接送入DiT，避免离散码本及额外重编码。系统含4B预测MLLM、flow head和5B视频DiT；表中的DiT规模不代表总系统参数或成本，直接接口也不等于整体更快。联合处理特征保真与可预测性取舍，以及采样历史变化导致的目标冲突。",
+        "experimentsZh": "在VBench、T2V-CompBench和OpenVE-Bench测试，包含同数据/更新预算的文本条件Wan2.2-5B-FT对照。包括Wan2.2-5B-FT、Bernini及其它生成/编辑系统；注意模型组成和评判协议差异。Prax+RL的VBench语义分数82.83、Overall Consistency27.93；OpenVE-Bench为3.26。正文报告单H20每clip230秒，对照Wan2.2-5B为205秒。不同系统的DiT规模不是总参数预算；编辑分数依赖模型裁判，不能据质量分推断物理因果能力。该设置下运行更慢，未证明端到端加速。",
+        "affiliationsZh": "北京大学；阿里巴巴集团；南洋理工大学。",
         "tags": [
-          "cs.CV"
+          "连续视觉语义",
+          "视频生成",
+          "历史自适应监督",
+          "多模态规划"
         ],
         "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 4,
+        "systemRelevance": 2,
+        "readPriority": "skim",
+        "researchFitZh": "属于多模态生成和世界模型趋势，与芯片/KV优化的直接关联弱于本轮NPU论文。",
+        "whyReadZh": "可跟踪连续语义规划和训练/采样失配处理，但应把视频质量收益和额外模型计算成本一起阅读。",
+        "limitationsZh": "不同系统的DiT规模不是总参数预算；编辑分数依赖模型裁判，不能据质量分推断物理因果能力。该设置下运行更慢，未证明端到端加速。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "文本提示通常没有完整指定场景布局和运动，高维视觉特征又难从文本稳定预测。",
+          "gapZh": "仅优化teacher-forcing损失难匹配采样历史，固定参考目标也可能惩罚有效的不同生成选择。",
+          "whyImportantZh": "在可预测的语义空间规划，有助于让视觉条件既有信息又适合自回归生成。",
+          "userRelevanceZh": "属于多模态生成和世界模型趋势，与芯片/KV优化的直接关联弱于本轮NPU论文。",
+          "evidence": "https://arxiv.org/html/2612.41068v1 — 作者栏、摘要及§5.1–5.2表1–2"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "学习紧凑通道瓶颈，MLLM连续预测视觉token后直接送入DiT，避免离散码本及额外重编码。",
           "componentsZh": [
-            "未分析"
+            "紧凑连续语义接口",
+            "按前组残差调整下一目标的HAS",
+            "跨组噪声耦合与时间位置的TSA",
+            "视频奖励后训练"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "系统含4B预测MLLM、flow head和5B视频DiT；表中的DiT规模不代表总系统参数或成本，直接接口也不等于整体更快。",
+          "noveltyZh": "联合处理特征保真与可预测性取舍，以及采样历史变化导致的目标冲突。",
+          "evidence": "https://arxiv.org/html/2612.41068v1 — 作者栏、摘要及§5.1–5.2表1–2"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "在VBench、T2V-CompBench和OpenVE-Bench测试，包含同数据/更新预算的文本条件Wan2.2-5B-FT对照。",
+          "baselinesZh": "包括Wan2.2-5B-FT、Bernini及其它生成/编辑系统；注意模型组成和评判协议差异。",
           "metricsZh": [
-            "未分析"
+            "VBench语义分数",
+            "Overall Consistency",
+            "编辑评分",
+            "每clip运行时间"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "Prax+RL的VBench语义分数82.83、Overall Consistency27.93；OpenVE-Bench为3.26。正文报告单H20每clip230秒，对照Wan2.2-5B为205秒。",
+          "limitationsZh": "不同系统的DiT规模不是总参数预算；编辑分数依赖模型裁判，不能据质量分推断物理因果能力。该设置下运行更慢，未证明端到端加速。",
+          "evidence": "表1的82.83/27.93对应Prax+RL，表2的3.26也是+RL；§5.1明确4B预测器、5B DiT及H20的230秒对205秒，模型规模表只统计DiT。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.41068v1 — 作者栏、摘要及§5.1–5.2表1–2"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者栏以1/2/3编号列出 Peking University、Alibaba Group 与 Nanyang Technological University。",
+          "experimentEvidence": "表1的82.83/27.93对应Prax+RL，表2的3.26也是+RL；§5.1明确4B预测器、5B DiT及H20的230秒对205秒，模型规模表只统计DiT。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未独立复现视频评测",
+            "未核对完整训练成本和全部统计附录"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.83,
+          "experiments": 0.88,
+          "affiliations": 0.94
         }
       }
     },
@@ -19396,74 +19444,88 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：On-device language-model agents assume that greedy decoding is deterministic, so the same prompt on the same device should always return the same answer. We sho...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "NDGuard 报告特定Hexagon NPU运行路径的重复请求输出变化，并以受控消融定位llama.cpp线程交接竞态，再提供修补与运行时检测。它强调端侧基准须检验热态重复性；闭源运行时不能直接套用同一根因结论。",
+        "motivationZh": "端侧Agent假定贪心请求可重复，但热态和连续长提示下的静默变化会污染评测与行为。冷机短测试和单次准确率可能掩盖并发/时序相关错误，固定采样seed也不能修复已改变的logits。区分数值格式差异和数据竞态，有助于建立可信的NPU评测及Agent执行基础。直接关联端侧NPU运行时、向量/矩阵单元协作、同步和系统可靠性。",
+        "methodZh": "用相同输入、热态压力与受控消融发现变化，针对HMX矩阵乘线程拆分修补，并用重复canary请求检测运行风险。llama.cpp的Fix A仅限制HMX矩阵乘相关HVX线程，其余操作保留默认线程；它规避竞态而非声称修复所有底层交接。LiteRT/Genie闭源，仅能报告触发和缓解效果。把可重复性故障的测量、根因排除、低改动规避和闭源代理检测连成工程流程。",
+        "experimentsZh": "测试三代Qualcomm芯片与多个运行时，使用重复提示和Agent长会话；修补比较同设备默认设置。对比默认运行、Fix A、全局线程限制及等待/重问等方案；各方案返回值语义和成本不同。摘要报告Snapdragon 8 Elite的十次相同GSM8K评测为13%–63%；Fix A在常见短提示约增加6%–10%时间，测试中的3560个监控Agent步骤全部重复。未在单条指令层面直接观测迟写；闭源运行时根因未知。代理依赖canary及触发率，会在切换前放过变化，不能保证所有设备/负载实时零错误。",
+        "affiliationsZh": "印度海得拉巴国际信息技术学院（International Institute of Information Technology, Hyderabad）。",
         "tags": [
-          "cs.AR"
+          "端侧NPU",
+          "推理确定性",
+          "HVX/HMX",
+          "运行时竞态",
+          "Agent可靠性"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 4,
+        "hardwareRelevance": 5,
+        "algorithmRelevance": 2,
+        "systemRelevance": 5,
+        "readPriority": "deep-read",
+        "researchFitZh": "直接关联端侧NPU运行时、向量/矩阵单元协作、同步和系统可靠性。",
+        "whyReadZh": "应细读热态和连续负载测试设计、默认答案与确定性替代路径的区别，以及代理检测无法覆盖的窗口。",
+        "limitationsZh": "未在单条指令层面直接观测迟写；闭源运行时根因未知。代理依赖canary及触发率，会在切换前放过变化，不能保证所有设备/负载实时零错误。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "端侧Agent假定贪心请求可重复，但热态和连续长提示下的静默变化会污染评测与行为。",
+          "gapZh": "冷机短测试和单次准确率可能掩盖并发/时序相关错误，固定采样seed也不能修复已改变的logits。",
+          "whyImportantZh": "区分数值格式差异和数据竞态，有助于建立可信的NPU评测及Agent执行基础。",
+          "userRelevanceZh": "直接关联端侧NPU运行时、向量/矩阵单元协作、同步和系统可靠性。",
+          "evidence": "https://arxiv.org/html/2612.40881v1 — 作者栏、摘要、§5.1–5.4、§6.1、§6.3"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "用相同输入、热态压力与受控消融发现变化，针对HMX矩阵乘线程拆分修补，并用重复canary请求检测运行风险。",
           "componentsZh": [
-            "未分析"
+            "跨设备及运行时重复性实验",
+            "HVX/HMX交接路径消融",
+            "Fix A矩阵乘单线程路径",
+            "温度风险预测和NDGuard代理",
+            "持续压力测试"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "llama.cpp的Fix A仅限制HMX矩阵乘相关HVX线程，其余操作保留默认线程；它规避竞态而非声称修复所有底层交接。LiteRT/Genie闭源，仅能报告触发和缓解效果。",
+          "noveltyZh": "把可重复性故障的测量、根因排除、低改动规避和闭源代理检测连成工程流程。",
+          "evidence": "https://arxiv.org/html/2612.40881v1 — 作者栏、摘要、§5.1–5.4、§6.1、§6.3"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "测试三代Qualcomm芯片与多个运行时，使用重复提示和Agent长会话；修补比较同设备默认设置。",
+          "baselinesZh": "对比默认运行、Fix A、全局线程限制及等待/重问等方案；各方案返回值语义和成本不同。",
           "metricsZh": [
-            "未分析"
+            "token/文本重复率",
+            "每次请求时延",
+            "误排序风险",
+            "Agent步骤重复性"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "摘要报告Snapdragon 8 Elite的十次相同GSM8K评测为13%–63%；Fix A在常见短提示约增加6%–10%时间，测试中的3560个监控Agent步骤全部重复。",
+          "limitationsZh": "未在单条指令层面直接观测迟写；闭源运行时根因未知。代理依赖canary及触发率，会在切换前放过变化，不能保证所有设备/负载实时零错误。",
+          "evidence": "摘要给出GSM8K 13%–63%、常见提示6%–10%和3560步骤；§5.4承认未观测单指令竞态且不能确定闭源根因；§6.1区分Fix A/B，§6.3列代理检测延迟与残留变化。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.40881v1 — 作者栏、摘要、§5.1–5.4、§6.1、§6.3"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者栏明确列出 International Institute of Information Technology, Hyderabad, India。",
+          "experimentEvidence": "摘要给出GSM8K 13%–63%、常见提示6%–10%和3560步骤；§5.4承认未观测单指令竞态且不能确定闭源根因；§6.1区分Fix A/B，§6.3列代理检测延迟与残留变化。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未独立测试设备",
+            "闭源运行时内部根因未确认",
+            "没有所有工作负载的零错误保证"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.91,
+          "experiments": 0.88,
+          "affiliations": 0.94
         }
       }
     },
@@ -19503,68 +19565,77 @@
       "conferenceVenues": [],
       "conferenceYears": [],
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Low-bit LLM quantization faces two confounded obstacles: non-associative floating-point accumulation drifts across batch sizes, parallel splits, and hardware, w...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "作者以INT4位平面、受范围约束的整数累加和Fisher精度分配，提出连接量化误差与单样本决策翻转的三项关系。论文明确局部近似、非线性漂移及长轨迹边界，因此不能把标题理解为普适的智能最低比特定律。",
+        "motivationZh": "低比特模型的表示损失与累加顺序漂移混在一起，平均准确率又会掩盖单样本翻转。固定精度和总分指标难解释哪些层需更多比特，以及小平均损失为何仍改变很多决策。将表示、算术和margin分开，有助于设计更可解释的混合精度与正确性评测。关联硬件友好量化、位平面数据布局与确定性计算，但强理论主张需独立核验。",
+        "methodZh": "在指定非溢出范围内使用关联整数累加，以格式效率、Fisher曲率及决策margin分解精度需求。硬件讨论区分门级综合能量模型与GPU运行路径；多slice INT4在现有NVIDIA高batch下不一定更快，不能用理论MAC或访存节省替代端到端实测。把表示格式、局部曲率和决策边界联系到精度分配，并强调翻转率区别于净准确率变化。",
+        "experimentsZh": "论文报告六个开放LLM的MMLU扫描及成对GSM8K对比；本轮读取方法概述、表5–7和显式限制，未运行验证脚本。包括激活指标分配与精确对角Fisher分配、单/双slice，以及bf16任务参考。表5报告四个模型留出预测R²为0.9862–0.9975，但Qwen3-8B原始R²仅0.6807；其形状指标0.964不能替代原始拟合指标。Fisher依赖局部二阶区间，强扰动可失效；Q32不消除表示误差或softmax/LayerNorm浮点漂移。未显著检出准确率下降不等于证明等价；单步关系向长自回归轨迹的扩展仍开放。",
+        "affiliationsZh": "浙江大学（Zhejiang University）。",
         "tags": [
-          "cs.LG",
-          "cs.AR",
-          "cs.CL"
+          "低比特量化",
+          "位平面",
+          "Fisher分配",
+          "决策翻转",
+          "确定性算术"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
-        "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "importance": 4,
+        "hardwareRelevance": 4,
+        "algorithmRelevance": 4,
+        "systemRelevance": 4,
+        "readPriority": "deep-read",
+        "researchFitZh": "关联硬件友好量化、位平面数据布局与确定性计算，但强理论主张需独立核验。",
+        "whyReadZh": "值得核对算术确定性的作用域、局部误差假设与翻转统计，尤其区分实测、综合估算和理论外推。",
+        "limitationsZh": "Fisher依赖局部二阶区间，强扰动可失效；Q32不消除表示误差或softmax/LayerNorm浮点漂移。未显著检出准确率下降不等于证明等价；单步关系向长自回归轨迹的扩展仍开放。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "低比特模型的表示损失与累加顺序漂移混在一起，平均准确率又会掩盖单样本翻转。",
+          "gapZh": "固定精度和总分指标难解释哪些层需更多比特，以及小平均损失为何仍改变很多决策。",
+          "whyImportantZh": "将表示、算术和margin分开，有助于设计更可解释的混合精度与正确性评测。",
+          "userRelevanceZh": "关联硬件友好量化、位平面数据布局与确定性计算，但强理论主张需独立核验。",
+          "evidence": "https://arxiv.org/html/2612.40897v1 — 作者栏、摘要、§4表5–7、§4.4–4.5及§5限制"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "在指定非溢出范围内使用关联整数累加，以格式效率、Fisher曲率及决策margin分解精度需求。",
           "componentsZh": [
-            "未分析"
+            "无空洞Radix-16 INT4位平面",
+            "Q32线性累加",
+            "Fisher water-filling精度分配",
+            "KL与逐样本正确性翻转评测"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "硬件讨论区分门级综合能量模型与GPU运行路径；多slice INT4在现有NVIDIA高batch下不一定更快，不能用理论MAC或访存节省替代端到端实测。",
+          "noveltyZh": "把表示格式、局部曲率和决策边界联系到精度分配，并强调翻转率区别于净准确率变化。",
+          "evidence": "https://arxiv.org/html/2612.40897v1 — 作者栏、摘要、§4表5–7、§4.4–4.5及§5限制"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "论文报告六个开放LLM的MMLU扫描及成对GSM8K对比；本轮读取方法概述、表5–7和显式限制，未运行验证脚本。",
+          "baselinesZh": "包括激活指标分配与精确对角Fisher分配、单/双slice，以及bf16任务参考。",
           "metricsZh": [
-            "未分析"
+            "KL散度",
+            "逐样本正确性翻转率",
+            "留出预测R²",
+            "准确率及配对检验"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "表5报告四个模型留出预测R²为0.9862–0.9975，但Qwen3-8B原始R²仅0.6807；其形状指标0.964不能替代原始拟合指标。",
+          "limitationsZh": "Fisher依赖局部二阶区间，强扰动可失效；Q32不消除表示误差或softmax/LayerNorm浮点漂移。未显著检出准确率下降不等于证明等价；单步关系向长自回归轨迹的扩展仍开放。",
+          "evidence": "表5列四模型R²区间及Qwen3-8B raw 0.6807和shape 0.964；§5明确局部Taylor、现有GPU吞吐、Q32范围和长轨迹限制，未执行作者6秒脚本或核验全部归档。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.40897v1 — 作者栏、摘要、§4表5–7、§4.4–4.5及§5限制"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者注释和Affiliation均列出 Zhejiang University, China。",
+          "experimentEvidence": "表5列四模型R²区间及Qwen3-8B raw 0.6807和shape 0.964；§5明确局部Taylor、现有GPU吞吐、Q32范围和长轨迹限制，未执行作者6秒脚本或核验全部归档。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未独立验证定理与复现实验",
+            "未执行归档验证脚本",
+            "没有普适长轨迹误差保证"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.91,
+          "experiments": 0.8,
+          "affiliations": 0.94
         }
       },
       "recommendationTrack": "hardware-primary",
@@ -19573,12 +19644,14 @@
       "relevanceReason": "命中 AI 处理器、体系结构、量化、训推系统或内存/缓存优化主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       }
     },
     {
@@ -26752,74 +26825,86 @@
       "relevanceReason": "命中 LLM/Agent/多模态/后训练等算法趋势主题",
       "pdfStatus": "remote",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "remote"
+        "pdfStatus": "remote",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成。原始摘要要点：Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the qu...",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "请配置 AI 后重新运行，以生成方法提炼。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "Ramulus 用程序维护可检验的研究主张树，让不同Agent和多轮campaign继承已检查结果。作者以几何证明和检索研究展示持续研究案例；这里摘要报告的是作者检验结论，本轮没有独立核验数学证明。",
+        "motivationZh": "单个Agent长会话判断会退化，结束后又难完整延续多年研究的依赖、反例与未解问题。只有会话摘要不足以记录每条主张的证明状态、依赖和检查结果。把可复用研究成果放在外部受控状态中，可使续接与纠错更可追踪。关联Agent持久状态、检查协议和长任务编排，属于次要算法/系统趋势。",
+        "methodZh": "由普通程序独占主张树写入，Agent提交报告，经过规则检查和独立checker后才建立可继承主张。这是研究流程和外部状态管理，不是加速器架构或低成本推理设计；本轮未读取可比较的GPU时延或能耗。将研究线的闭合条件、证据依赖和检查状态显式持久化，减少跨Agent与跨campaign的信息断裂。",
+        "experimentsZh": "案例包括平面Delaunay三角剖分伸展因子研究、从主题提出问题，以及稠密检索索引的可检索性研究。论文包含不使用Ramulus的模型对照章节；本轮未完整核对其预算与成功率，不给出性能领先幅度。作者报告两条证明路线确定Delaunay伸展因子，并称数值步骤经区间算术检查；另报告从提出问题推进至完整检索研究的案例。这些案例不代表对任意研究任务的通用成功保证，checker仍可能犯错。本轮只读系统机制与作者结果概述，没有独立验证证明或完整对照成本。",
+        "affiliationsZh": "中国科学技术大学。",
         "tags": [
-          "cs.AI"
+          "持续研究Agent",
+          "主张树",
+          "持久状态",
+          "独立检查"
         ],
         "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
-        "systemRelevance": 1,
-        "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "algorithmRelevance": 4,
+        "systemRelevance": 3,
+        "readPriority": "skim",
+        "researchFitZh": "关联Agent持久状态、检查协议和长任务编排，属于次要算法/系统趋势。",
+        "whyReadZh": "可参考外部受控状态与证明检查的衔接，重点看错误如何传播及研究闭合条件如何被可靠判定。",
+        "limitationsZh": "这些案例不代表对任意研究任务的通用成功保证，checker仍可能犯错。本轮只读系统机制与作者结果概述，没有独立验证证明或完整对照成本。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "单个Agent长会话判断会退化，结束后又难完整延续多年研究的依赖、反例与未解问题。",
+          "gapZh": "只有会话摘要不足以记录每条主张的证明状态、依赖和检查结果。",
+          "whyImportantZh": "把可复用研究成果放在外部受控状态中，可使续接与纠错更可追踪。",
+          "userRelevanceZh": "关联Agent持久状态、检查协议和长任务编排，属于次要算法/系统趋势。",
+          "evidence": "https://arxiv.org/html/2612.41435v1 — 作者栏、摘要及§2.1–2.3"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "由普通程序独占主张树写入，Agent提交报告，经过规则检查和独立checker后才建立可继承主张。",
           "componentsZh": [
-            "未分析"
+            "主张、证明/反驳与检查状态树",
+            "selector/prover/checker任务分工",
+            "程序维护不可变已建立节点",
+            "研究闭合条件与跨campaign续接"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "这是研究流程和外部状态管理，不是加速器架构或低成本推理设计；本轮未读取可比较的GPU时延或能耗。",
+          "noveltyZh": "将研究线的闭合条件、证据依赖和检查状态显式持久化，减少跨Agent与跨campaign的信息断裂。",
+          "evidence": "https://arxiv.org/html/2612.41435v1 — 作者栏、摘要及§2.1–2.3"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "案例包括平面Delaunay三角剖分伸展因子研究、从主题提出问题，以及稠密检索索引的可检索性研究。",
+          "baselinesZh": "论文包含不使用Ramulus的模型对照章节；本轮未完整核对其预算与成功率，不给出性能领先幅度。",
           "metricsZh": [
-            "未分析"
+            "主张是否经检查建立",
+            "研究问题闭合",
+            "跨campaign继承",
+            "案例证明的验证状态"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "作者报告两条证明路线确定Delaunay伸展因子，并称数值步骤经区间算术检查；另报告从提出问题推进至完整检索研究的案例。",
+          "limitationsZh": "这些案例不代表对任意研究任务的通用成功保证，checker仍可能犯错。本轮只读系统机制与作者结果概述，没有独立验证证明或完整对照成本。",
+          "evidence": "摘要明确两条Delaunay证明与区间算术检查是作者报告；§2说明程序写树、独立checker及只读已建立主张；未引用未读证明细节或对照统计。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata and complete abstract",
+            "https://arxiv.org/html/2612.41435v1 — 作者栏、摘要及§2.1–2.3"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "arXiv HTML作者栏为三位作者列出 University of Science and Technology of China, Hefei, China。",
+          "experimentEvidence": "摘要明确两条Delaunay证明与区间算术检查是作者报告；§2说明程序写树、独立checker及只读已建立主张；未引用未读证明细节或对照统计。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "未独立核验数学证明",
+            "完整无框架对照预算未核对",
+            "无已读硬件效率结果"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.83,
+          "experiments": 0.88,
+          "affiliations": 0.94
         }
       }
     },
@@ -31026,74 +31111,82 @@
       "relevanceReason": "命中 LLM/Agent/多模态/后训练等算法趋势主题",
       "pdfStatus": "none",
       "workflow": {
-        "digestStatus": "pending",
-        "emailStatus": "waiting-digest",
-        "digestError": "命令行启用了 --no-ai",
+        "digestStatus": "ready",
+        "emailStatus": "ready",
+        "digestError": "",
         "harnessVersion": "paper-reader-v1",
         "collectStatus": "collected",
-        "pdfStatus": "none"
+        "pdfStatus": "none",
+        "harnessCheckedAt": "2026-12-28T02:37:39.414Z",
+        "harnessWarnings": []
       },
       "digest": {
-        "summaryZh": "AI 摘要未生成；当前来源元数据未提供摘要。",
-        "motivationZh": "命令行启用了 --no-ai",
-        "methodZh": "来源未提供摘要，无法可靠提炼方法。",
-        "experimentsZh": "来源元数据未披露完整实验设置或结果。",
-        "affiliationsZh": "未在 DBLP/arXiv 元数据中提供。",
+        "summaryZh": "MedReasonSeg 将冻结LLaVA-Med的文本表示注入多尺度视觉特征，并以文本门控融合及双解码器做医学分割。官方公开摘要补足了队列缺失的内容，但全文受限，无法核实量化精度、基线和GPU型号。",
+        "motivationZh": "医学影像跨模态解剖差异及边界细节，使统一分割模型难兼顾不同结构。仅依靠视觉特征缺少文本条件引导，多尺度融合也需适配目标区域。把语言描述与不同尺度特征结合，可作为轻量多模态分割的设计思路。属于医学多模态算法应用，缺少直接LLM执行或芯片架构证据，适合背景归档。",
+        "methodZh": "TinyViT提取多尺度特征，冻结LLaVA-Med提供文本嵌入，经语言适配、文本条件门控及双解码器融合。公开摘要只称混合精度支持单GPU训练，未披露GPU型号、显存、训练时间或可复核效率数据。将语言引导与自适应尺度门控结合到模态特定的医学分割结构。",
+        "experimentsZh": "官方摘要披露前列腺MRI与头颈CT数据场景；全文未读，具体样本划分与数据集版本未核实。摘要仅称与existing methods比较，未列完整基线；参考文献不能自动当成实验对照。作者在摘要中报告优于既有方法且与更大模型有竞争力；目前无公开摘录支持可复核的提升幅度。仅使用官方摘要及作者信息，全文为订阅预览，不能编造Dice、IoU或效率数值。出版方列ICANN 2026、在线日期2026-09-14而版权引文年为2027；保留队列元数据，不擅自修订年份。",
+        "affiliationsZh": "Yeshiva University，Department of Graduate Computer Science and Engineering。",
         "tags": [
-          "Inproceedings"
+          "医学分割",
+          "语言引导",
+          "多尺度融合"
         ],
-        "importance": 3,
-        "researchFitZh": "AI harness 尚未完成分析，无法判断与用户研究方向的具体关系。",
+        "importance": 2,
         "hardwareRelevance": 1,
-        "algorithmRelevance": 1,
+        "algorithmRelevance": 3,
         "systemRelevance": 1,
         "readPriority": "archive",
-        "whyReadZh": "需要完成 motivation、method 和实验结果分析后再判断是否值得深读。",
-        "limitationsZh": "命令行启用了 --no-ai",
+        "researchFitZh": "属于医学多模态算法应用，缺少直接LLM执行或芯片架构证据，适合背景归档。",
+        "whyReadZh": "保留为语言引导分割应用资料；在获取完整对照、量化结果与运行成本前，暂不列为硬件系统精读。",
+        "limitationsZh": "仅使用官方摘要及作者信息，全文为订阅预览，不能编造Dice、IoU或效率数值。出版方列ICANN 2026、在线日期2026-09-14而版权引文年为2027；保留队列元数据，不擅自修订年份。",
         "motivationDetail": {
-          "problemZh": "harness 未完成分析。",
-          "gapZh": "harness 未完成分析。",
-          "whyImportantZh": "harness 未完成分析。",
-          "userRelevanceZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "problemZh": "医学影像跨模态解剖差异及边界细节，使统一分割模型难兼顾不同结构。",
+          "gapZh": "仅依靠视觉特征缺少文本条件引导，多尺度融合也需适配目标区域。",
+          "whyImportantZh": "把语言描述与不同尺度特征结合，可作为轻量多模态分割的设计思路。",
+          "userRelevanceZh": "属于医学多模态算法应用，缺少直接LLM执行或芯片架构证据，适合背景归档。",
+          "evidence": "https://link.springer.com/chapter/10.1007/978-3-032-38401-0_7 — 完整公开Abstract、Authors and Affiliations、About this paper"
         },
         "methodDetail": {
-          "coreIdeaZh": "harness 未完成分析。",
+          "coreIdeaZh": "TinyViT提取多尺度特征，冻结LLaVA-Med提供文本嵌入，经语言适配、文本条件门控及双解码器融合。",
           "componentsZh": [
-            "未分析"
+            "TinyViT视觉编码器",
+            "Language-Guided Adaptation",
+            "Adaptive Scale Fusion",
+            "模态特定双解码分支"
           ],
-          "hardwareSystemDetailZh": "harness 未完成分析。",
-          "noveltyZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "hardwareSystemDetailZh": "公开摘要只称混合精度支持单GPU训练，未披露GPU型号、显存、训练时间或可复核效率数据。",
+          "noveltyZh": "将语言引导与自适应尺度门控结合到模态特定的医学分割结构。",
+          "evidence": "https://link.springer.com/chapter/10.1007/978-3-032-38401-0_7 — 完整公开Abstract、Authors and Affiliations、About this paper"
         },
         "experimentDetail": {
-          "setupZh": "harness 未完成分析。",
-          "baselinesZh": "harness 未完成分析。",
+          "setupZh": "官方摘要披露前列腺MRI与头颈CT数据场景；全文未读，具体样本划分与数据集版本未核实。",
+          "baselinesZh": "摘要仅称与existing methods比较，未列完整基线；参考文献不能自动当成实验对照。",
           "metricsZh": [
-            "未分析"
+            "公开摘要未披露具体分割指标及数值"
           ],
-          "mainResultsZh": "harness 未完成分析。",
-          "limitationsZh": "harness 未完成分析。",
-          "evidence": "not analyzed"
+          "mainResultsZh": "作者在摘要中报告优于既有方法且与更大模型有竞争力；目前无公开摘录支持可复核的提升幅度。",
+          "limitationsZh": "仅使用官方摘要及作者信息，全文为订阅预览，不能编造Dice、IoU或效率数值。出版方列ICANN 2026、在线日期2026-09-14而版权引文年为2027；保留队列元数据，不擅自修订年份。",
+          "evidence": "出版方完整公开摘要披露TinyViT、冻结LLaVA-Med、多尺度融合、前列腺MRI与头颈CT及混合精度单GPU；没有具体基线名称、分割数值或GPU型号。"
         },
         "evidence": {
           "usedSources": [
-            "metadata"
+            "queue metadata",
+            "https://link.springer.com/chapter/10.1007/978-3-032-38401-0_7 — 完整公开Abstract、Authors and Affiliations、About this paper"
           ],
-          "affiliationEvidence": "",
-          "experimentEvidence": "",
+          "affiliationEvidence": "Springer官方页面Authors and Affiliations为Leon Bhupathi和Ming Ma列出Yeshiva University该系。",
+          "experimentEvidence": "出版方完整公开摘要披露TinyViT、冻结LLaVA-Med、多尺度融合、前列腺MRI与头颈CT及混合精度单GPU；没有具体基线名称、分割数值或GPU型号。",
           "missingFields": [
-            "motivation",
-            "method",
-            "experiments"
+            "队列abstract为空；依据已读出版方完整公开摘要，未改动队列元数据",
+            "订阅全文/PDF未读取",
+            "具体实验基线、指标、数值、划分与GPU型号"
           ]
         },
         "confidence": {
-          "summary": 0.2,
-          "motivation": 0,
-          "method": 0,
-          "experiments": 0,
-          "affiliations": 0
+          "summary": 0.91,
+          "motivation": 0.89,
+          "method": 0.83,
+          "experiments": 0.65,
+          "affiliations": 0.94
         }
       }
     }
